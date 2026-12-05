@@ -1,0 +1,71 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Copy web app into the Android project
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp index.html id-check.html manifest.json icon-192.png icon-512.png android/app/src/main/assets/www/
+
+      - name: Bundle OCR and face engines (offline door check)
+        run: bash tools/fetch-vendor.sh android/app/src/main/assets/www/vendor
+
+      - name: Build signed APK
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk mishmar-hours.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mishmar-hours-apk
+          path: mishmar-hours.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=v1.0.${{ github.run_number }}
+          printf 'משמר הבטחון – تطبيق ساعات العمل\nحمّل ملف mishmar-hours.apk وثبّته على هاتف أندرويد.\n' > notes.txt
+          retry(){ for i in 1 2 3 4 5; do "$@" && return 0; echo "retry $i…"; sleep $((i*10)); done; return 1; }
+          gh release view "$TAG" >/dev/null 2>&1 || retry gh release create "$TAG" --draft --title "משמר הבטחון $TAG" --notes-file notes.txt
+          retry gh release upload "$TAG" mishmar-hours.apk --clobber
+          retry gh release edit "$TAG" --draft=false --latest
+
+  webtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline engine smoke test
+        run: |
+          mkdir -p www && cp index.html id-check.html icon-192.png www/
+          bash tools/fetch-vendor.sh www/vendor
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+          python tools/webtest.py www

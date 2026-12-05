@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="icon-192.png">
+<title>فحص هوية المدخل</title>
+<style>
+/* same look as the work-hours app: black header with green rule, white rounded cards, green actions, bottom tabs */
+:root{--g:#1d7a3e;--g2:#145a2d;--gl:#e8f5ed;--bg:#eef1ef;--bd:#dde3df;--mu:#6b746e;--cd:#fff;--ink:#1a1d1b;--sh:0 2px 10px rgba(0,0,0,.06);
+ --ok:#1fa35c;--no:#d93545;--warn:#e08a00;--okb:#e5f6ec;--nob:#fde8ea;--warnb:#fff3df}
+html.dark{--g2:#6fdc9c;--gl:#14271f;--bg:#0c1210;--bd:#26332d;--mu:#94a59c;--cd:#141c19;--ink:#e4ece7;--sh:0 2px 10px rgba(0,0,0,.4);--okb:#12281c;--nob:#2c1416;--warnb:#2a2112;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+header{background:#0b0b0b;color:#fff;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--g);position:sticky;top:0;z-index:5}
+header img{width:42px;height:42px;border-radius:10px;object-fit:cover}
+header .tt{flex:1}header h1{font-size:18px;margin:0;line-height:1.2}header small{display:block;font-size:12px;color:#8fd3a8;margin-top:2px}
+.hb{width:42px;height:42px;border-radius:12px;border:1px solid #2b2b2b;background:#161616;color:#fff;font-size:20px;display:grid;place-items:center;text-decoration:none;flex:0 0 auto}
+main{max-width:620px;margin:0 auto;padding:12px}
+.card{background:var(--cd);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:14px;min-height:50px;padding:0 16px;cursor:pointer;background:var(--g);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.sec{background:transparent;color:var(--g);border:1.5px solid var(--g)}html.dark .btn.sec{color:#5fd48e;border-color:#2f8f57}
+.btn.red{background:var(--no)}.btn.sm{min-height:38px;font-size:14px;padding:0 12px;border-radius:11px}.btn.w{width:100%}.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>.btn{flex:1 1 140px}
+.chips{display:flex;gap:6px;flex-wrap:nowrap}.chip{border:1.5px solid var(--bd);background:var(--cd);color:var(--ink);border-radius:30px;padding:7px 11px;white-space:nowrap;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.agebar{display:flex;align-items:center;justify-content:space-between;gap:10px}.agebar b{font-size:15px;white-space:nowrap}
+/* stepper */
+.steps{display:flex;gap:6px;margin-bottom:10px}.steps div{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--mu);padding:8px 2px;border-radius:12px;background:var(--cd);border:1.5px solid var(--bd);box-shadow:var(--sh)}
+.steps div i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}.steps div.on{border-color:var(--g);color:var(--g)}html.dark .steps div.on{color:#5fd48e}
+.steps div.done{background:var(--okb);border-color:var(--ok);color:var(--ok)}.steps div.skip{opacity:.55}
+/* camera */
+.cam{position:relative;aspect-ratio:4/3;background:#000;border-radius:16px;overflow:hidden}
+.cam video,.cam .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.guide{position:absolute;left:7%;right:7%;top:50%;aspect-ratio:85.6/54;transform:translateY(-50%);border:3px solid #ffffffd0;border-radius:12px;box-shadow:0 0 0 999px #0008;transition:border-color .2s}
+.guide .band{position:absolute;left:3%;right:3%;bottom:5%;height:34%;border:2px dashed #ffb020;border-radius:6px}
+.guide .ph{position:absolute;top:12%;bottom:22%;inset-inline-start:5%;width:27%;border:2px dashed #ffffffaa;border-radius:8px;display:none}
+.scanline{position:absolute;left:3%;right:3%;height:2px;background:#ffb020;bottom:5%;animation:sweep 1.6s ease-in-out infinite alternate}
+@keyframes sweep{from{bottom:5%}to{bottom:37%}}@media(prefers-reduced-motion:reduce){.scanline{animation:none}}
+.oval{position:absolute;left:50%;top:50%;width:52%;aspect-ratio:3/4;transform:translate(-50%,-50%);border:3px solid #ffffffd0;border-radius:50%;box-shadow:0 0 0 999px #0008;display:none}
+.cam.m-front .band,.cam.m-front .scanline{display:none}.cam.m-front .ph{display:block}
+.cam.m-face .guide,.cam.m-chip .guide{display:none}.cam.m-face .oval{display:block}
+.cam.found .guide{border-color:#1fd17a}
+.chipbox{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:#fff;padding:20px;background:radial-gradient(circle at 50% 40%,#123a2a,#050807)}
+.cam.m-chip .chipbox{display:grid}.chipbox .ic{font-size:64px;animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.12)}}
+.chipbox p{margin:10px 0 0;font-size:15px;color:#cfe9da}
+.camoff{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#c8d0cb;font-size:15px;background:#0b0d0c}
+.prog{position:absolute;left:12px;right:12px;bottom:12px;height:6px;border-radius:6px;background:#ffffff26;overflow:hidden;display:none}.prog i{display:block;height:100%;width:0;background:#1fd17a;transition:width .15s}
+.hint{font-size:14px;color:var(--mu);margin:10px 2px 0;min-height:1.4em;text-align:center}.hint.st{color:var(--warn);font-weight:600}
+/* result */
+.res{border-radius:20px;overflow:hidden;box-shadow:var(--sh);margin-bottom:12px;background:var(--cd)}
+.vb{display:flex;align-items:center;gap:14px;padding:16px;color:#fff;background:#59625d;transition:background .25s}
+.vb.ok{background:linear-gradient(135deg,#14833f,#1fa35c)}.vb.no{background:linear-gradient(135deg,#b4232f,#e0434f)}.vb.warn{background:linear-gradient(135deg,#c27400,#e8a020)}
+.vb .age{width:86px;height:86px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;text-align:center;flex:0 0 auto;border:3px solid #ffffff55}
+.vb .age b{display:block;font-size:34px;line-height:1}.vb .age small{font-size:11px;opacity:.9}
+.vb .vt{flex:1}.vb .vt b{display:block;font-size:22px;line-height:1.2}.vb .vt span{display:block;font-size:13px;opacity:.92;margin-top:4px}
+.pics{display:flex;gap:10px;padding:12px 14px 0;align-items:stretch}.pics{justify-content:center}.pics figure{margin:0;flex:1;text-align:center;max-width:46%}.pics figure:only-child{max-width:62%}
+.pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid var(--bd);background:#000}.pics img.card{aspect-ratio:85.6/54}
+.pics figcaption{font-size:12px;color:var(--mu);margin-top:4px}.pics .mt{align-self:center;flex:0 0 auto;text-align:center;font-weight:800;font-size:20px}
+.pics .mt small{display:block;font-size:11px;font-weight:600;color:var(--mu)}
+.who{padding:10px 14px 0;font-size:14px;color:var(--mu)}.who b{color:var(--ink);font-size:16px;display:block;direction:ltr;text-align:start}
+.groups{padding:10px 14px 14px}
+.grp{border:1px solid var(--bd);border-radius:14px;margin-top:8px;overflow:hidden}
+.grp summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font-weight:700;font-size:14px}
+.grp summary::-webkit-details-marker{display:none}.grp summary .n{margin-inline-start:auto;display:flex;gap:6px}
+.pill{font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px}.pill.p{background:var(--okb);color:var(--ok)}.pill.f{background:var(--nob);color:var(--no)}.pill.w{background:var(--warnb);color:var(--warn)}
+.grp ul{list-style:none;margin:0;padding:0 10px 10px;display:grid;gap:6px}
+.grp li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:14px}
+.grp li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff;margin-top:1px}
+.grp li.p i{background:var(--ok)}.grp li.f i{background:var(--no)}.grp li.w i{background:var(--warn)}.grp li.f{background:var(--nob)}
+.resact{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}.resact .btn{flex:1 1 140px}
+details.man summary{cursor:pointer;color:var(--mu);font-size:15px;font-weight:600;padding:4px 0}
+label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
+textarea,input[type=text],input[type=date],input[type=number]{width:100%;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--bd);border-radius:12px;padding:11px 12px;font-family:inherit}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;min-height:96px;resize:vertical;letter-spacing:.04em;font-size:14px}
+input[type=text]{direction:ltr;text-align:left}
+.samples{display:flex;flex-wrap:wrap;gap:6px}
+/* log */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat{border-radius:16px;padding:12px;text-align:center;background:var(--cd);box-shadow:var(--sh)}
+.stat b{display:block;font-size:28px;line-height:1.1}.stat span{font-size:12px;color:var(--mu)}
+.ev{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--bd);font-size:14px}.ev:last-child{border:0}
+.ev .dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto}.ev .t{font-variant-numeric:tabular-nums;color:var(--mu);direction:ltr}.ev .m{flex:1}
+.note{font-size:13px;color:var(--mu);margin:8px 2px 0;line-height:1.6}
+.sw{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:15px}.sw:last-child{border:0}.sw input{width:22px;height:22px;accent-color:var(--g)}.sw span{flex:1}.sw small{display:block;color:var(--mu);font-size:12px}
+.empty{text-align:center;color:var(--mu);padding:18px 6px;font-size:14px}
+/* tabs */
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--cd);border-top:1px solid var(--bd);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;border:0;background:none;padding:8px 2px 9px;font:inherit;font-size:12px;color:var(--mu);cursor:pointer}.tabs button b{display:block;font-size:22px;line-height:1.2}
+.tabs button.on{color:var(--g);font-weight:700}html.dark .tabs button.on{color:#5fd48e}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;z-index:30;display:none;max-width:90vw;text-align:center}
+[hidden]{display:none!important}
+.ltr{direction:ltr;unicode-bidi:embed}
+</style>
+</head>
+<body>
+<header>
+  <a class="hb" href="index.html" id="back" aria-label="back">→</a>
+  <img src="icon-192.png" alt="">
+  <div class="tt"><h1 data-i="title"></h1><small id="hSub"></small></div>
+</header>
+
+<main>
+<!-- ============ SCAN ============ -->
+<section id="vScan">
+  <div class="card agebar"><b data-i="minAge"></b><div class="chips" id="ages"></div></div>
+  <div class="steps" id="steps"></div>
+
+  <div class="card">
+    <div class="cam m-back" id="cam">
+      <video id="video" playsinline muted autoplay></video>
+      <img class="still" id="still" alt="" hidden>
+      <div class="guide"><div class="band"></div><div class="scanline" id="scanline"></div><div class="ph"></div></div>
+      <div class="oval"></div>
+      <div class="chipbox"><div><div class="ic">📶</div><p id="chipMsg"></p></div></div>
+      <div class="prog" id="prog"><i></i></div>
+      <div class="camoff" id="camoff"><div><p id="camMsg" style="margin:0 0 12px"></p><button class="btn" id="startCam" data-i="startCam"></button></div></div>
+    </div>
+    <p class="hint" id="hint"></p>
+    <div class="row" id="acts">
+      <button class="btn" id="aMain" hidden></button>
+      <button class="btn sec" id="aHolo" data-i="holoBtn" hidden></button>
+      <button class="btn sec" id="aSkip" data-i="skip" hidden></button>
+    </div>
+    <div class="row">
+      <label class="btn sec sm" style="margin:0;flex:1 1 140px"><span data-i="photo"></span><input type="file" id="file" accept="image/*" capture="environment" hidden></label>
+      <button class="btn sec sm" id="torch" data-i="torch" hidden></button>
+      <button class="btn sec sm" id="oldId" data-i="oldId" style="flex:1 1 200px"></button>
+    </div>
+  </div>
+
+  <div class="res" id="res" hidden>
+    <div class="vb" id="vb"><div class="age"><div><b id="ageBig">—</b><small id="ageLbl"></small></div></div><div class="vt"><b id="verdict"></b><span id="vsub"></span></div></div>
+    <div class="pics" id="pics"></div>
+    <div class="who" id="who"></div>
+    <div class="groups" id="groups"></div>
+    <div class="resact"><button class="btn" id="rNext" data-i="next"></button><button class="btn red" id="rBlack" data-i="blackAdd" hidden></button></div>
+  </div>
+
+  <div class="card">
+    <details class="man"><summary data-i="manual"></summary>
+      <label for="mrz" data-i="mrzLbl"></label>
+      <textarea id="mrz" spellcheck="false" autocomplete="off" placeholder="IDISR..."></textarea>
+      <div class="row"><button class="btn" id="checkMrz" data-i="check"></button></div>
+      <label for="idn" data-i="idLbl"></label><input type="text" id="idn" inputmode="numeric" maxlength="9" autocomplete="off">
+      <label for="dob" data-i="dobLbl"></label><input type="date" id="dob">
+      <div class="row"><button class="btn sec" id="checkQuick" data-i="checkQuick"></button></div>
+      <p class="note" data-i="samplesLbl"></p>
+      <div class="samples"><button class="btn sec sm" data-s="adult" data-i="sAdult"></button><button class="btn sec sm" data-s="minor" data-i="sMinor"></button><button class="btn sec sm" data-s="forged" data-i="sForged"></button><button class="btn sec sm" data-s="expired" data-i="sExpired"></button></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ LOG ============ -->
+<section id="vLog" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="card"><h2>🕓 <span data-i="logTitle"></span></h2><div id="logBox"></div></div>
+  <div class="row" style="margin-top:0"><button class="btn" id="rep" data-i="report"></button><button class="btn sec" id="newShift" data-i="newShift"></button></div>
+  <p class="note" data-i="privacy"></p>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="vSet" hidden>
+  <div class="card"><h2>⚙️ <span data-i="checksT"></span></h2>
+    <label class="sw"><input type="checkbox" id="oFace"><span><b data-i="oFace"></b><small data-i="oFaceS"></small></span></label>
+    <label class="sw"><input type="checkbox" id="oChip"><span><b data-i="oChip"></b><small data-i="oChipS"></small></span></label>
+    <label class="sw"><input type="checkbox" id="oFront"><span><b data-i="oFront"></b><small data-i="oFrontS"></small></span></label>
+    <label class="sw"><input type="checkbox" id="oRep"><span><b data-i="oRep"></b><small data-i="oRepS"></small></span></label>
+  </div>
+  <div class="card"><h2>🚫 <span data-i="blackT"></span></h2>
+    <p class="note" style="margin-top:0" id="blackN"></p>
+    <div class="row"><button class="btn sec" id="blShare" data-i="blShare"></button><button class="btn sec" id="blImp" data-i="blImp"></button></div>
+    <div id="blImpBox" hidden><textarea id="blCode" placeholder="MBL1:..."></textarea><div class="row"><button class="btn" id="blDo" data-i="blDo"></button></div></div>
+    <div class="row"><button class="btn sec red" style="color:var(--no);border-color:var(--no)" id="blClr" data-i="blClr"></button></div>
+  </div>
+  <div class="card"><h2>⚖️ <span data-i="legalT"></span></h2><p class="note" style="margin-top:0" data-i="legal"></p><p class="note" id="engine"></p></div>
+</section>
+</main>
+
+<nav class="tabs" id="tabs"><button data-v="vScan" class="on"><b>🛂</b><span data-i="tScan"></span></button><button data-v="vLog"><b>🕓</b><span data-i="tLog"></span></button><button data-v="vSet"><b>⚙️</b><span data-i="tSet"></span></button></nav>
+<div id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},
+ json:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=(m,ms)=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms||2600)};
+const vib=p=>{try{if(window.AndroidApp&&AndroidApp.vibrate)AndroidApp.vibrate(Array.isArray(p)?p.reduce((a,b)=>a+b,0):p);else navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+/* follow the work-hours app: language + light/dark */
+const APP=store.json('mishmar_worker_clock_v1',{})||{},AS=APP.s||{};
+(()=>{const th=AS.theme||'auto',dk=th==='dark'||(th==='auto'&&matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',!!dk)})();
+
+/* ---------- translations ---------- */
+const T={
+ar:{capBack:'📸 التقط الآن',readingN:(i,n)=>`بنقرأ… (${i}/${n})`,badDigits:'انقرأت الأسطر بس في خانات تحقق غلط — صحّحها يدوياً أو صوّر من جديد',tipGlare:'في لمعة على الهوية — ميّلها شوي أو طفّي الضو',tipClose:'قرّب الهوية لحد ما تعبّي الإطار الأبيض، والأسطر المرمّزة جوّا الأصفر، وشغّل الضو إذا المكان معتم',tipPhoto:'ما لقينا الأسطر المرمّزة بالصورة — صوّر ظهر الهوية من قريب بدون لمعة',title:'فحص هوية المدخل',minAge:'سن الدخول',startCam:'شغّل الكاميرا',camIdle:'الكاميرا مطفية',camDenied:'ما قدرنا نفتح الكاميرا. اسمح بالوصول للكاميرا، أو صوّر بزر التصوير.',camBlocked:'الكاميرا محجوبة بهاي الصفحة. صوّر بزر التصوير.',
+ sBack:'الخلفي',sFront:'الأمامي',sChip:'الشريحة',sFace:'الوجه',
+ hBack:'خلّي الأسطر المرمّزة جوّا المربع الأصفر وثبّت الموبايل.',hFront:'حط الوجه الأمامي كامل جوّا الإطار بدون لمعة واضغط التقط.',hFace:'وجّه الكاميرا على وجه الشخص جوّا الدائرة واضغط التقط.',hChip:'لزّق الهوية بظهر التلفون وما تحركها.',
+ loading:'بنجهّز قارئ النصوص… (أول مرة بس)',seen:'شايفين أسطر، ثبّت شوي…',reading:'بنقرأ…',reading2:'بنقرأ الوجه الأمامي…',noOcr:'قارئ النصوص ما اشتغل. افحص الإنترنت أو اكتب الأسطر.',faceLoading:'بنجهّز فحص الوجه…',faceFail:'فحص الوجه مش متوفر هلأ',
+ capFront:'📸 التقط الوجه الأمامي',capFace:'📸 التقط وجه الشخص',readChip:'📶 اقرأ الشريحة',skip:'تخطّي',holoBtn:'✨ فحص الهولوغرام',holoRun:'ميّل البطاقة ببطء لليمين واليسار…',
+ torch:'🔦 ضو',photo:'🖼 من المعرض',oldId:'هوية قديمة بدون رموز',next:'الهوية التالية ←',manual:'إدخال يدوي وهويات تجريبية',mrzLbl:'الأسطر الثلاثة (30 خانة لكل سطر)',check:'افحص',idLbl:'رقم الهوية',dobLbl:'تاريخ الميلاد',checkQuick:'فحص سريع',samplesLbl:'هويات تجريبية مخترعة:',sAdult:'بالغ',sMinor:'قاصر',sForged:'تاريخ معدّل',sExpired:'منتهية',
+ years:'سنة',unknownAge:'العمر؟',allow:'مسموح الدخول',deny:n=>`ممنوع — تحت ${n}`,reject:'ارفض — الهوية مشكوك فيها',manualChk:'افحص يدوياً',quickOk:'العمر مناسب — افحص البطاقة',badRead:'ما قدرنا نقرأ الأسطر',badLines:'لازم 3 أسطر، كل سطر 30 خانة.',
+ subOk:'كل الفحوصات سليمة',subNo:n=>`${n} فحوصات فشلت`,subWarn:n=>`${n} أمور بدها انتباه`,
+ gData:'البيانات والرموز',gPrint:'الطباعة وشكل الخط',gFront:'الوجه الأمامي',gChip:'الشريحة الإلكترونية',gFace:'مطابقة الوجه',gHist:'سجل المدخل',
+ ageOk:(a,n)=>`العمر ${a} — فوق ${n}`,ageNo:(a,n)=>`العمر ${a} — تحت ${n}`,docOk:'رقم الوثيقة سليم',docBad:'خانة تحقق رقم الوثيقة غلط',dobOk:'تاريخ الميلاد سليم',dobBad:'تاريخ الميلاد ما بيطابق خانة التحقق (ممكن يكون معدّل)',expOk:'تاريخ الانتهاء سليم',expBad:'خانة تحقق تاريخ الانتهاء غلط',compOk:'خانة التحقق الشاملة سليمة',compBad:'خانة التحقق الشاملة غلط (تلاعب بالبيانات)',idOk:'رقم الهوية قانوني (خانة التحقق)',idBad:'رقم الهوية مش قانوني',foreign:s=>`الوثيقة صادرة من ${s} مش من إسرائيل`,expired:'الهوية منتهية الصلاحية',face:'قارن صورة الهوية بالوجه اللي قدامك',noDob:'دخّل تاريخ الميلاد',partial:'فحص جزئي: افحص البطاقة نفسها وقارن الصورة',born:d=>`مواليد ${d}`,
+ docType:'نوع الوثيقة مش بطاقة هوية (ID)',natBad:s=>`الجنسية بالرموز ${s} مش ISR`,sexBad:'خانة الجنس فيها رمز غير قانوني',nameBad:'سطر الاسم فيه رموز غير قانونية',tooLong:'مدة الصلاحية أطول من 10 سنين — مستحيل بهوية إسرائيلية',dobFuture:'تاريخ الميلاد غير منطقي',structOk:'بنية الرموز قانونية (ID · ISR)',
+ fontOk:'شكل الأرقام والحروف موحّد (خط الرموز الأصلي)',fontOdd:'في حروف أو أرقام شكلها أو حجمها مختلف — افحص البطاقة بإيدك',fontBad:f=>`أرقام ${f} مطبوعة بشكل مختلف عن باقي الرموز (حجم/خط/مكان) — غالباً معدّلة`,fontNa:'ما قدرنا نقيّم شكل الطباعة — قرّب وثبّت الموبايل',fDob:'تاريخ الميلاد',fExp:'تاريخ الانتهاء',fDoc:'رقم الوثيقة',fId:'رقم الهوية',consensus:n=>`القراءة مؤكدة من ${n} صور`,
+ idFront:'رقم الهوية على الوجه الأمامي مطابق للرموز',idFrontBad:'رقم الهوية على الوجه الأمامي مختلف عن الرموز',idFrontNa:'ما قدرنا نقرأ رقم الهوية من الوجه الأمامي',dobFront:'تاريخ الميلاد على الوجه الأمامي مطابق',dobFrontBad:'تاريخ الميلاد على الوجه الأمامي مختلف عن الرموز',dobFrontNa:'ما قدرنا نقرأ تاريخ الميلاد من الوجه الأمامي',expFront:'تاريخ الانتهاء مطابق',expFrontBad:'تاريخ الانتهاء على الوجه الأمامي مختلف',
+ colorOk:'ألوان البطاقة طبيعية (مش نسخة)',bwCopy:'البطاقة شبه بالأبيض والأسود — ممكن تكون نسخة مصوّرة',faceOk:'في وجه واحد بصورة البطاقة',faceNo:'ما في وجه واضح بصورة البطاقة',faceMany:'في أكثر من وجه بالبطاقة',blurry:'الصورة مش واضحة — أعد التصوير',idFrontOnly:n=>`رقم الهوية المقروء: ${n} (رقم قانوني)`,frontOnlyNote:'هوية بدون رموز: الفحص أضعف — افحص البطاقة والصورة بإيدك',
+ holoOk:'لاحظنا لمعة بتغيّر لونها مع الميلان (هولوغرام)',holoNo:'ما لاحظنا هولوغرام — ميّل البطاقة أكثر أو افحصه بعينك',
+ chipOk:'الشريحة انقرأت بنجاح',chipHash:'بيانات الشريحة سليمة (البصمة الرقمية مطابقة)',chipHashBad:'بيانات الشريحة معدّلة (البصمة الرقمية مش مطابقة)',chipSig:c=>`التوقيع الرقمي على الشريحة سليم (صادر من ${c})`,chipSigBad:'التوقيع الرقمي على الشريحة مش سليم',chipSigNa:'ما قدرنا نفحص التوقيع الرقمي',
+ chipMatch:'بيانات الشريحة مطابقة للمطبوع على الهوية',chipMis:f=>`الشريحة بتقول ${f} غير المطبوع — الهوية مزوّرة`,chipAccess:'الشريحة رفضت المفتاح المطبوع — البيانات المطبوعة مش أصلية أو الشريحة مش لهاي الهوية',chipLost:'انقطع الاتصال — رجّع الهوية على ظهر التلفون وما تحركها',chipErr:'ما قدرنا نقرأ الشريحة',chipNoNfc:'NFC مطفي — شغّله من الإعدادات',chipWait:'بنستنى الهوية…',chipReading:'بنقرأ الشريحة… لا تحرّك',
+ fName:'الاسم',fNum:'الرقم',
+ fmOk:p=>`الوجه مطابق لصورة الهوية (${p}%)`,fmMaybe:p=>`تطابق ضعيف (${p}%) — قارن بعينك`,fmNo:p=>`الوجه مش مطابق لصورة الهوية (${p}%)`,fmNoFace:'ما لقينا وجه واضح بالصورة',fmNoCard:'ما لقينا وجه بصورة الهوية — صوّر الوجه الأمامي أوضح',
+ seenBefore:t2=>`هاي الهوية دخلت قبل الساعة ${t2} — ممكن حدا ثاني بيستعملها`,seenNo:'أول مرة هاي الهوية بهاي الوردية',blacklisted:'الهوية موجودة بالقائمة السوداء',
+ blackAdd:'🚫 قائمة سوداء',blackAdded:'✓ انضافت للقائمة السوداء',blackRem:'شيل من القائمة السوداء',
+ tScan:'فحص',tLog:'السجل',tSet:'الإعدادات',logTitle:'سجل الوردية',report:'📄 تقرير PDF للوردية',newShift:'وردية جديدة',newShiftQ:'تبدأ وردية جديدة؟ السجل الحالي رح ينمسح.',none:'لسا ما في فحوصات.',sOk:'مسموح',sNo:'ممنوع',sWarn:'فحص يدوي',
+ privacy:'🔒 ما بنخزّن أسماء ولا أرقام ولا صور. السجل فيه الوقت والنتيجة والسبب بس، والقائمة السوداء فيها بصمة مشفّرة للرقم مش الرقم.',
+ checksT:'الفحوصات',oFace:'مطابقة الوجه',oFaceS:'تصوير الشخص ومقارنته بصورة الهوية',oChip:'قراءة الشريحة (NFC)',oChipS:'لتلفونات أندرويد فيها NFC — بيانات فقط، بدون الصورة البيومترية',oFront:'فحص الوجه الأمامي',oFrontS:'قراءة الأرقام ومقارنتها بالرموز',oRep:'تنبيه الهوية المكررة',oRepS:'إذا نفس الهوية دخلت بنفس الوردية',
+ blackT:'القائمة السوداء',blackN:n=>`فيها ${n} هويات (بصمات مشفّرة)`,blShare:'📤 شارك القائمة',blImp:'📥 استورد قائمة',blDo:'استورد',blClr:'امسح القائمة',blClrQ:'تمسح القائمة السوداء كلها؟',blImported:n=>`✓ انضافت ${n} هويات`,blBad:'الكود مش صحيح',
+ legalT:'ملاحظة قانونية',legal:'فحص الهوية على المدخل لازم يكون حسب القانون وتعليمات الشركة. قراءة الطبقة البيومترية بالشريحة (الصورة والبصمات) مسموحة لجهات حكومية مخوّلة فقط، عشان هيك التطبيق بيقرأ بيانات الشريحة النصية والتوقيع الرقمي بس. مطابقة الوجه بتصير على الجهاز وما بتنحفظ. استشير محامي قبل الاستعمال التجاري.',
+ repTitle:'تقرير فحص الهويات',repShift:'الوردية',repTime:'الوقت',repRes:'النتيجة',repWhy:'السبب',repTotal:'المجموع',
+ engLocal:'المحرّك: محلي بدون إنترنت',engCdn:'المحرّك: من الإنترنت'},
+he:{capBack:'📸 צילום עכשיו',readingN:(i,n)=>`קוראים… (${i}/${n})`,badDigits:'השורות נקראו אבל ספרות ביקורת לא תקינות — תקנו ידנית או צלמו שוב',tipGlare:'יש השתקפות על התעודה — הטו מעט או כבו את הפנס',tipClose:'קרבו את התעודה עד שתמלא את המסגרת הלבנה, שורות הקוד בתוך הצהובה, והדליקו פנס אם חשוך',tipPhoto:'לא נמצאו שורות קוד בתמונה — צלמו את גב התעודה מקרוב בלי השתקפות',title:'בדיקת תעודה בכניסה',minAge:'גיל כניסה',startCam:'הפעלת מצלמה',camIdle:'המצלמה כבויה',camDenied:'לא הצלחנו לפתוח את המצלמה. אשרו גישה, או צלמו בכפתור הצילום.',camBlocked:'המצלמה חסומה בעמוד הזה. צלמו בכפתור הצילום.',
+ sBack:'גב',sFront:'חזית',sChip:'שבב',sFace:'פנים',
+ hBack:'שימו את שורות הקוד בתוך המסגרת הצהובה והחזיקו יציב.',hFront:'שימו את כל החזית בתוך המסגרת, בלי השתקפות, ולחצו צילום.',hFace:'כוונו את המצלמה לפני האדם בתוך העיגול ולחצו צילום.',hChip:'הצמידו את התעודה לגב הטלפון ואל תזיזו.',
+ loading:'מכינים את קורא הטקסט… (רק בפעם הראשונה)',seen:'רואים שורות, החזיקו יציב…',reading:'קוראים…',reading2:'קוראים את החזית…',noOcr:'קורא הטקסט לא עלה. בדקו אינטרנט או הקלידו את השורות.',faceLoading:'מכינים בדיקת פנים…',faceFail:'בדיקת פנים לא זמינה כרגע',
+ capFront:'📸 צילום החזית',capFace:'📸 צילום פני האדם',readChip:'📶 קריאת השבב',skip:'דילוג',holoBtn:'✨ בדיקת הולוגרמה',holoRun:'הטו את הכרטיס לאט ימינה ושמאלה…',
+ torch:'🔦 פנס',photo:'🖼 מהגלריה',oldId:'תעודה ישנה בלי קוד',next:'התעודה הבאה ←',manual:'הזנה ידנית ותעודות לדוגמה',mrzLbl:'שלוש השורות (30 תווים בכל שורה)',check:'בדיקה',idLbl:'מספר זהות',dobLbl:'תאריך לידה',checkQuick:'בדיקה מהירה',samplesLbl:'תעודות בדויות לניסיון:',sAdult:'בגיר',sMinor:'קטין',sForged:'תאריך מזויף',sExpired:'פג תוקף',
+ years:'שנים',unknownAge:'גיל?',allow:'מותר להיכנס',deny:n=>`אסור — מתחת ל־${n}`,reject:'לדחות — תעודה חשודה',manualChk:'לבדוק ידנית',quickOk:'הגיל מתאים — בדקו את הכרטיס',badRead:'לא הצלחנו לקרוא את השורות',badLines:'צריך 3 שורות, 30 תווים בכל אחת.',
+ subOk:'כל הבדיקות תקינות',subNo:n=>`${n} בדיקות נכשלו`,subWarn:n=>`${n} דברים דורשים תשומת לב`,
+ gData:'נתונים וקוד',gPrint:'הדפסה וגופן',gFront:'צד קדמי',gChip:'שבב אלקטרוני',gFace:'התאמת פנים',gHist:'יומן כניסה',
+ ageOk:(a,n)=>`גיל ${a} — מעל ${n}`,ageNo:(a,n)=>`גיל ${a} — מתחת ל־${n}`,docOk:'מספר המסמך תקין',docBad:'ספרת ביקורת של מספר המסמך שגויה',dobOk:'תאריך הלידה תקין',dobBad:'תאריך הלידה לא תואם לספרת הביקורת (ייתכן ששונה)',expOk:'תאריך התפוגה תקין',expBad:'ספרת ביקורת של תאריך התפוגה שגויה',compOk:'ספרת הביקורת הכוללת תקינה',compBad:'ספרת הביקורת הכוללת שגויה (שינוי בנתונים)',idOk:'מספר הזהות חוקי (ספרת ביקורת)',idBad:'מספר הזהות לא חוקי',foreign:s=>`המסמך הונפק ב־${s} ולא בישראל`,expired:'פג תוקף התעודה',face:'השוו את תמונת התעודה לפנים שמולכם',noDob:'הזינו תאריך לידה',partial:'בדיקה חלקית: בדקו את הכרטיס עצמו והשוו תמונה',born:d=>`נולד/ה ${d}`,
+ docType:'סוג המסמך אינו תעודת זהות (ID)',natBad:s=>`האזרחות בקוד ${s} ולא ISR`,sexBad:'בשדה המין יש תו לא חוקי',nameBad:'בשורת השם יש תווים לא חוקיים',tooLong:'תוקף ארוך מ-10 שנים — בלתי אפשרי בתעודה ישראלית',dobFuture:'תאריך הלידה לא הגיוני',structOk:'מבנה הקוד חוקי (ID · ISR)',
+ fontOk:'צורת הספרות והאותיות אחידה (גופן הקוד המקורי)',fontOdd:'יש תווים בצורה או בגודל שונים — בדקו את הכרטיס ביד',fontBad:f=>`ספרות ${f} מודפסות אחרת משאר הקוד (גודל/גופן/מיקום) — כנראה שונו`,fontNa:'לא הצלחנו להעריך את ההדפסה — קרבו והחזיקו יציב',fDob:'תאריך הלידה',fExp:'תאריך התפוגה',fDoc:'מספר המסמך',fId:'מספר הזהות',consensus:n=>`הקריאה אומתה מ-${n} תמונות`,
+ idFront:'מספר הזהות בחזית תואם לקוד',idFrontBad:'מספר הזהות בחזית שונה מהקוד',idFrontNa:'לא הצלחנו לקרוא את מספר הזהות מהחזית',dobFront:'תאריך הלידה בחזית תואם',dobFrontBad:'תאריך הלידה בחזית שונה מהקוד',dobFrontNa:'לא הצלחנו לקרוא את תאריך הלידה מהחזית',expFront:'תאריך התפוגה תואם',expFrontBad:'תאריך התפוגה בחזית שונה',
+ colorOk:'צבעי הכרטיס תקינים (לא העתק)',bwCopy:'הכרטיס כמעט בשחור-לבן — ייתכן שזה צילום מעתיק',faceOk:'יש פנים אחת בתמונת הכרטיס',faceNo:'אין פנים ברורות בתמונת הכרטיס',faceMany:'יש יותר מפנים אחת בכרטיס',blurry:'התמונה לא חדה — צלמו שוב',idFrontOnly:n=>`מספר הזהות שנקרא: ${n} (מספר חוקי)`,frontOnlyNote:'תעודה בלי קוד: הבדיקה חלשה יותר — בדקו את הכרטיס והתמונה ביד',
+ holoOk:'זוהה ברק שמשנה צבע עם ההטיה (הולוגרמה)',holoNo:'לא זוהתה הולוגרמה — הטו יותר או בדקו בעין',
+ chipOk:'השבב נקרא בהצלחה',chipHash:'נתוני השבב שלמים (החתימה הדיגיטלית תואמת)',chipHashBad:'נתוני השבב שונו (החתימה הדיגיטלית לא תואמת)',chipSig:c=>`החתימה הדיגיטלית על השבב תקינה (הונפקה ב-${c})`,chipSigBad:'החתימה הדיגיטלית על השבב לא תקינה',chipSigNa:'לא הצלחנו לבדוק את החתימה הדיגיטלית',
+ chipMatch:'נתוני השבב תואמים למודפס על התעודה',chipMis:f=>`השבב מציג ${f} שונה מהמודפס — התעודה מזויפת`,chipAccess:'השבב דחה את המפתח המודפס — הנתונים המודפסים אינם מקוריים או שהשבב לא שייך לתעודה',chipLost:'החיבור נותק — החזירו את התעודה לגב הטלפון ואל תזיזו',chipErr:'לא הצלחנו לקרוא את השבב',chipNoNfc:'NFC כבוי — הפעילו בהגדרות',chipWait:'ממתינים לתעודה…',chipReading:'קוראים את השבב… אל תזיזו',
+ fName:'שם',fNum:'מספר',
+ fmOk:p=>`הפנים תואמות לתמונת התעודה (${p}%)`,fmMaybe:p=>`התאמה חלשה (${p}%) — השוו בעין`,fmNo:p=>`הפנים לא תואמות לתמונת התעודה (${p}%)`,fmNoFace:'לא נמצאו פנים ברורות בצילום',fmNoCard:'לא נמצאו פנים בתמונת התעודה — צלמו את החזית ברור יותר',
+ seenBefore:t2=>`התעודה הזו נכנסה כבר ב-${t2} — ייתכן שמישהו אחר משתמש בה`,seenNo:'פעם ראשונה במשמרת הזו',blacklisted:'התעודה ברשימה השחורה',
+ blackAdd:'🚫 רשימה שחורה',blackAdded:'✓ נוספה לרשימה השחורה',blackRem:'הסרה מהרשימה השחורה',
+ tScan:'בדיקה',tLog:'יומן',tSet:'הגדרות',logTitle:'יומן המשמרת',report:'📄 דוח PDF למשמרת',newShift:'משמרת חדשה',newShiftQ:'להתחיל משמרת חדשה? היומן הנוכחי יימחק.',none:'עדיין אין בדיקות.',sOk:'מותר',sNo:'אסור',sWarn:'בדיקה ידנית',
+ privacy:'🔒 לא שומרים שמות, מספרים או תמונות. ביומן רק שעה, תוצאה וסיבה, וברשימה השחורה טביעה מוצפנת של המספר ולא המספר עצמו.',
+ checksT:'בדיקות',oFace:'התאמת פנים',oFaceS:'צילום האדם והשוואה לתמונת התעודה',oChip:'קריאת השבב (NFC)',oChipS:'לטלפוני אנדרואיד עם NFC — נתונים בלבד, בלי התמונה הביומטרית',oFront:'בדיקת הצד הקדמי',oFrontS:'קריאת המספרים והשוואה לקוד',oRep:'התראה על תעודה כפולה',oRepS:'אם אותה תעודה נכנסה באותה משמרת',
+ blackT:'רשימה שחורה',blackN:n=>`יש בה ${n} תעודות (טביעות מוצפנות)`,blShare:'📤 שיתוף הרשימה',blImp:'📥 ייבוא רשימה',blDo:'ייבוא',blClr:'מחיקת הרשימה',blClrQ:'למחוק את כל הרשימה השחורה?',blImported:n=>`✓ נוספו ${n} תעודות`,blBad:'הקוד לא תקין',
+ legalT:'הערה משפטית',legal:'בדיקת תעודות בכניסה צריכה להיעשות לפי החוק ונהלי החברה. קריאת השכבה הביומטרית בשבב (תמונה וטביעות) מותרת רק לגופים ממשלתיים מורשים, ולכן האפליקציה קוראת רק את נתוני הטקסט והחתימה הדיגיטלית. התאמת הפנים נעשית במכשיר ולא נשמרת. התייעצו עם עורך דין לפני שימוש מסחרי.',
+ repTitle:'דוח בדיקת תעודות',repShift:'משמרת',repTime:'שעה',repRes:'תוצאה',repWhy:'סיבה',repTotal:'סה״כ',
+ engLocal:'מנוע: מקומי ללא אינטרנט',engCdn:'מנוע: מהאינטרנט'},
+en:{capBack:'📸 Capture now',readingN:(i,n)=>`Reading… (${i}/${n})`,badDigits:'Lines read but some check digits fail — fix by hand or capture again',tipGlare:'Glare on the ID — tilt it a little or turn the light off',tipClose:'Bring the ID closer until it fills the white frame with the code lines in the yellow box; turn the light on if it is dark',tipPhoto:'No code lines found in the photo — photograph the back of the ID up close without glare',title:'Door ID check',minAge:'Entry age',startCam:'Start camera',camIdle:'Camera is off',camDenied:'Couldn’t open the camera. Allow camera access, or use the photo button.',camBlocked:'The camera is blocked on this page. Use the photo button.',
+ sBack:'Back',sFront:'Front',sChip:'Chip',sFace:'Face',
+ hBack:'Keep the code lines inside the yellow box and hold steady.',hFront:'Fit the whole front in the frame, no glare, then tap capture.',hFace:'Point the camera at the person’s face inside the circle and tap capture.',hChip:'Hold the ID flat against the back of the phone and keep still.',
+ loading:'Preparing the text reader… (first time only)',seen:'Lines found, hold steady…',reading:'Reading…',reading2:'Reading the front…',noOcr:'The text reader didn’t load. Check the internet or type the lines.',faceLoading:'Preparing the face check…',faceFail:'Face check is not available right now',
+ capFront:'📸 Capture the front',capFace:'📸 Capture the person’s face',readChip:'📶 Read the chip',skip:'Skip',holoBtn:'✨ Hologram check',holoRun:'Tilt the card slowly left and right…',
+ torch:'🔦 Light',photo:'🖼 From gallery',oldId:'Old ID without code',next:'Next ID →',manual:'Manual entry and sample IDs',mrzLbl:'The three lines (30 characters each)',check:'Check',idLbl:'ID number',dobLbl:'Date of birth',checkQuick:'Quick check',samplesLbl:'Invented sample IDs:',sAdult:'Adult',sMinor:'Minor',sForged:'Altered date',sExpired:'Expired',
+ years:'years',unknownAge:'Age?',allow:'Entry allowed',deny:n=>`Denied — under ${n}`,reject:'Reject — suspicious ID',manualChk:'Check by hand',quickOk:'Age OK — check the card',badRead:'Couldn’t read the lines',badLines:'Need 3 lines of exactly 30 characters.',
+ subOk:'All checks passed',subNo:n=>`${n} checks failed`,subWarn:n=>`${n} things need attention`,
+ gData:'Data & code',gPrint:'Print & font',gFront:'Front side',gChip:'Electronic chip',gFace:'Face match',gHist:'Door log',
+ ageOk:(a,n)=>`Age ${a} — over ${n}`,ageNo:(a,n)=>`Age ${a} — under ${n}`,docOk:'Document number valid',docBad:'Document number check digit wrong',dobOk:'Date of birth valid',dobBad:'Date of birth fails its check digit (may be altered)',expOk:'Expiry date valid',expBad:'Expiry check digit wrong',compOk:'Overall check digit valid',compBad:'Overall check digit wrong (data tampered)',idOk:'ID number is legal (check digit)',idBad:'ID number is not legal',foreign:s=>`Issued by ${s}, not Israel`,expired:'The ID has expired',face:'Compare the ID photo with the face in front of you',noDob:'Enter the date of birth',partial:'Partial check: inspect the card itself and compare the photo',born:d=>`Born ${d}`,
+ docType:'Document type is not an ID card',natBad:s=>`Nationality in code is ${s}, not ISR`,sexBad:'Sex field has an illegal character',nameBad:'Name line has illegal characters',tooLong:'Validity longer than 10 years — impossible for an Israeli ID',dobFuture:'Date of birth is not plausible',structOk:'Code structure is legal (ID · ISR)',
+ fontOk:'Digits and letters are uniform (original code font)',fontOdd:'Some characters differ in shape or size — inspect the card by hand',fontBad:f=>`The ${f} digits are printed differently from the rest (size/font/position) — likely altered`,fontNa:'Couldn’t assess the print — move closer and hold steady',fDob:'date of birth',fExp:'expiry date',fDoc:'document number',fId:'ID number',consensus:n=>`Reading confirmed by ${n} frames`,
+ idFront:'ID number on the front matches the code',idFrontBad:'ID number on the front differs from the code',idFrontNa:'Couldn’t read the ID number on the front',dobFront:'Date of birth on the front matches',dobFrontBad:'Date of birth on the front differs from the code',dobFrontNa:'Couldn’t read the date of birth on the front',expFront:'Expiry date matches',expFrontBad:'Expiry date on the front differs',
+ colorOk:'Card colours look normal (not a copy)',bwCopy:'The card is almost black-and-white — may be a photocopy',faceOk:'One face in the card photo',faceNo:'No clear face in the card photo',faceMany:'More than one face on the card',blurry:'The picture is not sharp — capture again',idFrontOnly:n=>`ID number read: ${n} (legal number)`,frontOnlyNote:'ID without code lines: weaker check — inspect the card and photo by hand',
+ holoOk:'Colour-shifting shine seen while tilting (hologram)',holoNo:'No hologram seen — tilt more or check it by eye',
+ chipOk:'Chip read successfully',chipHash:'Chip data intact (digital fingerprint matches)',chipHashBad:'Chip data altered (digital fingerprint mismatch)',chipSig:c=>`Digital signature on the chip is valid (issued by ${c})`,chipSigBad:'Digital signature on the chip is invalid',chipSigNa:'Couldn’t verify the digital signature',
+ chipMatch:'Chip data matches what is printed on the card',chipMis:f=>`The chip has a different ${f} than the printed one — forged ID`,chipAccess:'The chip rejected the printed key — printed data is not original or the chip doesn’t belong to this card',chipLost:'Connection lost — put the ID back on the phone and keep still',chipErr:'Couldn’t read the chip',chipNoNfc:'NFC is off — turn it on in settings',chipWait:'Waiting for the ID…',chipReading:'Reading the chip… don’t move',
+ fName:'name',fNum:'number',
+ fmOk:p=>`Face matches the ID photo (${p}%)`,fmMaybe:p=>`Weak match (${p}%) — compare by eye`,fmNo:p=>`Face does NOT match the ID photo (${p}%)`,fmNoFace:'No clear face in the picture',fmNoCard:'No face found in the ID photo — capture the front more clearly',
+ seenBefore:t2=>`This ID already entered at ${t2} — someone else may be using it`,seenNo:'First time this ID this shift',blacklisted:'This ID is on the blacklist',
+ blackAdd:'🚫 Blacklist',blackAdded:'✓ Added to the blacklist',blackRem:'Remove from blacklist',
+ tScan:'Check',tLog:'Log',tSet:'Settings',logTitle:'Shift log',report:'📄 Shift PDF report',newShift:'New shift',newShiftQ:'Start a new shift? The current log will be cleared.',none:'No checks yet.',sOk:'Allowed',sNo:'Denied',sWarn:'Manual check',
+ privacy:'🔒 No names, numbers or photos are stored. The log keeps time, result and reason only; the blacklist keeps an encrypted fingerprint of the number, not the number.',
+ checksT:'Checks',oFace:'Face match',oFaceS:'Photograph the person and compare with the ID photo',oChip:'Chip reading (NFC)',oChipS:'Android phones with NFC — data only, no biometric photo',oFront:'Front-side check',oFrontS:'Read the numbers and compare with the code',oRep:'Duplicate-ID alert',oRepS:'If the same ID entered this shift',
+ blackT:'Blacklist',blackN:n=>`${n} IDs (encrypted fingerprints)`,blShare:'📤 Share list',blImp:'📥 Import list',blDo:'Import',blClr:'Clear list',blClrQ:'Clear the whole blacklist?',blImported:n=>`✓ Added ${n} IDs`,blBad:'Invalid code',
+ legalT:'Legal note',legal:'Door ID checks must follow the law and company policy. Reading the chip’s biometric layer (photo, fingerprints) is reserved for authorised government bodies, so the app reads only the chip’s text data and digital signature. Face matching runs on the device and is not stored. Consult a lawyer before commercial use.',
+ repTitle:'ID check report',repShift:'Shift',repTime:'Time',repRes:'Result',repWhy:'Reason',repTotal:'Total',
+ engLocal:'Engine: local, offline',engCdn:'Engine: online'}};
+const LOC={ar:'ar',he:'he-IL',en:'en-GB'};
+let lang=store.get('lang')||AS.lang||'ar';if(!T[lang])lang='ar';
+const t=(k,...a)=>{const v=T[lang][k]??T.en[k]??k;return typeof v==='function'?v(...a):v};
+
+/* ---------- settings ---------- */
+const OPT=Object.assign({face:true,chip:true,front:true,rep:true,age:18},store.json('idc_opt',{}));
+const saveOpt=()=>store.put('idc_opt',OPT);
+const minAge=()=>+OPT.age;
+
+/* ---------- check digits & ids ---------- */
+const cv=c=>c==='<'?0:/[0-9]/.test(c)?+c:/[A-Z]/.test(c)?c.charCodeAt(0)-55:-1;
+const cd=s=>{let x=0;const w=[7,3,1];for(let i=0;i<s.length;i++){const v=cv(s[i]);if(v<0)return -1;x+=v*w[i%3]}return x%10};
+const ilId=n=>{if(!/^\d{5,9}$/.test(n))return false;n=n.padStart(9,'0');let x=0;for(let i=0;i<9;i++){const d=+n[i]*(i%2+1);x+=d>9?d-9:d}return x%10===0};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+function yymmdd(s,future){if(!/^\d{6}$/.test(s))return null;let y=+s.slice(0,2);const m=+s.slice(2,4),d=+s.slice(4,6),cy=today().getFullYear()%100;
+  y+=future?2000:(y>cy?1900:2000);const dt=new Date(y,m-1,d);return dt.getMonth()===m-1&&dt.getDate()===d?dt:null}
+const ageOf=b=>{const n=today();let a=n.getFullYear()-b.getFullYear();const m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;return a};
+const fmt=d=>d.toLocaleDateString(LOC[lang],{year:'numeric',month:'long',day:'numeric'});
+const hm=d=>d.toLocaleTimeString(LOC[lang],{hour:'2-digit',minute:'2-digit'});
+
+/* ---------- MRZ (TD1) ---------- */
+const toNum={O:'0',Q:'0',D:'0',I:'1',L:'1',Z:'2',S:'5',B:'8',G:'6',T:'7'};
+const fixNum=s=>s.replace(/[OQDILZSBGT]/g,c=>toNum[c]);
+function normalize(a,b){b=fixNum(b.slice(0,7))+b[7]+fixNum(b.slice(8,15))+b.slice(15,18)+b.slice(18,29)+fixNum(b[29]);a=a.slice(0,14)+fixNum(a[14])+a.slice(15);return [a,b]}
+function parseMrz(lines){if(lines.length!==3||lines.some(l=>l.length!==30))return null;let [a,b,c]=lines;[a,b]=normalize(a,b);
+  const r={lines:[a,b,c],state:a.slice(2,5),docNo:a.slice(5,14),docCk:a[14],opt1:a.slice(15,30),dob:b.slice(0,6),dobCk:b[6],exp:b.slice(8,14),expCk:b[14],comp:b[29]};
+  r.compCalc=cd(a.slice(5,30)+b.slice(0,7)+b.slice(8,15)+b.slice(18,29));
+  const nm=c.split('<<');r.last=(nm[0]||'').replace(/</g,' ').trim();r.first=(nm[1]||'').replace(/</g,' ').trim();
+  const idm=fixNum(r.opt1).match(/\d{9}/)||fixNum(r.docNo).match(/\d{9}/);r.idNo=idm?idm[0]:null;
+  r.allOk=cd(r.docNo)==+r.docCk&&cd(r.dob)==+r.dobCk&&cd(r.exp)==+r.expCk&&r.compCalc==+r.comp;return r}
+/* OCR often adds or drops one character (e.g. reads '<<' as '<<<'); try the few repairs that make every check digit valid */
+function variants(l){let v=[l];const out=new Set();if(l.length===30)return [l];
+  for(let n=0;n<Math.min(3,Math.abs(l.length-30));n++){const nx=new Set();v.forEach(x=>{for(let i=0;i<=x.length;i++){if(x.length>30){if(i<x.length)nx.add(x.slice(0,i)+x.slice(i+1))}else nx.add(x.slice(0,i)+'<'+x.slice(i))}});v=[...nx].slice(0,1500)}
+  v.forEach(x=>out.add(x.slice(0,30).padEnd(30,'<')));return [...out]}
+function linesFromText(txt){const ls=txt.toUpperCase().replace(/ /g,'').replace(/[«‹]/g,'<').replace(/[^A-Z0-9<\n]/g,'').split('\n').filter(l=>l.length>=24&&l.length<=40);
+  if(ls.length<3)return null;let [a,b,c]=ls.slice(-3);c=c.replace(/<K(?=<)/g,'<<').slice(0,30).padEnd(30,'<');
+  const plain=[a.slice(0,30).padEnd(30,'<'),b.slice(0,30).padEnd(30,'<'),c];if(a.length===30&&b.length===30)return plain;
+  const p0=parseMrz(plain);if(p0&&p0.allOk)return plain;
+  for(const x of variants(a))for(const y of variants(b)){const r=parseMrz([x,y,c]);if(r&&r.allOk)return [x,y,c]}
+  return plain}
+/* per-character majority vote over several frames: one blurry frame can't flip a digit */
+function vote(reads){const out=[];for(let k=0;k<3;k++){let s='';for(let i=0;i<30;i++){const c={};reads.forEach(r=>{const ch=r[k][i];c[ch]=(c[ch]||0)+1});s+=Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]}out.push(s)}return out}
+
+/* ---------- assessment ---------- */
+function assess(r){
+  const ch=[],dob=yymmdd(r.dob,false),exp=yymmdd(r.exp,true),dobOk=dob&&cd(r.dob)==+r.dobCk;
+  ch.push(cd(r.docNo)==+r.docCk?['p','docOk']:['f','docBad']);
+  ch.push(dobOk?['p','dobOk']:['f','dobBad']);
+  ch.push(exp&&cd(r.exp)==+r.expCk?['p','expOk']:['f','expBad']);
+  ch.push(r.compCalc==+r.comp?['p','compOk']:['f','compBad']);
+  if(r.idNo)ch.push(ilId(r.idNo)?['p','idOk']:['f','idBad']);
+  if(r.state!=='ISR')ch.push(['w','foreign',0,r.state.replace(/</g,'')]);
+  const [a,b,c]=r.lines,nat=b.slice(15,18);let sOk=true;
+  if(a[0]!=='I'){ch.push(['f','docType']);sOk=false}
+  if(!/[MF<]/.test(b[7])){ch.push(['f','sexBad']);sOk=false}
+  if(!/^[A-Z<]+$/.test(c)||!c.includes('<<')){ch.push(['f','nameBad']);sOk=false}
+  if(r.state==='ISR'&&nat!=='ISR'){ch.push(['w','natBad',0,nat.replace(/</g,'')]);sOk=false}
+  if(exp){const lim=new Date(today());lim.setMonth(lim.getMonth()+126);if(exp>lim){ch.push(['f','tooLong']);sOk=false}}
+  if(dob){const a2=ageOf(dob);if(a2<0||a2>110){ch.push(['f','dobFuture']);sOk=false}}
+  if(sOk&&r.state==='ISR')ch.push(['p','structOk']);
+  const expired=!!(exp&&exp<today());if(expired)ch.push(['w','expired']);
+  return {r,ch,age:dobOk?ageOf(dob):null,expired,dob,exp,idNo:r.idNo,name:[r.first,r.last].filter(Boolean).join(' '),quick:false}}
+/* groups of checks shown in the result; each entry: [type p/f/w, key, infoOnly, ...args] */
+function groups(x){const n=minAge(),g=[];const data=x.ch.slice();
+  if(x.age!=null)data.unshift(x.age>=n?['p','ageOk',1,x.age,n]:['f','ageNo',1,x.age,n]);
+  if(x.cons)data.push(['p','consensus',1,x.cons]);
+  if(!(x.fm&&x.fm.some(c=>c[0]==='p')))data.push(['w',x.quick?(x.frontOnly?'frontOnlyNote':'partial'):'face',1]);
+  g.push(['gData',data]);if(x.pr)g.push(['gPrint',[x.pr]]);if(x.fr&&x.fr.length)g.push(['gFront',x.fr]);if(x.chip&&x.chip.length)g.push(['gChip',x.chip]);
+  if(x.fm&&x.fm.length)g.push(['gFace',x.fm]);if(x.hist&&x.hist.length)g.push(['gHist',x.hist]);return g}
+function verdict(x){const n=minAge(),G=groups(x),all=G.flatMap(g=>g[1]);
+  const failed=all.filter(c=>c[0]==='f'&&!c[2]).length,warns=all.filter(c=>c[0]==='w'&&!c[2]).length;let k,title;
+  if(x.age!=null&&x.age<n&&!failed){k='no';title=t('deny',n)}
+  else if(failed){k='no';title=t('reject')}
+  else if(x.quick){k='warn';title=x.age==null?t('manualChk'):t('quickOk')}
+  else if(x.expired||warns){k='warn';title=t('manualChk')}
+  else{k='ok';title=t('allow')}
+  const wc=all.find(c=>c[0]==='f'&&!c[2])||all.find(c=>c[0]==='f')||all.find(c=>c[0]==='w'&&!c[2]),why=wc?[wc[1]].concat(wc[1]==='idFrontOnly'?[]:wc.slice(3)):null;
+  return {k,title,G,failed,warns,why}}
+
+/* ---------- result view ---------- */
+let last=null,curLog=null;
+function render(x){const v=verdict(x);$('res').hidden=false;
+  $('vb').className='vb '+v.k;$('ageBig').textContent=x.age==null?'?':x.age;$('ageLbl').textContent=x.age==null?t('unknownAge'):t('years');
+  $('verdict').textContent=v.title;$('vsub').textContent=v.failed?t('subNo',v.failed):v.warns?t('subWarn',v.warns):t('subOk');
+  const pics=[];if(x.cardFace||x.snapF)pics.push(`<figure><img src="${x.cardFace||x.snapF}" class="${x.cardFace?'':'card'}"><figcaption>${esc(t('sFront'))}</figcaption></figure>`);
+  if(x.live)pics.push(`<div class="mt" style="color:${x.fmPct>=70?'var(--ok)':x.fmPct>=50?'var(--warn)':'var(--no)'}">${x.fmPct!=null?x.fmPct+'%':'—'}<small>${esc(t('sFace'))}</small></div><figure><img src="${x.live}"><figcaption>${esc(t('sFace'))}</figcaption></figure>`);
+  if(!pics.length&&x.snap)pics.push(`<figure><img src="${x.snap}" class="card"><figcaption>${esc(t('sBack'))}</figcaption></figure>`);
+  $('pics').innerHTML=pics.join('');$('who').innerHTML=x.name||x.dob?`${x.name?`<b>${esc(x.name)}</b>`:''}${x.dob?esc(t('born',fmt(x.dob))):''}`:'';
+  const li=c=>`<li class="${c[0]}"><i>${c[0]==='p'?'✓':c[0]==='f'?'✕':'!'}</i><span>${esc(t(c[1],...c.slice(3)))}</span></li>`;
+  $('groups').innerHTML=v.G.map(([gk,list],gi)=>{const cnt=k=>list.filter(c=>c[0]===k).length,bad=list.some(c=>c[0]!=='p'&&!c[2]);
+    return `<details class="grp" ${bad||gi===0?'open':''}><summary>${esc(t(gk))}<span class="n">${['p','f','w'].map(k=>cnt(k)?`<span class="pill ${k}">${k==='p'?'✓':k==='f'?'✕':'!'} ${cnt(k)}</span>`:'').join('')}</span></summary><ul>${list.map(li).join('')}</ul></details>`}).join('');
+  $('rBlack').hidden=!(x.hash&&v.k!=='ok');$('rBlack').textContent=x.hash&&black().includes(x.hash)?t('blackRem'):t('blackAdd');
+  return v}
+function finish(x,upd){last=x;const v=render(x);
+  if(upd&&curLog){curLog.k=v.k;curLog.why=v.why}else{curLog={t:Date.now(),k:v.k,why:v.why};LOG.unshift(curLog)}saveLog();renderLog();
+  if(!upd)vib(v.k==='ok'?80:[150,80,150]);return v}
+
+const whyT=w=>Array.isArray(w)?t(w[0],...w.slice(1)):t(w,'','');
+/* ---------- door log (persisted per shift: time, result, reason only) ---------- */
+const LOG=store.json('idc_log',[]);const saveLog=()=>store.put('idc_log',LOG.slice(0,500));
+function renderLog(){const n=k=>LOG.filter(x=>x.k===k).length,lbl={ok:'sOk',no:'sNo',warn:'sWarn'},col={ok:'var(--ok)',no:'var(--no)',warn:'var(--warn)'};
+  $('stats').innerHTML=['ok','no','warn'].map(k=>`<div class="stat"><b style="color:${col[k]}">${n(k)}</b><span>${t(lbl[k])}</span></div>`).join('');
+  $('logBox').innerHTML=LOG.length?LOG.slice(0,80).map(x=>`<div class="ev"><span class="dot" style="background:${col[x.k]}"></span><span class="t">${hm(new Date(x.t))}</span><span class="m"><b>${esc(t(lbl[x.k]))}</b>${x.why?` · <span style="color:var(--mu)">${esc(whyT(x.why))}</span>`:''}</span></div>`).join(''):`<div class="empty">${t('none')}</div>`;
+  $('hSub').innerHTML=`<span class="ltr">✓ ${n('ok')} · ✕ ${n('no')} · ! ${n('warn')}</span>`}
+
+/* ---------- repeated ID & blacklist (only a one-way fingerprint of the number is kept) ---------- */
+async function idHash(id){const s='mishmar-door|'+id;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].slice(0,10).map(x=>x.toString(16).padStart(2,'0')).join('')}
+  catch(e){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}}
+const black=()=>store.json('idc_black',[]);
+async function history(x){const id=x.idNo;if(!id)return;const h=await idHash(id);x.hash=h;x.hist=[];
+  if(black().includes(h))x.hist.push(['f','blacklisted']);
+  if(OPT.rep){const seen=store.json('idc_seen',[]).filter(s=>Date.now()-s.t<14*3600e3),hit=seen.find(s=>s.h===h);
+    x.hist.push(hit?['w','seenBefore',0,hm(new Date(hit.t))]:['p','seenNo',1]);if(!hit)seen.push({h,t:Date.now()});store.put('idc_seen',seen)}}
+function toggleBlack(){if(!last||!last.hash)return;const b=black(),i=b.indexOf(last.hash);if(i>=0)b.splice(i,1);else b.push(last.hash);store.put('idc_black',b);
+  last.hist=(last.hist||[]).filter(c=>c[1]!=='blacklisted');if(i<0){toast(t('blackAdded'));last.hist.unshift(['f','blacklisted'])}render(last);renderSet()}
+
+/* ---------- print / font consistency of the code lines ----------
+   The code lines use one fixed monospaced font: every letter and digit has the same height, sits on the same
+   baseline and is centred in a fixed-width cell. Digits that were scratched off and re-printed or edited in
+   an image editor usually differ in size, stroke weight, baseline or spacing. We measure every character
+   against its own line and flag outliers. */
+function otsu(g){const h=new Uint32Array(256);g.forEach(v=>h[v]++);let sum=0;for(let i=0;i<256;i++)sum+=i*h[i];let sB=0,wB=0,mx=0,th=128;const N=g.length;
+  for(let i=0;i<256;i++){wB+=h[i];if(!wB)continue;const wF=N-wB;if(!wF)break;sB+=i*h[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)**2;if(v>mx){mx=v;th=i}}return th}
+const med=a=>{const b=a.slice().sort((x,y)=>x-y);return b.length?b[b.length>>1]:0};
+/* robust line fit (Theil–Sen) so a group of edited characters can't drag the reference line towards itself */
+function fitRes(xs,ys){const n=xs.length;if(n<3)return ys.map(y=>y-med(ys));const sl=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(xs[j]-xs[i])>1)sl.push((ys[j]-ys[i])/(xs[j]-xs[i]));
+  const k=med(sl),b=med(ys.map((y,i)=>y-k*xs[i]));return ys.map((y,i)=>y-(b+k*xs[i]))}
+const PW=12,PH=18;
+function patOf(m,W,c,Y0){const p=new Float32Array(PW*PH),w=c.x1-c.x0+1,h=c.y1-c.y0+1;for(let j=0;j<PH;j++)for(let i=0;i<PW;i++){let s2=0,n=0;
+  const xa=c.x0+Math.floor(i*w/PW),xb=c.x0+Math.max(Math.floor(i*w/PW)+1,Math.floor((i+1)*w/PW)),ya=Y0+c.y0+Math.floor(j*h/PH),yb=Y0+c.y0+Math.max(Math.floor(j*h/PH)+1,Math.floor((j+1)*h/PH));
+  for(let y=ya;y<yb;y++)for(let x=xa;x<xb;x++){s2+=m[y*W+x];n++}p[j*PW+i]=n?s2/n:0}return p}
+function printCheck(cv,lines){try{
+  const W=cv.width,H=cv.height,d=cv.getContext('2d').getImageData(0,0,W,H).data,g=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++)g[i]=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)|0;
+  const th=otsu(g),m=new Uint8Array(W*H);for(let i=0;i<W*H;i++)m[i]=g[i]<th?1:0;
+  /* rows of text from the horizontal profile */
+  const prof=new Float32Array(H);for(let y=0;y<H;y++){let c=0;for(let x=0;x<W;x++)c+=m[y*W+x];prof[y]=c}
+  const pm=Math.max(...prof),runs=[];let y0=-1;for(let y=0;y<=H;y++){const on=y<H&&prof[y]>pm*.12;if(on&&y0<0)y0=y;if(!on&&y0>=0){if(y-y0>=4)runs.push([y0,y-1]);y0=-1}}
+  if(runs.length<3)return null;const rows=runs.map(r=>({r,mass:prof.slice(r[0],r[1]+1).reduce((a,b)=>a+b,0)})).sort((a,b)=>b.mass-a.mass).slice(0,3).map(o=>o.r).sort((a,b)=>a[0]-b[0]);
+  const chars=[];let missing=0;
+  rows.forEach(([ry0,ry1],k)=>{const p2=Math.round((ry1-ry0)*.35),Y0=Math.max(0,ry0-p2),Y1=Math.min(H-1,ry1+p2),SH=Y1-Y0+1;
+   const lab=new Int32Array(W*SH);let L=0;const comps=[];
+   for(let yy=0;yy<SH;yy++)for(let x=0;x<W;x++){const i=yy*W+x;if(!m[(yy+Y0)*W+x]||lab[i])continue;L++;const st=[i];lab[i]=L;let n=0,x0=x,x1=x,a0=yy,a1=yy;
+    while(st.length){const j=st.pop(),jx=j%W,jy=(j/W)|0;n++;if(jx<x0)x0=jx;if(jx>x1)x1=jx;if(jy<a0)a0=jy;if(jy>a1)a1=jy;
+     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=jx+dx,ny=jy+dy;if(nx<0||ny<0||nx>=W||ny>=SH)continue;const q=ny*W+nx;if(m[(ny+Y0)*W+nx]&&!lab[q]){lab[q]=L;st.push(q)}}}
+    comps.push({x0,x1,y0:a0,y1:a1,n})}
+   const rh=ry1-ry0+1,big=comps.filter(c=>{const cy=(c.y0+c.y1)/2+Y0;return c.n>=rh*rh*.02&&c.y1-c.y0>=rh*.25&&c.y1-c.y0<=rh*1.5&&cy>=ry0-rh*.15&&cy<=ry1+rh*.15});if(big.length<10){missing+=30;return}
+   /* cell grid from the spacing between characters (fixed pitch), anchored on the first character */
+   big.sort((p1,p2)=>p1.x0+p1.x1-p2.x0-p2.x1);const cxs=big.map(c=>(c.x0+c.x1)/2),gaps=[];for(let i=1;i<cxs.length;i++)if(cxs[i]-cxs[i-1]>rh*.3)gaps.push(cxs[i]-cxs[i-1]);
+   let pitch=med(gaps)||rh*.7,a0=cxs[0];const idx=cxs.map(x=>Math.round((x-a0)/pitch)),sl=[];
+   for(let i=0;i<cxs.length;i++)for(let j=i+1;j<cxs.length;j++)if(idx[j]!==idx[i])sl.push((cxs[j]-cxs[i])/(idx[j]-idx[i]));pitch=med(sl)||pitch;a0=med(cxs.map((x,i)=>x-pitch*idx[i]));
+   const Lf=a0-pitch/2,cells=[];
+   big.forEach(c=>{const ci=Math.max(0,Math.min(29,Math.round(((c.x0+c.x1)/2-a0)/pitch)));const e=cells[ci];
+    if(!e)cells[ci]={...c};else Object.assign(e,{x0:Math.min(e.x0,c.x0),x1:Math.max(e.x1,c.x1),y0:Math.min(e.y0,c.y0),y1:Math.max(e.y1,c.y1),n:e.n+c.n})});
+   const line=lines[k]||'';const row=[];
+   for(let i=0;i<30;i++){const ch=line[i];if(!ch||ch==='<')continue;const c=cells[i];if(!c){missing++;continue}
+    const h=c.y1-c.y0+1,cx=(c.x0+c.x1)/2;row.push({k,i,ch,h,wd:(c.x1-c.x0+1)/pitch,base:c.y1,cx,off:(cx-(Lf+(i+.5)*pitch))/pitch,ink:c.n/(h*(c.x1-c.x0+1)),pat:patOf(m,W,c,Y0)})}
+   if(row.length<6)return;const xs=row.map(o=>o.cx),hr=fitRes(xs,row.map(o=>o.h)),br=fitRes(xs,row.map(o=>o.base)),mh=med(row.map(o=>o.h));
+   const offs=fitRes(xs,row.map(o=>o.off));
+   row.forEach((o,j)=>{o.db=br[j]/mh;o.dx=offs[j];chars.push(o)})});
+  if(chars.length<25||missing>8)return null;
+  /* letter height: one font size for all three lines, so fit it over every character at once (an edited block is a small minority) */
+  {const hr=fitRes(chars.map(o=>o.cx),chars.map(o=>o.h)),mh=med(chars.map(o=>o.h))||1;chars.forEach((o,j)=>o.dh=hr[j]/mh)}
+  /* same character printed in several places must look the same: compare shape, stroke weight and width with its twins */
+  const by={};chars.forEach(o=>(by[o.ch]=by[o.ch]||[]).push(o));
+  Object.values(by).forEach(G=>{if(G.length<3){G.forEach(o=>{o.ds=0;o.di=1;o.dw=1});return}const mp=new Float32Array(PW*PH);
+   for(let q=0;q<PW*PH;q++)mp[q]=med(G.map(o=>o.pat[q]));const mi=med(G.map(o=>o.ink))||1,mw=med(G.map(o=>o.wd))||1;
+   G.forEach(o=>{let d=0;for(let q=0;q<PW*PH;q++)d+=Math.abs(o.pat[q]-mp[q]);o.ds=d/(PW*PH);o.di=o.ink/mi;o.dw=o.wd/mw})});
+  chars.forEach(o=>{o.bad=Math.abs(o.dh)>.09||Math.abs(o.db)>.1||Math.abs(o.dx)>.28||o.ds>.2||o.di<.78||o.di>1.25||o.dw<.82||o.dw>1.2});
+  const bad=chars.filter(o=>o.bad);return {n:chars.length,bad,missing}}catch(e){return null}}
+function printVerdict(pc){if(!pc)return ['w','fontNa'];if(pc.bad.length>pc.n*.22)return ['w','fontNa'];
+  const F={fDob:o=>o.k===1&&o.i<=6,fExp:o=>o.k===1&&o.i>=8&&o.i<=14,fDoc:o=>o.k===0&&o.i>=5&&o.i<=14,fId:o=>o.k===0&&o.i>=15},hit=[];
+  for(const [f,fn] of Object.entries(F)){const nb=pc.bad.filter(fn).length;if(nb)hit.push([f,nb])}
+  const other=pc.bad.length-hit.reduce((a,h)=>a+h[1],0);
+  if(hit.length&&(hit.some(h=>h[1]>=2)||pc.bad.length<=3)&&other<=2)return ['f','fontBad',0,hit.map(h=>t(h[0])).join(' / ')];
+  if(pc.bad.length>=3)return ['w','fontOdd'];return ['p','fontOk']}
+/* the 3 code lines from Tesseract line boxes (falls back to the whole crop) */
+function bandFromOcr(src,res){try{const ls=(res&&res.data&&res.data.lines||[]).filter(l=>{const z=(l.text||'').replace(/\s/g,'');return z.length>=24&&z.length<=36}).slice(-3);
+  if(ls.length<3)return src;const x0=Math.min(...ls.map(l=>l.bbox.x0)),x1=Math.max(...ls.map(l=>l.bbox.x1)),y0=Math.min(...ls.map(l=>l.bbox.y0)),y1=Math.max(...ls.map(l=>l.bbox.y1));
+  const px=(y1-y0)*.08,c=document.createElement('canvas'),X0=Math.max(0,x0-px),Y0=Math.max(0,y0-px),W=Math.min(src.width,x1+px)-X0,H=Math.min(src.height,y1+px)-Y0;
+  c.width=W;c.height=H;c.getContext('2d').drawImage(src,X0,Y0,W,H,0,0,W,H);return c}catch(e){return src}}
+/* ---------- front side ---------- */
+function colorfulness(cv){const s=document.createElement('canvas'),W=160,H=Math.round(160*cv.height/cv.width);s.width=W;s.height=H;const x=s.getContext('2d');x.drawImage(cv,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data;let n=0,mr=0,my=0,sr=0,sy=0;for(let i=0;i<d.length;i+=4){const rg=d[i]-d[i+1],yb=(d[i]+d[i+1])/2-d[i+2];mr+=rg;my+=yb;sr+=rg*rg;sy+=yb*yb;n++}
+  mr/=n;my/=n;return Math.sqrt(sr/n-mr*mr+sy/n-my*my)+.3*Math.sqrt(mr*mr+my*my)}
+function sharpness(cv){const s=document.createElement('canvas'),W=400,H=Math.round(400*cv.height/cv.width);s.width=W;s.height=H;const x=s.getContext('2d');x.drawImage(cv,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,g=i=>d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;let m=0,v=0,n=0;
+  for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const i=y*W+X,l=4*g(i)-g(i-1)-g(i+1)-g(i-W)-g(i+W);m+=l;v+=l*l;n++}m/=n;return v/n-m*m}
+const dKey=d=>d?d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate():'';
+function frontParse(txt){const dates=[];(txt.match(/\b\d{1,2}[.\/\-]\d{1,2}[.\/\-](19|20)\d{2}\b/g)||[]).forEach(z=>{const [dd,mm,yy]=z.split(/[.\/\-]/).map(Number),dt=new Date(yy,mm-1,dd);
+   if(dt.getMonth()===mm-1&&dt.getDate()===dd)dates.push(dt)});
+  const ids=new Set();txt.split('\n').forEach(l=>{const dg=l.replace(/[^\d]/g,'');for(let i=0;i+9<=dg.length;i++){const z=dg.slice(i,i+9);if(ilId(z))ids.add(z)}});
+  (txt.replace(/[^\d]/g,'').match(/\d{9}/g)||[]).forEach(z=>{if(ilId(z))ids.add(z)});return {dates,ids:[...ids]}}
+
+
+/* ---------- engines: offline copies inside the APK, internet (CDN) otherwise ---------- */
+let VEND=null;const vendor=async()=>{if(VEND)return VEND;try{const r=await fetch('vendor/vendor.json',{cache:'no-store'});VEND=r.ok?await r.json():{}}catch(e){VEND={}}return VEND};
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+let workerP=null;
+function getWorker(){
+  if(window.__testWorker)return Promise.resolve(window.__testWorker);
+  if(workerP)return workerP;hint('loading',true);
+  workerP=(async()=>{const V=await vendor();let w=null;
+    if(V.tess){try{await loadScript('vendor/tesseract/tesseract.min.js');w=await Tesseract.createWorker('eng',1,{workerPath:new URL('vendor/tesseract/worker.min.js',location.href).href,corePath:new URL('vendor/tesseract/core',location.href).href,langPath:new URL('vendor/tesseract/lang',location.href).href,gzip:true});VEND.used='local'}catch(e){w=null}}
+    if(!w){if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');w=await Tesseract.createWorker('eng');VEND.used='cdn'}
+    await w.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<',tessedit_pageseg_mode:'6'});renderSet();return w})().catch(e=>{workerP=null;throw e});
+  return workerP}
+let faceP=null;
+function faceApi(){if(faceP)return faceP;faceP=(async()=>{const V=await vendor();let base='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/';
+    if(V.face){try{await loadScript('vendor/face/face-api.js');base='vendor/face/'}catch(e){}}if(!window.faceapi)await loadScript(base==='vendor/face/'?'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js':base+'dist/face-api.js');
+    const mu=base==='vendor/face/'?'vendor/face/model':base+'model';
+    await faceapi.nets.tinyFaceDetector.loadFromUri(mu);await faceapi.nets.faceLandmark68Net.loadFromUri(mu);await faceapi.nets.faceRecognitionNet.loadFromUri(mu);return faceapi})().catch(e=>{faceP=null;throw e});return faceP}
+async function faceOf(cv){const fa=await faceApi();const all=await fa.detectAllFaces(cv,new fa.TinyFaceDetectorOptions({inputSize:416,scoreThreshold:.4})).withFaceLandmarks().withFaceDescriptors();
+  if(!all.length)return {n:0};all.sort((a,b)=>b.detection.box.area-a.detection.box.area);return {n:all.length,d:all[0].descriptor,box:all[0].detection.box}}
+function cropBox(cv,b,pad){const c=document.createElement('canvas'),w=b.width*(1+pad*2),h=b.height*(1+pad*2.4),x=Math.max(0,b.x-b.width*pad),y=Math.max(0,b.y-b.height*pad*1.6);
+  c.width=240;c.height=320;const g=c.getContext('2d'),s=Math.max(240/w,320/h);g.fillStyle='#000';g.fillRect(0,0,240,320);g.drawImage(cv,x,y,w,h,(240-w*s)/2,(320-h*s)/2,w*s,h*s);return c.toDataURL('image/jpeg',.8)}
+
+/* ---------- camera ---------- */
+const hint=(k,st,...a)=>{$('hint').textContent=k?t(k,...a):'';$('hint').className='hint'+(st?' st':'')};
+function guideRect(v){const r0=v.getBoundingClientRect(),sw=v.videoWidth,sh=v.videoHeight,scale=Math.max(r0.width/sw,r0.height/sh),ox=(sw*scale-r0.width)/2,oy=(sh*scale-r0.height)/2,
+  gW=r0.width*.86,gH=gW*54/85.6,gX=r0.width*.07,gY=(r0.height-gH)/2;return {scale,ox,oy,gW,gH,gX,gY,r0}}
+function grabCard(v,W){const g=guideRect(v),c=document.createElement('canvas');c.width=W;c.height=Math.round(W*54/85.6);
+  c.getContext('2d').drawImage(v,(g.gX+g.ox)/g.scale,(g.gY+g.oy)/g.scale,g.gW/g.scale,g.gH/g.scale,0,0,c.width,c.height);return c}
+function cropBand(v){const g=guideRect(v),bx=g.gX+g.gW*.02,by=g.gY+g.gH*.58,bw=g.gW*.96,bh=g.gH*.40,sx=(bx+g.ox)/g.scale,sy=(by+g.oy)/g.scale,sW=bw/g.scale,sH=bh/g.scale;
+  const c=document.createElement('canvas'),W=1400,H=Math.round(W*sH/sW);c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.filter='grayscale(1) contrast(1.6)';x.drawImage(v,sx,sy,sW,sH,0,0,W,H);return c}
+/* region of the guide box (fractions of its height), at real camera resolution */
+function cropRegion(v,y0,y1,W){const g=guideRect(v),bx=g.gX+g.gW*.02,by=g.gY+g.gH*y0,bw=g.gW*.96,bh=g.gH*(y1-y0),sx=(bx+g.ox)/g.scale,sy=(by+g.oy)/g.scale,sW=bw/g.scale,sH=bh/g.scale;
+  const c=document.createElement('canvas');c.width=W;c.height=Math.round(W*sH/sW);c.getContext('2d').drawImage(v,sx,sy,sW,sH,0,0,c.width,c.height);return c}
+/* preprocessing variants: plain contrast, or local (adaptive) threshold that survives shadows and uneven light */
+function prep(src,mode){const W=src.width,H=src.height,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
+  if(mode!=='adapt'){x.filter='grayscale(1) contrast(1.6)';x.drawImage(src,0,0);return c}
+  x.drawImage(src,0,0);const im=x.getImageData(0,0,W,H),d=im.data,g=new Float64Array(W*H),I=new Float64Array((W+1)*(H+1));
+  for(let i=0;i<W*H;i++)g[i]=d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;
+  for(let y=0;y<H;y++){let rs=0;for(let X=0;X<W;X++){rs+=g[y*W+X];I[(y+1)*(W+1)+X+1]=I[y*(W+1)+X+1]+rs}}
+  const r=Math.max(8,Math.round(H/12));for(let y=0;y<H;y++)for(let X=0;X<W;X++){const x0=Math.max(0,X-r),x1=Math.min(W,X+r+1),y0=Math.max(0,y-r),y1=Math.min(H,y+r+1),
+    m=(I[y1*(W+1)+x1]-I[y0*(W+1)+x1]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0])/((x1-x0)*(y1-y0)),v=g[y*W+X]<m*.88?0:255,o=(y*W+X)*4;d[o]=d[o+1]=d[o+2]=v;d[o+3]=255}
+  x.putImageData(im,0,0);return c}
+function rotC(src,deg){if(!deg)return src;const c=document.createElement('canvas'),q=deg%180!==0;c.width=q?src.height:src.width;c.height=q?src.width:src.height;const x=c.getContext('2d');
+  x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(src,-src.width/2,-src.height/2);return c}
+function glare(c){const s=document.createElement('canvas'),W=200,H=Math.max(1,Math.round(200*c.height/c.width));s.width=W;s.height=H;const x=s.getContext('2d');x.drawImage(c,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>248&&d[i+1]>248&&d[i+2]>248)n++;return n/(W*H)}
+/* try several crops / preprocessings / rotations until every check digit passes */
+async function deepRead(w,cands,onStep){let best=null;const total=cands.length;
+  for(let i=0;i<total;i++){const c=cands[i]();onStep&&onStep(i+1,total);let res=null;try{res=await w.recognize(c)}catch(e){}
+    const ls=res&&linesFromText(res.data.text||''),r=ls&&parseMrz(ls);if(r){if(r.allOk)return {r,res,img:c};if(!best)best={r,res,img:c}}}
+  return best}
+function grabFull(v){const c=document.createElement('canvas'),k=Math.min(1,1280/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);return c}
+let stream=null,scanning=false;
+async function startCam(){if(stream)return true;if(!navigator.mediaDevices?.getUserMedia){camMsg('camBlocked');return false}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}catch(e){camMsg(e&&e.name==='NotAllowedError'?'camDenied':'camBlocked');return false}
+  const v=$('video');v.srcObject=stream;await v.play().catch(()=>{});$('camoff').hidden=true;
+  const tr=stream.getVideoTracks()[0],caps=tr.getCapabilities?tr.getCapabilities():{};$('torch').hidden=!caps.torch;
+  try{if(caps.focusMode&&caps.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+  setStep(step);return true}
+function stopCam(){scanning=false;if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}camMsg('camIdle')}
+function camMsg(k){$('camoff').hidden=false;$('camMsg').textContent=t(k)}
+
+/* ---------- step flow: back → front → chip → face ---------- */
+const NFC=()=>{try{return !!(window.AndroidApp&&AndroidApp.hasNfc&&AndroidApp.hasNfc())}catch(e){return false}};
+let step='back',flow=[],skipped=new Set();
+function plan(base){flow=['back'];if(OPT.front)flow.push('front');if(OPT.chip&&NFC()&&base)flow.push('chip');if(OPT.face)flow.push('face');return flow}
+const ICON={back:'🔁',front:'🪪',chip:'📶',face:'🙂'},SK={back:'sBack',front:'sFront',chip:'sChip',face:'sFace'};
+function drawSteps(){const fl=flow.length?flow:plan(true),cur=fl.indexOf(step);$('steps').innerHTML=fl.map((s,i)=>`<div class="${s===step?'on':i<cur?(skipped.has(s)?'skip':'done'):''}"><i>${ICON[s]}</i>${t(SK[s])}</div>`).join('')}
+function setStep(s){step=s;const cam=$('cam');cam.className='cam m-'+s;$('still').hidden=true;$('aHolo').hidden=s!=='front';$('aSkip').hidden=s==='back'||s==='done';
+  const m=$('aMain');m.hidden=false;m.disabled=false;
+  if(s==='back'){m.textContent=t('capBack');m.hidden=!stream;hint('hBack');if(stream)scan()}
+  else if(s==='front'){m.textContent=t('capFront');hint('hFront',true)}
+  else if(s==='face'){m.textContent=t('capFace');hint('hFace',true);faceApi().catch(()=>{})}
+  else if(s==='chip'){m.textContent=t('readChip');hint('hChip',true);$('chipMsg').textContent=t('hChip')}
+  else{m.hidden=true;$('aSkip').hidden=true;hint('')}
+  drawSteps()}
+function nextStep(){if(step==='chip')nfcStop();const i=flow.indexOf(step);const n=flow[i+1];if(n)setStep(n);else{setStep('done');$('rNext').scrollIntoView({behavior:'smooth',block:'center'})}}
+function newId(){scanning=false;scanGen++;lastKeyT=Date.now();nfcStop();last=null;curLog=null;$('res').hidden=true;skipped=new Set();$('cam').classList.remove('found');plan(true);setStep('back');if(!stream)startCam();scrollTo({top:0,behavior:'smooth'})}
+
+/* back side: continuous OCR with per-character voting */
+let scanGen=0,lastKey='',lastKeyT=0;
+async function scan(){if(scanning||!stream||step!=='back')return;scanning=true;const gen=++scanGen;$('cam').classList.remove('found');
+  let w;try{w=await getWorker()}catch(e){hint('noOcr',true);scanning=false;return}hint('hBack');
+  const v=$('video'),reads=[],cnt={},bands={},t0=Date.now();let it=0,lastSeen=0;
+  /* each frame tries the next crop/preprocessing: code band, lower half, whole card × contrast / adaptive */
+  const CROPS=[[.56,1],[.42,1],[0,1]];
+  while(scanning&&step==='back'&&gen===scanGen){if(!v.videoWidth){await new Promise(r=>setTimeout(r,200));continue}
+    await new Promise(r=>setTimeout(r,40));const cr=CROPS[it%3],mode=Math.floor(it/3)%2?'plain':'adapt';it++;
+    const raw=cropRegion(v,cr[0],cr[1],1400),band=prep(raw,mode);let res=null;try{res=await w.recognize(band)}catch(e){}if(!scanning||step!=='back'||gen!==scanGen)break;
+    const ls=res&&linesFromText(res.data.text||'');const r1=ls&&parseMrz(ls);
+    if(!r1){const el=Date.now()-t0;if(it%6===0){const gl=glare(raw);if(gl>.03)hint('tipGlare',true);else if(el>9000&&Date.now()-lastSeen>6000)hint('tipClose',true);else if(Date.now()-lastSeen>4000)hint('hBack')}continue}
+    lastSeen=Date.now();hint('seen',true);
+    const key=r1.lines.join('|');if(key===lastKey&&Date.now()-lastKeyT<6000)continue;cnt[key]=(cnt[key]||0)+1;reads.push(r1.lines);if(reads.length>7)reads.shift();
+    const shp=sharpness(raw);if(!bands[key]||shp>bands[key].shp)bands[key]={shp,img:prep(raw,'plain'),res};
+    const vr=reads.length>=3?parseMrz(vote(reads)):null;let acc=null,n=0;
+    if(r1.allOk&&cnt[key]>=2){acc=r1;n=cnt[key]}else if(vr&&vr.allOk){acc=vr;n=reads.length}else if(cnt[key]>=4){acc=r1;n=cnt[key]}
+    if(acc){scanning=false;const bb=bands[acc.lines.join('|')]||bands[key];await accept(acc,n,bb.img,bb.res,grabCard(v,428));break}}}
+async function accept(acc,n,img,res,card){lastKey=acc.lines.join('|');lastKeyT=Date.now();$('cam').classList.add('found');$('mrz').value=acc.lines.join('\n');
+  const x=assess(acc);x.cons=n;x.pr=printVerdict(printCheck(bandFromOcr(img,res),acc.lines));x.snap=card.toDataURL('image/jpeg',.7);
+  await history(x);plan(x);finish(x);vib(60);nextStep()}
+/* manual capture of the back side: one sharp frame, read hard */
+async function captureBack(){const v=$('video');if(!stream||!v.videoWidth)return;scanning=false;scanGen++;const m=$('aMain');m.disabled=true;
+  try{const w=await getWorker();const card=grabCard(v,1600),cands=[];
+    [[.56,1],[.42,1],[0,1]].forEach(([y0,y1])=>['plain','adapt'].forEach(md=>cands.push(()=>prep(cropRegion(v,y0,y1,1600),md))));
+    const frozen=cands.map(f=>{const c=f();return ()=>c});
+    const r=await deepRead(w,frozen,(i,n)=>hint('readingN',true,i,n));
+    if(r&&r.r.allOk){await accept(r.r,1,r.img,r.res,card);return}
+    hint(r?'badDigits':'badRead',true);toast(t(r?'badDigits':'tipClose'),3500);setTimeout(()=>{if(step==='back'){hint('hBack');scan()}},2500)}
+  finally{m.disabled=false}}
+
+/* front side */
+async function analyzeFront(cv,base){let w;try{w=await getWorker()}catch(e){hint('noOcr',true);return}hint('reading2',true);
+  let txt='';try{await w.setParameters({tessedit_char_whitelist:'0123456789./- ',tessedit_pageseg_mode:'11'});
+    const g=document.createElement('canvas');g.width=cv.width;g.height=cv.height;const gx=g.getContext('2d');gx.filter='grayscale(1) contrast(1.5)';gx.drawImage(cv,0,0);txt=(await w.recognize(g)).data.text||''}catch(e){}
+  finally{try{await w.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<',tessedit_pageseg_mode:'6'})}catch(e){}}
+  const fp=frontParse(txt),fr=[],x=base||{ch:[],age:null,expired:false,dob:null,name:'',quick:true,frontOnly:true};
+  if(sharpness(cv)<60)fr.push(['w','blurry']);
+  if(base){const id=x.idNo;
+    if(id)fr.push(fp.ids.includes(id)?['p','idFront']:fp.ids.length?['f','idFrontBad']:['w','idFrontNa']);
+    const born=fp.dates.filter(d=>{const a=ageOf(d);return a>=10&&a<=100}),fut=fp.dates.filter(d=>d>today());
+    if(x.dob)fr.push(fp.dates.some(d=>dKey(d)===dKey(x.dob))?['p','dobFront']:born.length?['f','dobFrontBad']:['w','dobFrontNa']);
+    if(x.exp&&fut.length)fr.push(fut.some(d=>dKey(d)===dKey(x.exp))?['p','expFront']:['w','expFrontBad'])}
+  else{const id=fp.ids[0];x.ch.push(id?['p','idFrontOnly',0,id]:['w','idFrontNa']);x.idNo=id||null;
+    const now=today(),cand=fp.dates.filter(d=>{const a=ageOf(d);return a>=10&&a<=100}).sort((a,b)=>a-b);
+    if(cand.length){x.dob=cand[0];x.age=ageOf(x.dob)}else x.ch.push(['w','dobFrontNa']);
+    if(fp.dates.length&&!fp.dates.some(d=>d>now)&&fp.dates.some(d=>ageOf(d)<10)){x.expired=true;x.ch.push(['w','expired'])}
+    if(x.idNo)await history(x)}
+  fr.push(colorfulness(cv)<9?['w','bwCopy']:['p','colorOk']);
+  try{const f=await faceOf(cv);fr.push(f.n===1?['p','faceOk']:f.n===0?['w','faceNo']:['w','faceMany']);if(f.n){x.cardDesc=f.d;x.cardFace=cropBox(cv,f.box,.35)}}catch(e){}
+  x.fr=(x.fr||[]).filter(c=>c[1]==='holoOk'||c[1]==='holoNo').concat(fr);x.snapF=cv.toDataURL('image/jpeg',.75);hint('');
+  if(!base){plan(null);flow=flow.filter(s=>s!=='back'&&s!=='chip');skipped.add('back')}
+  finish(x,!!base);return x}
+async function shootFront(){const v=$('video');if(!stream||!v.videoWidth)return;$('aMain').disabled=true;
+  try{await analyzeFront(grabCard(v,1400),last)}finally{$('aMain').disabled=false}nextStep()}
+
+/* hologram: tilt the card for ~3 s; a hologram changes hue in a few spots while the rest of the card only gets brighter/darker */
+async function holoCheck(){const v=$('video');if(!stream||!v.videoWidth)return;const btn=$('aHolo');btn.disabled=true;hint('holoRun',true);const pg=$('prog'),bar=pg.firstChild;pg.style.display='block';
+  const GX=16,GY=10,F=[];for(let f=0;f<24;f++){const c=grabCard(v,160),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,W=c.width,H=c.height,cell=[];
+    for(let gy=0;gy<GY;gy++)for(let gx=0;gx<GX;gx++){let rg=0,yb=0,L=0,n=0;for(let y=Math.floor(gy*H/GY);y<Math.floor((gy+1)*H/GY);y++)for(let x=Math.floor(gx*W/GX);x<Math.floor((gx+1)*W/GX);x++){const i=(y*W+x)*4,r=d[i],g=d[i+1],b=d[i+2];rg+=r-g;yb+=(r+g)/2-b;L+=(r+g+b)/3;n++}
+      cell.push([rg/n,yb/n,L/n])}F.push(cell);bar.style.width=((f+1)/24*100)+'%';await new Promise(r=>setTimeout(r,110))}
+  pg.style.display='none';bar.style.width='0';btn.disabled=false;
+  const sc=[];for(let i=0;i<GX*GY;i++){const a=F.map(f=>f[i]),m=k=>a.reduce((s,z)=>s+z[k],0)/a.length,sd=k=>{const mm=m(k);return Math.sqrt(a.reduce((s,z)=>s+(z[k]-mm)**2,0)/a.length)};
+    sc.push(Math.hypot(sd(0),sd(1))/(1+sd(2)*.15))}
+  const s2=sc.slice().sort((a,b)=>a-b),p90=s2[Math.floor(s2.length*.95)],p50=s2[Math.floor(s2.length*.5)],score=p90-p50*1.5;
+  const res=score>9?['p','holoOk',1]:['w','holoNo',1];hint('hFront',true);
+  if(last){last.fr=(last.fr||[]).filter(c=>c[1]!=='holoOk'&&c[1]!=='holoNo');last.fr.unshift(res);finish(last,true)}else toast(t(res[1]));return {score,res}}
+
+/* face match: the person in front of the guard vs the photo on the card */
+async function shootFace(){const v=$('video');if(!stream||!v.videoWidth||!last)return;$('aMain').disabled=true;hint('faceLoading',true);const fm=[];
+  try{const live=grabFull(v);const f=await faceOf(live);
+    if(!f.n)fm.push(['w','fmNoFace']);else if(!last.cardDesc)fm.push(['w','fmNoCard']);
+    else{const d=faceapi.euclideanDistance(f.d,last.cardDesc),pct=Math.max(0,Math.min(100,Math.round(155-158*d)));last.fmPct=pct;
+      fm.push(d<.5?['p','fmOk',0,pct]:d<.68?['w','fmMaybe',0,pct]:['f','fmNo',0,pct])}
+    if(f.n)last.live=cropBox(live,f.box,.35)}
+  catch(e){fm.push(['w','faceFail'])}finally{$('aMain').disabled=false;hint('')}
+  last.fm=fm;finish(last,true);if(!fm.some(c=>c[1]==='fmNoFace'))nextStep()}
+
+/* chip (Android app with NFC): reads the text data group and the security object only, never the biometric photo */
+function nfcStop(){try{window.AndroidApp&&AndroidApp.nfcStop&&AndroidApp.nfcStop()}catch(e){}}
+function readChip(){const x=last;if(!x||!x.r)return nextStep();try{if(!AndroidApp.nfcOn()){toast(t('chipNoNfc'),3500);AndroidApp.nfcSettings&&AndroidApp.nfcSettings();return}}catch(e){}
+  $('chipMsg').textContent=t('chipWait');$('aMain').disabled=true;
+  window.__nfcSt=k=>{$('chipMsg').textContent=t(k==='reading'?'chipReading':'chipWait')};
+  window.__nfc=res=>{$('aMain').disabled=false;const ch=[];let J=res;try{if(typeof J==='string')J=JSON.parse(J)}catch(e){J={err:'other'}}
+    if(J.err){ch.push(J.err==='access'?['f','chipAccess']:J.err==='lost'?['w','chipLost']:['w','chipErr']);if(J.err==='lost'){$('chipMsg').textContent=t('chipLost');x.chip=ch;finish(x,true);return}}
+    else{ch.push(['p','chipOk']);ch.push(J.hashOk?['p','chipHash']:['f','chipHashBad']);ch.push(J.sigOk===true?['p','chipSig',0,J.country||'?']:J.sigOk===false?['f','chipSigBad']:['w','chipSigNa']);
+      const r=x.r,mis=[],cl=s=>String(s||'').replace(/</g,'').trim();
+      if(cl(J.doc)!==cl(r.docNo))mis.push(t('fDoc'));if(J.dob!==r.dob)mis.push(t('fDob'));if(J.exp!==r.exp)mis.push(t('fExp'));
+      if(J.last&&r.last&&cl(J.last).replace(/\s/g,'')!==r.last.replace(/\s/g,''))mis.push(t('fName'));
+      ch.push(mis.length?['f','chipMis',0,mis.join(' / ')]:['p','chipMatch'])}
+    x.chip=ch;finish(x,true);vib(J.err?[150,80,150]:60);if(!J.err||J.err!=='lost')nextStep()};
+  try{const r=x.r;AndroidApp.nfcRead(r.docNo.replace(/</g,''),r.dob,r.exp)}catch(e){window.__nfc({err:'other'})}}
+
+/* ---------- photo from gallery ---------- */
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';
+  const img=new Image();img.src=URL.createObjectURL(f);await img.decode().catch(()=>{});const k=Math.min(1,2000/img.width),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  if(step==='front'){await analyzeFront(c,last);return nextStep()}
+  if(step==='face'&&last){const fm=[];try{const fc=await faceOf(c);if(!fc.n)fm.push(['w','fmNoFace']);else if(!last.cardDesc)fm.push(['w','fmNoCard']);else{const d=faceapi.euclideanDistance(fc.d,last.cardDesc),pct=Math.max(0,Math.min(100,Math.round(155-158*d)));last.fmPct=pct;fm.push(d<.5?['p','fmOk',0,pct]:d<.68?['w','fmMaybe',0,pct]:['f','fmNo',0,pct]);last.live=cropBox(c,fc.box,.35)}}catch(err){fm.push(['w','faceFail'])}last.fm=fm;finish(last,true);return nextStep()}
+  let w;try{w=await getWorker()}catch(err){hint('noOcr',true);return}
+  const cands=[];[0,90,270,180].forEach(rot=>[[0,1],[.45,1],[.6,1]].forEach(([y0,y1])=>['plain','adapt'].forEach(md=>cands.push(()=>{const r0=rotC(c,rot),h=r0.height,cc=document.createElement('canvas');
+    cc.width=r0.width;cc.height=Math.round(h*(y1-y0));cc.getContext('2d').drawImage(r0,0,h*y0,r0.width,cc.height,0,0,cc.width,cc.height);const k=Math.min(1,1800/cc.width),z=document.createElement('canvas');
+    z.width=cc.width*k;z.height=cc.height*k;z.getContext('2d').drawImage(cc,0,0,z.width,z.height);return prep(z,md)}))));
+  const r=await deepRead(w,cands,(i,n)=>hint('readingN',true,i,n));
+  if(!r){hint('badRead',true);toast(t('tipPhoto'),4000);document.querySelector('details.man').open=true;setTimeout(()=>{if(step==='back')hint('hBack')},4000);return}
+  if(!r.r.allOk){hint('badDigits',true);$('mrz').value=r.r.lines.join('\n');document.querySelector('details.man').open=true}
+  await accept(r.r,1,r.img,r.res,c)});
+
+/* ---------- manual + samples ---------- */
+async function checkMrz(){const ls=$('mrz').value.toUpperCase().replace(/[ \t«]/g,'<').split(/\r?\n/).map(l=>l.trim()).filter(Boolean),r=parseMrz(ls);
+  if(!r){toast(t('badLines'),3000);return}const x=assess(r);await history(x);plan(x);finish(x);setStep(flow[1]||'done');if(!stream&&flow[1])startCam()}
+function checkQuick(){const n=$('idn').value.trim(),v=$('dob').value,ch=[ilId(n)?['p','idOk']:['f','idBad']];let age=null,dob=null;
+  if(v){dob=new Date(v+'T00:00');age=ageOf(dob)}else ch.push(['w','noDob']);curLog=null;finish({ch,age,dob,expired:false,quick:true,name:''});setStep('done')}
+function makeMrz(dob,exp,id,first,lst){const docNo='A'+id.slice(1,9),a='IDISR'+docNo+cd(docNo)+(id+'<'.repeat(15)).slice(0,15);
+  const b0=dob+cd(dob)+'M'+exp+cd(exp)+'ISR'+'<'.repeat(11);return [a,b0+cd(a.slice(5,30)+b0.slice(0,7)+b0.slice(8,15)+b0.slice(18,29)),(lst+'<<'+first+'<'.repeat(30)).slice(0,30)]}
+const yy=n=>String(n%100).padStart(2,'0');
+function sample(s){const y=today().getFullYear();let m;
+  if(s==='adult')m=makeMrz(yy(y-24)+'0312',yy(y+6)+'0101','039337423','SAMI','HADDAD');
+  if(s==='minor')m=makeMrz(yy(y-15)+'0815',yy(y+8)+'0101','211983416','ADAM','KHOURY');
+  if(s==='forged'){m=makeMrz(yy(y-15)+'0815',yy(y+8)+'0101','211983416','ADAM','KHOURY');m[1]=yy(y-22)+m[1].slice(2)}
+  if(s==='expired')m=makeMrz(yy(y-30)+'1102',yy(y-1)+'0601','057282360','RAMI','NASSAR');
+  curLog=null;$('mrz').value=m.join('\n');checkMrz()}
+
+/* ---------- shift PDF report (canvas pages → JPEG → PDF) ---------- */
+function pdfFromJpegs(pages){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+  const obj=(n,body)=>{offs[n]=len;add(`${n} 0 obj\n`);body();add('\nendobj\n')};add('%PDF-1.4\n%\xE2\xE3\n');const N=pages.length;
+  obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));obj(2,()=>add(`<< /Type /Pages /Count ${N} /Kids [${pages.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`));
+  pages.forEach((p,i)=>{const pn=3+i*3,cn=pn+1,im=pn+2,cs=`q 595 0 0 842 0 0 cm /I${i} Do Q`;
+    obj(pn,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /I${i} ${im} 0 R >> >> /Contents ${cn} 0 R >>`));
+    obj(cn,()=>add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+    obj(im,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.data.length} >>\nstream\n`);add(p.data);add('\nendstream')})});
+  const xr=len,n=2+N*3;add(`xref\n0 ${n+1}\n0000000000 65535 f \n`);for(let i=1;i<=n;i++)add(String(offs[i]).padStart(10,'0')+' 00000 n \n');add(`trailer\n<< /Size ${n+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'})}
+async function report(){const PW=1240,PH=1754,M=80,rtl=lang!=='en',col={ok:'#1fa35c',no:'#d93545',warn:'#e08a00'},lbl={ok:'sOk',no:'sNo',warn:'sWarn'};
+  const logo=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='icon-192.png'});
+  let logo2=logo;try{const z=document.createElement('canvas');z.width=z.height=2;z.getContext('2d').drawImage(logo,0,0,2,2);z.toDataURL()}catch(e){logo2=null}
+  const rows=LOG.slice().reverse(),per=34,pages=[];const n=k=>LOG.filter(x=>x.k===k).length;
+  for(let p=0;p===0||p*per<rows.length;p++){const c=document.createElement('canvas');c.width=PW;c.height=PH;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,PW,PH);g.direction=rtl?'rtl':'ltr';
+    g.fillStyle='#0b0b0b';g.fillRect(0,0,PW,150);g.fillStyle='#1d7a3e';g.fillRect(0,150,PW,8);if(logo2)g.drawImage(logo2,rtl?PW-M-100:M,25,100,100);
+    g.fillStyle='#fff';g.font='bold 44px system-ui,Arial';g.textAlign=rtl?'right':'left';g.fillText(t('repTitle'),rtl?PW-M-125:M+125,75);
+    g.font='26px system-ui,Arial';g.fillStyle='#9fdcb7';const f=rows[0]?new Date(rows[0].t):new Date(),l=rows.length?new Date(rows[rows.length-1].t):new Date();
+    g.fillText(`${t('repShift')}: ${f.toLocaleDateString(LOC[lang])} ${hm(f)} – ${hm(l)}`,rtl?PW-M-125:M+125,118);
+    let y=210;if(p===0){const bw=(PW-2*M-40)/3;['ok','no','warn'].forEach((k,i)=>{const x0=rtl?PW-M-(i+1)*bw-i*20:M+i*(bw+20);g.fillStyle=col[k]+'22';g.fillRect(x0,y,bw,120);g.fillStyle=col[k];g.textAlign='center';g.font='bold 56px system-ui,Arial';g.fillText(String(n(k)),x0+bw/2,y+68);g.font='26px system-ui,Arial';g.fillText(t(lbl[k]),x0+bw/2,y+104)});y+=160}
+    const cx=rtl?[PW-M,PW-M-220,PW-M-480]:[M,M+220,M+480];g.textAlign=rtl?'right':'left';g.font='bold 26px system-ui,Arial';g.fillStyle='#145a2d';
+    [t('repTime'),t('repRes'),t('repWhy')].forEach((h,i)=>g.fillText(h,cx[i],y));y+=14;g.fillStyle='#dde3df';g.fillRect(M,y,PW-2*M,3);y+=40;
+    rows.slice(p*per,(p+1)*per).forEach(r=>{g.font='24px system-ui,Arial';g.fillStyle='#333';g.fillText(hm(new Date(r.t)),cx[0],y);g.fillStyle=col[r.k];g.font='bold 24px system-ui,Arial';g.fillText(t(lbl[r.k]),cx[1],y);
+      g.fillStyle='#555';g.font='22px system-ui,Arial';let w2=r.why?whyT(r.why):'';while(w2&&g.measureText(w2).width>PW-2*M-480)w2=w2.slice(0,-2);g.fillText(w2,cx[2],y);y+=38});
+    g.fillStyle='#888';g.font='20px system-ui,Arial';g.textAlign='center';g.fillText(`${t('repTotal')}: ${LOG.length} · ${new Date().toLocaleString(LOC[lang])} · ${p+1}`,PW/2,PH-50);
+    const b=atob(c.toDataURL('image/jpeg',.85).split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);pages.push({data:u,w:PW,h:PH});if(rows.length<=per)break}
+  const blob=pdfFromJpegs(pages),name=`id-check_${new Date().toISOString().slice(0,10)}.pdf`;
+  if(window.AndroidApp&&AndroidApp.shareFile){const r=new FileReader();r.onload=()=>AndroidApp.shareFile(String(r.result).split(',')[1],name,'application/pdf',t('repTitle'));r.readAsDataURL(blob);return}
+  const file=new File([blob],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:t('repTitle')});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
+
+/* ---------- settings view ---------- */
+function renderSet(){$('oFace').checked=OPT.face;$('oChip').checked=OPT.chip;$('oFront').checked=OPT.front;$('oRep').checked=OPT.rep;$('blackN').textContent=t('blackN',black().length);
+  $('engine').textContent=VEND&&VEND.used?(VEND.used==='local'?t('engLocal'):t('engCdn')):''}
+['oFace','oChip','oFront','oRep'].forEach(id=>$(id).addEventListener('change',()=>{OPT[{oFace:'face',oChip:'chip',oFront:'front',oRep:'rep'}[id]]=$(id).checked;saveOpt()}));
+$('blShare').onclick=()=>{const code='MBL1:'+black().join('.');if(window.AndroidApp)location.href='https://wa.me/?text='+encodeURIComponent(code);else if(navigator.share)navigator.share({text:code}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(code);toast('✓')}};
+$('blImp').onclick=()=>{$('blImpBox').hidden=!$('blImpBox').hidden};
+$('blDo').onclick=()=>{const m=$('blCode').value.trim().match(/^MBL1:([0-9a-f.]*)$/i);if(!m)return toast(t('blBad'));const b=black(),add=m[1].split('.').filter(h=>/^[0-9a-f]{8,40}$/i.test(h)&&!b.includes(h));store.put('idc_black',b.concat(add));$('blCode').value='';$('blImpBox').hidden=true;toast(t('blImported',add.length));renderSet()};
+$('blClr').onclick=()=>{if(confirm(t('blClrQ'))){store.put('idc_black',[]);renderSet()}};
+
+/* ---------- i18n + tabs ---------- */
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';document.title=t('title');$('back').textContent=lang==='en'?'←':'→';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  $('ages').innerHTML=[16,18,21,25].map(a=>`<button class="chip ${+OPT.age===a?'on':''}" data-a="${a}">${a}+</button>`).join('');
+  if(!stream)camMsg('camIdle');setStep(step);renderLog();renderSet();if(last)render(last)}
+$('ages').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;OPT.age=+b.dataset.a;saveOpt();applyLang()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;['vScan','vLog','vSet'].forEach(v=>$(v).hidden=v!==b.dataset.v);$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));scrollTo(0,0)});
+
+/* ---------- events ---------- */
+$('startCam').addEventListener('click',startCam);
+$('aMain').addEventListener('click',()=>{if(step==='back')captureBack();else if(step==='front')shootFront();else if(step==='face')shootFace();else if(step==='chip')readChip()});
+$('aSkip').addEventListener('click',()=>{skipped.add(step);nextStep()});
+$('aHolo').addEventListener('click',holoCheck);
+$('oldId').addEventListener('click',()=>{newId();scanning=false;flow=['front'].concat(OPT.face?['face']:[]);setStep('front');if(!stream)startCam()});
+$('rNext').addEventListener('click',newId);$('rBlack').addEventListener('click',toggleBlack);
+$('torch').addEventListener('click',async()=>{const tr=stream&&stream.getVideoTracks()[0];if(!tr)return;const on=!tr.getSettings().torch;try{await tr.applyConstraints({advanced:[{torch:on}]})}catch(e){}});
+$('checkMrz').addEventListener('click',()=>{curLog=null;checkMrz()});$('checkQuick').addEventListener('click',checkQuick);
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>sample(b.dataset.s)));
+$('rep').addEventListener('click',report);
+$('newShift').addEventListener('click',()=>{if(!confirm(t('newShiftQ')))return;LOG.length=0;saveLog();store.put('idc_seen',[]);renderLog()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream){nfcStop();stopCam()}else if(!document.hidden&&step!=='done'&&$('vScan').hidden===false){/* camera restarts on tap */}});
+plan(true);applyLang();
+window.__prep=prep;window.__idc={printCheck,printVerdict,frontParse,colorfulness,analyzeFront,assess,parseMrz,makeMrz,yy,verdict,vote,holoCheck,report,pdfFromJpegs,history,
+  set last(v){last=v},get last(){return last},setStep,getWorker,faceApi,vendor,linesFromText,get VEND(){return VEND},get flow(){return flow},set flow(v){flow=v},finish,readChip,LOG};
+}
+</script>
+</body>
+</html>

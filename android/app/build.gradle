@@ -1,0 +1,55 @@
+plugins { id 'com.android.application' }
+
+def vc = (System.getenv("VERSION_CODE") ?: "1").toInteger()
+
+android {
+    namespace 'com.mishmar.hours'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.mishmar.hours"
+        minSdk 24
+        targetSdk 34
+        versionCode vc
+        versionName "1.0." + vc
+    }
+    signingConfigs {
+        release {
+            storeFile file("../mishmar.keystore")
+            storePassword "android"
+            keyAlias "mishmar"
+            keyPassword "android"
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+    packaging {
+        resources {
+            excludes += ['META-INF/versions/**', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/BCKEY.*', 'META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/DEPENDENCIES', 'META-INF/INDEX.LIST']
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+configurations.configureEach {
+    exclude group: 'org.bouncycastle', module: 'bcprov-jdk15on'
+    exclude group: 'org.bouncycastle', module: 'bcprov-jdk15to18'
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'org.jmrtd:jmrtd:0.7.34'
+    implementation 'net.sf.scuba:scuba-sc-android:0.0.23'
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.78.1'
+}
