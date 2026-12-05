@@ -33,9 +33,7 @@ jobs:
 
       - name: Build signed APK
         working-directory: android
-        env:
-          VERSION_CODE: ${{ github.run_number + 30 }}
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: VERSION_CODE=$(( ${{ github.run_number }} + 30 )) gradle assembleRelease --no-daemon --stacktrace
 
       - name: Rename APK
         run: cp android/app/build/outputs/apk/release/app-release.apk mishmar-hours.apk
@@ -49,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG=v1.0.${{ github.run_number + 30 }}
+          TAG=v1.0.$(( ${{ github.run_number }} + 30 ))
           printf 'משמר הבטחון – تطبيق ساعات العمل\nحمّل ملف mishmar-hours.apk وثبّته على هاتف أندرويد.\n' > notes.txt
           retry(){ for i in 1 2 3 4 5; do "$@" && return 0; echo "retry $i…"; sleep $((i*10)); done; return 1; }
           gh release view "$TAG" >/dev/null 2>&1 || retry gh release create "$TAG" --draft --title "משמר הבטחון $TAG" --notes-file notes.txt
