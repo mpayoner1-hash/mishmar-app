@@ -37,6 +37,21 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCallback;
     private android.nfc.NfcAdapter nfc;
     private volatile String[] chipKey;
+    private volatile String pendingAction;
+
+    private void takeIntent(Intent i) {
+        if (i == null || i.getAction() == null) return;
+        String a = i.getAction();
+        if (a.startsWith("com.mishmar.hours.")) pendingAction = a.substring("com.mishmar.hours.".length()).toLowerCase();
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        takeIntent(i);
+        if (web != null) js("window.__nativeAction&&window.__nativeAction()");
+    }
 
     @Override
     protected void onCreate(Bundle state) {
@@ -46,6 +61,7 @@ public class MainActivity extends Activity {
             java.security.Security.insertProviderAt(new org.bouncycastle.jce.provider.BouncyCastleProvider(), 1);
         } catch (Throwable ignored) { }
         nfc = android.nfc.NfcAdapter.getDefaultAdapter(this);
+        takeIntent(getIntent());
         getWindow().setStatusBarColor(0xFF0B0B0B);
         web = new WebView(this);
         setContentView(web);
@@ -251,6 +267,21 @@ public class MainActivity extends Activity {
                     runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF));
                 }
             }
+        }
+
+        /** home-screen widget state (JSON from the web app) */
+        @JavascriptInterface
+        public void setWidget(String json) {
+            getSharedPreferences(ShiftWidget.PREF, MODE_PRIVATE).edit().putString("state", json).apply();
+            ShiftWidget.refresh(MainActivity.this);
+        }
+
+        /** action that opened the app from the widget (toggle / wallet / home), read once */
+        @JavascriptInterface
+        public String takeAction() {
+            String a = pendingAction;
+            pendingAction = null;
+            return a == null ? "" : a;
         }
 
         /** full screen brightness while a ticket / QR code is shown, back to the system level after */
