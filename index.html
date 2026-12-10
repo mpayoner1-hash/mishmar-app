@@ -1930,11 +1930,12 @@ async function weekForm(){const s=weekSuggest();if(!s.length)return toast(t("wkN
 function loadJS(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 const _ocrW={};
 async function ocrWorker(lang){if(_ocrW[lang])return _ocrW[lang];
+ const ok=async u=>{try{return (await fetch(u,{method:"HEAD",cache:"no-store"})).ok}catch(e){return false}};
  let local=false;try{local=!!(await (await fetch("vendor/vendor.json",{cache:"no-store"})).json()).tess}catch(e){}
- let hebLocal=false;if(local){try{hebLocal=(await fetch("vendor/tesseract/lang/heb.traineddata.gz",{method:"HEAD"})).ok}catch(e){}}
- if(!window.Tesseract){try{if(!local)throw 0;await loadJS("vendor/tesseract/tesseract.min.js")}catch(e){await loadJS("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js")}}
- const useLocal=local&&(lang==="eng"||hebLocal),u=p=>new URL(p,location.href).href;
- _ocrW[lang]=useLocal?Tesseract.createWorker(lang.split("+"),1,{workerPath:u("vendor/tesseract/worker.min.js"),corePath:u("vendor/tesseract/core"),langPath:u("vendor/tesseract/lang"),gzip:true}):Tesseract.createWorker(lang.split("+"));
+ const langs=lang.split("+");let gz=null;if(local){const raw=await Promise.all(langs.map(l=>ok(`vendor/tesseract/lang/${l}.traineddata`)));if(raw.every(Boolean))gz=false;else{const z=await Promise.all(langs.map(l=>ok(`vendor/tesseract/lang/${l}.traineddata.gz`)));if(z.every(Boolean))gz=true}}
+ const u=p=>new URL(p,location.href).href;
+ _ocrW[lang]=(async()=>{if(local&&gz!==null){try{if(!window.Tesseract)await loadJS("vendor/tesseract/tesseract.min.js");return await Tesseract.createWorker(langs,1,{workerPath:u("vendor/tesseract/worker.min.js"),corePath:u("vendor/tesseract/core"),langPath:u("vendor/tesseract/lang"),gzip:gz})}catch(e){}}
+  if(!window.Tesseract)await loadJS("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");return Tesseract.createWorker(langs)})().catch(e=>{delete _ocrW[lang];throw e});
  return _ocrW[lang]}
 async function ocrText(src,lang){const w=await ocrWorker(lang||"eng");const r=await w.recognize(src);return (r&&r.data&&r.data.text)||""}
 function pickImage(){return new Promise(res=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{res(imgToData(im,1600,.85));URL.revokeObjectURL(u)};im.onerror=()=>res(null);im.src=u};i.click()})}

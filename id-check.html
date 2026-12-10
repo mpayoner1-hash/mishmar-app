@@ -483,7 +483,7 @@ function getWorker(){
   if(window.__testWorker)return Promise.resolve(window.__testWorker);
   if(workerP)return workerP;hint('loading',true);
   workerP=(async()=>{const V=await vendor();let w=null;
-    if(V.tess){try{await loadScript('vendor/tesseract/tesseract.min.js');w=await Tesseract.createWorker('eng',1,{workerPath:new URL('vendor/tesseract/worker.min.js',location.href).href,corePath:new URL('vendor/tesseract/core',location.href).href,langPath:new URL('vendor/tesseract/lang',location.href).href,gzip:true});VEND.used='local'}catch(e){w=null}}
+    if(V.tess){try{const hd=async u=>{try{return (await fetch(u,{method:'HEAD',cache:'no-store'})).ok}catch(e){return false}};const gz=!(await hd('vendor/tesseract/lang/eng.traineddata'));await loadScript('vendor/tesseract/tesseract.min.js');w=await Tesseract.createWorker('eng',1,{workerPath:new URL('vendor/tesseract/worker.min.js',location.href).href,corePath:new URL('vendor/tesseract/core',location.href).href,langPath:new URL('vendor/tesseract/lang',location.href).href,gzip:gz});VEND.used='local'}catch(e){w=null}}
     if(!w){if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');w=await Tesseract.createWorker('eng');VEND.used='cdn'}
     await w.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<',tessedit_pageseg_mode:'6'});renderSet();return w})().catch(e=>{workerP=null;throw e});
   return workerP}
