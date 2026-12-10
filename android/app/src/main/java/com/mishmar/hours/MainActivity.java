@@ -253,6 +253,16 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** full screen brightness while a ticket / QR code is shown, back to the system level after */
+        @JavascriptInterface
+        public void setBright(final boolean on) {
+            runOnUiThread(() -> {
+                android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
+                lp.screenBrightness = on ? 1f : android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
+                getWindow().setAttributes(lp);
+            });
+        }
+
         @JavascriptInterface
         public boolean hasNfc() { return nfc != null; }
 
