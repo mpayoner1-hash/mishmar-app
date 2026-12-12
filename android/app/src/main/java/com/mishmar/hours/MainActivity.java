@@ -285,6 +285,17 @@ public class MainActivity extends Activity {
             } catch (Exception e) { return false; }
         }
 
+        /** open the phone's "default payment app" (tap & pay) settings */
+        @JavascriptInterface
+        public void openNfcPay() {
+            runOnUiThread(() -> {
+                try { startActivity(new Intent(android.provider.Settings.ACTION_NFC_PAYMENT_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+                catch (Exception e) {
+                    try { startActivity(new Intent(android.provider.Settings.ACTION_NFC_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
+                }
+            });
+        }
+
         /** read a short summary aloud with the phone's text-to-speech */
         @JavascriptInterface
         public void speak(final String text, final String lang) {

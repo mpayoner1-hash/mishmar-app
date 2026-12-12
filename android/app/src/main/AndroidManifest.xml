@@ -15,6 +15,7 @@
     <queries>
         <package android:name="com.bnhp.payments.paymentsapp" />
         <package android:name="com.whatsapp" />
+        <package android:name="com.google.android.apps.walletnfcrel" />
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
