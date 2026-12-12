@@ -269,6 +269,21 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** open another installed app (e.g. Bit for support transfers); falls back to its store page */
+        @JavascriptInterface
+        public boolean openApp(String pkg) {
+            try {
+                Intent i = getPackageManager().getLaunchIntentForPackage(pkg);
+                if (i != null) { i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); return true; }
+                Intent m = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + pkg));
+                m.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                try { startActivity(m); } catch (Exception e) {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + pkg)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                }
+                return true;
+            } catch (Exception e) { return false; }
+        }
+
         /** home-screen widget state (JSON from the web app) */
         @JavascriptInterface
         public void setWidget(String json) {

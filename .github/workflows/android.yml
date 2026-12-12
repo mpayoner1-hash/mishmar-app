@@ -26,7 +26,7 @@ jobs:
       - name: Copy web app into the Android project
         run: |
           mkdir -p android/app/src/main/assets/www
-          cp index.html id-check.html manifest.json icon-192.png icon-512.png android/app/src/main/assets/www/
+          cp index.html id-check.html admin.js admin.html manifest.json icon-192.png icon-512.png android/app/src/main/assets/www/; [ -f bit-logo.png ] && cp bit-logo.png android/app/src/main/assets/www/ || true
 
       - name: Bundle OCR and face engines (offline door check)
         run: bash tools/fetch-vendor.sh android/app/src/main/assets/www/vendor
@@ -63,7 +63,7 @@ jobs:
           python-version: '3.12'
       - name: Offline engine smoke test
         run: |
-          mkdir -p www && cp index.html id-check.html icon-192.png www/
+          mkdir -p www && cp index.html id-check.html admin.js admin.html icon-192.png www/
           bash tools/fetch-vendor.sh www/vendor
           pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
           python tools/webtest.py www
