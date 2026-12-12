@@ -55,10 +55,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        try {
-            java.security.Security.removeProvider("BC");
-            java.security.Security.insertProviderAt(new org.bouncycastle.jce.provider.BouncyCastleProvider(), 1);
-        } catch (Throwable ignored) { }
         takeIntent(getIntent());
         getWindow().setStatusBarColor(0xFF0B0B0B);
         web = new WebView(this);
