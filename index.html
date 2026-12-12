@@ -2183,7 +2183,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="49";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="50";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -2638,8 +2638,8 @@ function seasonBanner(){if(!seasonOn()||!D.s.name||ADMIN_MODE)return "";const d=
  else{ic=`<span class="snbig">⛄</span>`;tt=t("snWin");sub=t("snWinS");cls="wi"}
  return `<div class="snb ${cls}"><div class="snic">${ic}</div><div class="sntx"><b>${tt}</b><small>${sub}</small></div><button class="snx" aria-label="${t("close")}" onclick="D.s.seasonHide='${key}';save();render()">✕</button></div>`}
 /* falling snow – light on the battery: few flakes, stops when the app is in the background or motion is reduced */
-let _snow=null;
-function seasonApply(){const on=seasonOn()&&!D.s.hiCon,h=document.documentElement;h.classList.toggle("winter",on);
+var _snow=null;
+function seasonApply(){const on=seasonOn(),h=document.documentElement;h.classList.toggle("winter",on);
  const hd=document.querySelector("header");if(hd&&on&&!hd.querySelector(".xlights")){const L2=document.createElement("div");L2.className="xlights";L2.innerHTML=Array.from({length:22},(_,i)=>`<i style="--d:${(i%5)*.35}s" class="c${i%5}"></i>`).join("");hd.appendChild(L2)}
  if(hd&&!on){const x=hd.querySelector(".xlights");if(x)x.remove()}
  if(on&&!_snow)snowStart();if(!on&&_snow)snowStop()}
@@ -2648,10 +2648,10 @@ function snowStart(){const c=document.createElement("canvas");c.id="snow";docume
  const N=Math.round(Math.min(46,W/9));for(let i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.35+Math.random()*.9,w:Math.random()*6.28,b:Math.random()<.3});
  let raf=0,last=0;const draw=ts=>{raf=requestAnimationFrame(draw);if(document.hidden||ts-last<33)return;const dt=Math.min(3,(ts-last)/16.7)||1;last=ts;x.clearRect(0,0,W,H);
   for(const f of F){if(!rm){f.y+=f.s*dt;f.w+=.02*dt;f.x+=Math.sin(f.w)*.4*dt;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5}
-   x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle=f.b?"rgba(147,197,253,.85)":"rgba(255,255,255,.9)";x.shadowColor="rgba(120,140,160,.35)";x.shadowBlur=2;x.fill()}};
+   x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);const dk=document.documentElement.classList.contains("dark");x.fillStyle=dk?(f.b?"rgba(147,197,253,.9)":"rgba(255,255,255,.92)"):(f.b?"rgba(96,165,250,.75)":"rgba(186,215,240,.95)");x.shadowColor=dk?"rgba(120,140,160,.35)":"rgba(70,110,150,.55)";x.shadowBlur=dk?2:3;x.fill()}};
  raf=requestAnimationFrame(draw);_snow={c,stop:()=>{cancelAnimationFrame(raf);removeEventListener("resize",size);c.remove()}}}
 function snowStop(){if(_snow){_snow.stop();_snow=null}}
-setInterval(()=>{try{seasonApply()}catch(e){}},60000);/* turns itself off at midnight on 1 January */
+setTimeout(()=>{try{seasonApply()}catch(e){}},800);setInterval(()=>{try{seasonApply()}catch(e){}},60000);/* turns itself off at midnight on 1 January */
 /* ================== AUDIT LOG ================== */
 function audSnap(r){if(!r)return null;const o={s:r.start,e:r.end||null,k:kindOf(r),b:kindOf(r)==="work"?Math.round(brMs(r,r.end||r.start)/60000):0,n:r.note||""};if(r.place)o.p=r.place;if(r.dayPay!=null)o.w=r.dayPay;return o}
 function audLog(act,id,b,a){D.audit=D.audit||[];D.audit.push({ts:Date.now(),act,id,b,a});if(D.audit.length>500)D.audit=D.audit.slice(-500)}
