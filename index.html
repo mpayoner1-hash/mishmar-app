@@ -844,6 +844,21 @@ small{line-height:1.45}
 @keyframes gConf{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(170px) rotate(540deg);opacity:0}}
 html.dark .gday{background:#1a221e}html.dark .gdb{background:rgba(255,255,255,.08)}
 @media (prefers-reduced-motion:reduce){.gval,.gdb i,.gconf i{animation:none}}
+/* v55 my money */
+.mmhero{border-radius:20px;padding:18px;margin-bottom:12px;text-align:center;color:#fff;background:linear-gradient(135deg,#145a2d,#0b0b0b)}
+.mmhero small{display:block;font-size:14px;opacity:.85}.mmhero b{display:block;font-size:34px;font-weight:900;margin-top:4px;white-space:nowrap}
+.mmhero.ok{background:var(--gl);color:var(--g2)}.mmhero .okb{font-size:19px;margin:0}
+.mmcard .imsw{margin-bottom:6px}
+.mmr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;font-size:14.5px}.mmr b{white-space:nowrap}
+.mmr.big{font-size:16px;font-weight:700}.mmr.big b{font-size:19px}.mmr.sm{font-size:13.5px;color:var(--mu);padding:4px 2px}.mmr .neg,.mmr b.neg{color:var(--rd)}
+.mmr.left{border-top:1.5px dashed var(--bd);margin-top:4px;padding-top:12px}.mmr.left.due b{color:var(--rd)}.mmr.left.okc b{color:var(--g)}
+.mmbar{height:10px;border-radius:6px;background:var(--bg);overflow:hidden;margin:2px 0 6px}.mmbar i{display:block;height:100%;background:linear-gradient(90deg,#1d7a3e,#34d27a);border-radius:6px;animation:gBar 1s cubic-bezier(.65,0,.35,1) both}
+.mmpay{margin-top:12px;font-size:16px;min-height:52px}
+.mmpays{margin-top:12px;border-top:1px solid var(--bd);padding-top:6px}.mmp{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:6px 0}.mmp span:nth-child(2){flex:1;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mmp b{white-space:nowrap}.mmp button{border:0;background:var(--bg);color:var(--mu);width:28px;height:28px;border-radius:50%;cursor:pointer}
+.mco{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}.mco:last-child{border:0}.mco i{width:10px;height:10px;border-radius:50%;background:var(--wc);flex:0 0 auto}
+.mco .m{flex:1;min-width:0}.mco .m b{display:block;font-size:14.5px}.mco .m small{color:var(--mu);font-size:12.5px}.mco>b{white-space:nowrap;font-size:16px}
+html.dark .mmhero{background:linear-gradient(135deg,#145a2d,#07120c)}html.dark .mmhero.ok{background:var(--gl);color:var(--g2)}
 </style>
 </head>
 <body>
@@ -873,6 +888,9 @@ Object.assign(T.en,{"wTips": [["🚗", "Drive carefully", "Roads are slippery in
 Object.assign(T.ar,{"gSetT": "حدّد هدفك الشهري", "gSetH": "وبتشوف كل يوم كم لازم تشتغل لتوصله", "gOther": "رقم ثاني", "gMonth": "الشهر", "gToday": "هدف اليوم", "gDayOk": "حققت هدف اليوم", "gDayFree": "هدف اليوم متحقق", "gDays": "أيام ضايلة", "gHits": "{n} أيام حققت فيها الهدف"});
 Object.assign(T.he,{"gSetT": "הגדירו יעד חודשי", "gSetH": "ותראו כל יום כמה צריך לעבוד כדי להגיע אליו", "gOther": "סכום אחר", "gMonth": "חודש", "gToday": "יעד היום", "gDayOk": "עמדת ביעד היום", "gDayFree": "יעד היום הושג", "gDays": "ימים נותרו", "gHits": "{n} ימים ביעד"});
 Object.assign(T.en,{"gSetT": "Set your monthly goal", "gSetH": "and see every day how much you need to reach it", "gOther": "Other amount", "gMonth": "month", "gToday": "Today's goal", "gDayOk": "Today's goal reached", "gDayFree": "Today's goal is covered", "gDays": "days left", "gHits": "{n} days on target"});
+Object.assign(T.ar,{"finT": "فلوسي", "mmOwes": "صاحب الشغل لازم يدفعلك", "mmAllPaid": "قبضت كل مصاريك", "mmWorked": "اشتغلت", "mmPaid": "قبضت", "mmLeft": "ضايلك", "mmDone": "خالص", "mmGotPay": "قبضت راتب", "mmAdj": "سلفة / خصم / زيادة", "mmByCo": "حسب الشركة", "mmMine": "مصاريفي الشخصية", "mmSpent": "صرفت هالشهر", "mmAddExp": "أضف مصروف", "mmAllTx": "كل الحركات", "mmMore": "التفاصيل والحقوق"});
+Object.assign(T.he,{"finT": "הכסף שלי", "mmOwes": "המעסיק צריך לשלם לך", "mmAllPaid": "קיבלת את כל הכסף", "mmWorked": "עבדת", "mmPaid": "קיבלת", "mmLeft": "נשאר לך", "mmDone": "סגור", "mmGotPay": "קיבלתי משכורת", "mmAdj": "מקדמה / ניכוי / תוספת", "mmByCo": "לפי חברה", "mmMine": "ההוצאות שלי", "mmSpent": "הוצאת החודש", "mmAddExp": "הוספת הוצאה", "mmAllTx": "כל התנועות", "mmMore": "פירוט וזכויות"});
+Object.assign(T.en,{"finT": "My money", "mmOwes": "Your employer owes you", "mmAllPaid": "You've been paid in full", "mmWorked": "Earned", "mmPaid": "Received", "mmLeft": "Still owed", "mmDone": "Settled", "mmGotPay": "I got paid", "mmAdj": "Advance / deduction / bonus", "mmByCo": "By company", "mmMine": "My spending", "mmSpent": "Spent this month", "mmAddExp": "Add expense", "mmAllTx": "All entries", "mmMore": "Details & rights"});
 Object.assign(T.ar,{endClash:"عندك وردية مسجّلة بتبدأ الساعة {t}. نسكّر الوردية الحالية على {t} عشان ما تتداخل الساعات؟",brTooLong:"الاستراحة أطول من الوردية"});
 Object.assign(T.he,{endClash:"יש משמרת רשומה שמתחילה ב־{t}. לסגור את המשמרת הנוכחית ב־{t} כדי שהשעות לא יחפפו?",brTooLong:"ההפסקה ארוכה מהמשמרת"});
 Object.assign(T.en,{endClash:"A saved shift starts at {t}. End the current shift at {t} so the hours don’t overlap?",brTooLong:"The break is longer than the shift"});
@@ -885,6 +903,7 @@ Object.assign(T.he,{incYear:"שנה",yAvgM:"ממוצע חודשי",yMonths:"חו
 Object.assign(T.he,{shiftQuick:"משמרת מהירה (ממלא שעות)",optional:"לא חובה",dayPayHrs:"ריק = לפי שעה",estPay:"שכר המשמרת הזו",estDay:"סה״כ יום {d} ({n} משמרות):"});
 Object.assign(T.en,{incYear:"Year",yAvgM:"Monthly average",yMonths:"months",yBest:"Best month",yTitle:"Yearly report",teamPdf:"PDF for employer",teamPdfT:"All workers summary",teamPdfHint:"One file: a summary page for all workers, then each worker’s statement.",teamPdfFoot:"After this page: each worker’s full statement.",agL:"Alert when arriving at or leaving the work place",agHint:"While the app is open, arriving at a saved place asks whether to start, and leaving with an open shift asks whether to end. Nothing is recorded on its own.",agNoPlaces:"Save a work place first.",agIn:"You arrived at {p}",agInQ:"Start work?",agOutT:"You left {p}",agOutQ:"The shift is still open. End it?",agNo:"No",autoFix:"automatic for this day",wdTitle:"Automatic fixed wage by weekday",wdHint:"Enter an amount for any weekday (e.g. Thursday 350) and every shift on that day is paid that amount. Empty = normal calculation.",goalL:"Monthly income goal",goalT:"Month goal",goalLeft:"Left",goalPerDay:"per day",goalDone:"Goal reached!",vsLastMonth:"vs the same period last month",forgotT:"Shift open for {h} hours",forgotS:"Forgot to tap end? Started",forgotFix:"Set end time",forgotNow:"End now",clashT:"Overlaps with",fixTag:"Fixed pay",copyDay:"Copy this shift to another day",shTy:"Shift",shiftsN:"Total shifts",hrsLine:"Work hours",hrsExcl:"(excluding fixed-pay shifts)",hrsPay:"Pay for hours",fixDays:"Fixed-pay shifts",toPay:"Total to pay",noBrk:"Calculated without break deduction",brkDed:"Breaks deducted",paySumT:"Payment summary"});
 Object.assign(T.en,{shiftQuick:"Quick shift (fills the times)",optional:"optional",dayPayHrs:"Empty = hourly",estPay:"Pay for this shift",estDay:"Total for {d} ({n} shifts):"});
+Object.assign(T.ar,{finT:"فلوسي"});Object.assign(T.he,{finT:"הכסף שלי"});Object.assign(T.en,{finT:"My money"});
 const KEY="mishmar_worker_clock_v1";
 const DEF_RIGHTS={mode:"legal",reg:8,nightReg:7,ot1h:2,ot1:125,ot2:150,fri:100,sat:150,hol:150,holOn:true,brk:0,dayRate:350};
 let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.recs)return d}catch(e){}return{recs:[],places:[],s:{}}})();
@@ -1886,10 +1905,10 @@ function monFlow(L4,m){const o={in:0,out:0,cats:{}};L4.forEach(e=>{if(!inMon(e.d
 
 /* ---------- shared bits ---------- */
 function wChips(id,sel){if(D.wallets.length<2)return "";sel=sel||wMain().id;
- return `<div class="f"><label>👛 ${t("wDef")}</label><div class="chips wchips" id="${id}">${D.wallets.map(w=>`<button type="button" class="chip ${w.id===sel?"on":""}" data-w="${w.id}" style="--wc:${w.color}" onclick="this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===this))"><i></i>${esc(wName(w))}</button>`).join("")}</div></div>`}
+ return `<div class="f"><label>🏢 ${t("coPick")}</label><div class="chips wchips" id="${id}">${D.wallets.map(w=>`<button type="button" class="chip ${w.id===sel?"on":""}" data-w="${w.id}" style="--wc:${w.color}" onclick="this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===this))"><i></i>${esc(w.emp||(w===wMain()?D.s.employer:"")||wName(w))}</button>`).join("")}</div></div>`}
 const wPicked=(id,def)=>{const b=document.querySelector("#"+id+" .on");return b?b.dataset.w:(def||wMain().id)};
-function finSeg(){const cur=view==="fin"?"fin":view==="bank"?"bank":view==="money"?"money":"statement";
- return `<div class="fseg">${[["fin","👛","segW"],["bank","💳","segB"],["money","💼","segA"],["statement","📄","segS"]].map(([k,i,l])=>`<button class="${cur===k?"on":""}" onclick="go('${k}')"><i>${i}</i>${t(l)}</button>`).join("")}</div>`}
+function finSeg(){const cur=view==="fin"||view==="bank"?"fin":view==="money"?"money":"statement";
+ return `<div class="fseg">${[["fin","💵","finT"],["money","⚖️","mmMore"],["statement","📄","segS"]].map(([k,i,l])=>`<button class="${cur===k?"on":""}" onclick="go('${k}')"><i>${i}</i>${t(l)}</button>`).join("")}</div>`}
 function wCardHTML(w,o){o=o||{};const bal=wBal(w),ow=wOwed(w);
  return `<div class="wcard ${o.sel?"sel":""} ${o.mini?"mini":""}" style="--wc:${w.color}" onclick="wSel='${w.id}';go('bank')">
  <div class="wc1"><span class="wnm">${esc(wName(w))}</span>${w===wMain()&&D.wallets.length>1?`<span class="wmain">${t("wMain")}</span>`:""}<button class="wed" onclick="event.stopPropagation();walletForm('${w.id}')">✏️</button></div>
@@ -2009,7 +2028,7 @@ async function profForm(){const r=await sheetForm("✏️ "+t("pEdit"),`<div sty
  if(r==="ph")return pickFile("avatar");if(r==="cov")return pickFile("cover");if(r==="nocov"){delete DOCS.cover;saveDocs();return render()}
  if(!r)return;const n=$("#pfN").value.trim(),b=$("#pfB").value.trim();closeM();if(n)D.s.name=n;D.s.bio=b;save();render()}
 function createSheet(){const a=active();
- modal(`<h2>✨ ${t("createT")}</h2>${(D.tpls||[]).length?`<div class="tplbar in">${D.tpls.map(x=>tplRow(x).replace("onclick=\"tplUse","onclick=\"closeM();tplUse")).join("")}</div>`:""}<div class="cgrid">${[[a?"stop":"play",a?t("end"):t("start"),a?"doEnd()":"go('home');doStart()",a?"r":"g"],["plus",t("addDay"),"recForm(null,ymd(new Date()))"],["cal",t("hlPlan"),"planForm()"],["spark",t("wkT2"),"weekForm()"],["minus",t("txExp"),"txForm('exp')","r"],["coin",t("txInc"),"txForm('inc')"],["cash",t("addPay").replace(/^[^\p{L}]+/u,""),"monM=ym(new Date());payForm()"],["swap",t("txXfer"),"txForm('xfer')"],["ticket",t("cTicket"),"passForm()"],["wallet",t("wNew"),"walletForm()"]].map(([i,l,f,c],n)=>`<button class="${c||""}" style="--n:${n}" onclick="closeM();setTimeout(()=>{${f}},60)"><i>${IC(i,"in loop")}</i><span>${esc(l)}</span></button>`).join("")}</div><button class="btn sec w" style="margin-top:12px" onclick="closeM()">${t("cancel")}</button>`)}
+ modal(`<h2>✨ ${t("createT")}</h2>${(D.tpls||[]).length?`<div class="tplbar in">${D.tpls.map(x=>tplRow(x).replace("onclick=\"tplUse","onclick=\"closeM();tplUse")).join("")}</div>`:""}<div class="cgrid">${[[a?"stop":"play",a?t("end"):t("start"),a?"doEnd()":"go('home');doStart()",a?"r":"g"],["plus",t("addDay"),"recForm(null,ymd(new Date()))"],["cal",t("hlPlan"),"planForm()"],["spark",t("wkT2"),"weekForm()"],["minus",t("txExp"),"txForm('exp')","r"],["coin",t("txInc"),"txForm('inc')"],["cash",t("addPay").replace(/^[^\p{L}]+/u,""),"monM=ym(new Date());payForm()"],["ticket",t("cTicket"),"passForm()"]].map(([i,l,f,c],n)=>`<button class="${c||""}" style="--n:${n}" onclick="closeM();setTimeout(()=>{${f}},60)"><i>${IC(i,"in loop")}</i><span>${esc(l)}</span></button>`).join("")}</div><button class="btn sec w" style="margin-top:12px" onclick="closeM()">${t("cancel")}</button>`)}
 
 /* ================== v40: wallet-first ID tab (Apple/Google Wallet style) ================== */
 let wFil="all";const W2OFF=58;
@@ -2339,7 +2358,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="54";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="55";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -2586,9 +2605,9 @@ function vSearch(){const q=srQ.trim().toLowerCase(),hit=s=>String(s||"").toLower
 /* ---------- home stats layout ---------- */
 const HCARDS=[["badges","🏅","bT"],["money","💼","segA"],["wallets","👛","segW"],["income","💰","incT2"],["week","📅","weekT2"],["sum","📊","weekSumT"]];
 function homeOrder(){const o=(D.s.hlay&&D.s.hlay.o)||HCARDS.map(x=>x[0]);HCARDS.forEach(x=>{if(!o.includes(x[0]))o.push(x[0])});return o}
-function homeStats(){const off=(D.s.hlay&&D.s.hlay.off)||["sum"],F={badges:badgesRow,money:moneyCard,wallets:walletsMini,income:incomeCard,week:weekStrip,sum:weekSummary};
+function homeStats(){const off=(D.s.hlay&&D.s.hlay.off)||["sum","wallets"],F={badges:badgesRow,money:moneyCard,wallets:walletsMini,income:incomeCard,week:weekStrip,sum:weekSummary};
  return homeOrder().filter(k=>!off.includes(k)&&F[k]).map(k=>F[k]()).join("")+`<button class="btn sec w sm" style="margin-bottom:12px" onclick="homeLayout()">⚙ ${t("hlT")}</button>`}
-function homeLayout(){const o=homeOrder(),off=(D.s.hlay&&D.s.hlay.off)||["sum"];D.s.hlay={o,off};
+function homeLayout(){const o=homeOrder(),off=(D.s.hlay&&D.s.hlay.off)||["sum","wallets"];D.s.hlay={o,off};
  modal(`<h2>⚙ ${t("hlT")}</h2><div class="hint" style="margin-top:0">${t("hlH")}</div><div>${o.map((k,i)=>{const c=HCARDS.find(x=>x[0]===k);return `<div class="wsrow"><span>${c[1]}</span><b>${t(c[2])}</b><label class="sw2"><input type="checkbox" ${off.includes(k)?"":"checked"} onchange="hlToggle('${k}',this.checked)"></label><button onclick="hlMv('${k}',-1)" ${i===0?"disabled":""}>▲</button><button onclick="hlMv('${k}',1)" ${i===o.length-1?"disabled":""}>▼</button></div>`}).join("")}</div><button class="btn w" style="margin-top:12px" onclick="closeM();render()">${t("save")}</button>`)}
 function hlToggle(k,on){const s=D.s.hlay;s.off=s.off.filter(x=>x!==k);if(!on)s.off.push(k);save()}
 function hlMv(k,d){const o=D.s.hlay.o,i=o.indexOf(k),j=i+d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];save();homeLayout()}
@@ -2846,6 +2865,26 @@ function goalCard(){if(!D.s.name||SHARED||ADMIN_MODE)return "";const G=goalState
  ${party?`<div class="gconf">${Array.from({length:14},(_,i)=>`<i style="--i:${i}"></i>`).join("")}</div>`:""}</div>`}
 function goalSet(v){D.r.goal=Math.max(0,+v||0);save();_mm={};render();if(v>0){vib(40);toast("🎯 "+t("goalT")+": "+money(v))}}
 async function goalForm(){const v=await askText(t("goalL")+" ("+D.s.currency+")",D.r.goal?String(D.r.goal):"");if(v===null||v===undefined)return;const x=parseFloat(String(v).replace(/[^\d.]/g,""));goalSet(isFinite(x)?x:0)}
+/* ================== v55: «My money» – one simple screen instead of wallets ================== */
+function vMyMoney(){monM=monM||ym(new Date());_mm={};const o=monthMoney(monM),ow=owedTotal(),m=monM,pc=o.net>0?Math.max(0,Math.min(100,o.paid/o.net*100)):0;
+ const adjL=[["bonus","🎁",1],["exp","🧾",1],["adv","💸",-1],["ded","➖",-1]].filter(([k])=>o[k]).map(([k,ic,sg])=>`<div class="mmr sm"><span>${ic} ${t(ADJ[k][1])}</span><b class="ltr ${sg<0?"neg":""}">${sg<0?"− ":"+ "}${money(o[k])}</b></div>`).join("")+(o.travel?`<div class="mmr sm"><span>🚌 ${t("mTravel")}</span><b class="ltr">+ ${money(o.travel)}</b></div>`:"");
+ const cos=D.wallets.length>1?D.wallets.map(w=>{const x=wMonth(w,m);return x.wage||x.paid?`<div class="mco" style="--wc:${w.color}"><i></i><div class="m"><b>${esc(w.emp||(w===wMain()?D.s.employer:"")||wName(w))}</b><small>${x.days} ${t("wsDays")} · ${t("mmPaid")} ${money(x.paid)}</small></div><b class="ltr">${money(x.net)}</b></div>`:""}).join(""):"";
+ const exp=D.tx.filter(x=>x.k==="exp"&&inMon(x.d,m)),expSum=exp.reduce((a,x)=>a+(+x.a||0),0);
+ const pays=D.pays.filter(p=>p.m===m).sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+ $("#main").innerHTML=`<div class="mmhero ${ow>0.5?"":"ok"}">${ow>0.5?`<small>${t("mmOwes")}</small><b class="ltr">${money(ow)}</b>`:`<b class="okb">✅ ${t("mmAllPaid")}</b>`}</div>
+ <div class="card mmcard"><div class="imsw"><button class="btn sec sm" onclick="monM=addMonth(monM,-1);render()">${L==="en"?"←":"→"}</button><b>${monthLabel(monM)}</b><button class="btn sec sm" onclick="monM=addMonth(monM,1);render()">${L==="en"?"→":"←"}</button></div>
+  <div class="mmr big"><span>⏱ ${t("mmWorked")}</span><b class="ltr">${money(o.wage)}</b></div>${adjL}
+  <div class="mmr big"><span>💵 ${t("mmPaid")}</span><b class="ltr">${money(o.paid)}</b></div>
+  <div class="mmbar"><i style="width:${pc.toFixed(1)}%"></i></div>
+  <div class="mmr big left ${o.left>0.5?"due":"okc"}"><span>${o.left<-0.5?t("mOver"):o.left>0.5?"⏳ "+t("mmLeft"):"✅ "+t("mmDone")}</span><b class="ltr">${money(Math.abs(o.left))}</b></div>
+  <button class="btn w mmpay" onclick="payForm()">💵 ${t("mmGotPay")}</button>
+  <button class="btn sec w" style="margin-top:8px" onclick="adjForm()">➕ ${t("mmAdj")}</button>
+  ${pays.length?`<div class="mmpays">${pays.map(p=>`<div class="mmp"><span class="ltr">${fmtD(p.d)}</span><span>${esc(p.n||"")}</span><b class="ltr">${money(+p.a||0)}</b><button onclick="delEntry('pay','${p.id}')" aria-label="${t("del")}">✕</button></div>`).join("")}</div>`:""}</div>
+ ${cos?`<div class="card"><h2>🏢 ${t("mmByCo")}</h2>${cos}</div>`:""}
+ <div class="card"><h2>🧾 ${t("mmMine")}<span class="muted" style="font-size:12.5px;font-weight:600">${t("optional")}</span></h2>
+  <div class="mmr"><span>${t("mmSpent")}</span><b class="ltr ${expSum?"neg":""}">${money(expSum)}</b></div>
+  <div class="row2" style="margin-top:10px"><button class="btn sec" onclick="txForm('exp')">➖ ${t("mmAddExp")}</button><button class="btn sec" onclick="go('bank')">📋 ${t("mmAllTx")}</button></div></div>
+ <div class="row2"><button class="btn sec" onclick="go('statement')">📄 ${t("statement")}</button><button class="btn sec" onclick="go('money')">⚖️ ${t("mmMore")}</button></div>`}
 /* ================== AUDIT LOG ================== */
 function audSnap(r){if(!r)return null;const o={s:r.start,e:r.end||null,k:kindOf(r),b:kindOf(r)==="work"?Math.round(brMs(r,r.end||r.start)/60000):0,n:r.note||""};if(r.place)o.p=r.place;if(r.dayPay!=null)o.w=r.dayPay;return o}
 function audLog(act,id,b,a){D.audit=D.audit||[];D.audit.push({ts:Date.now(),act,id,b,a});if(D.audit.length>500)D.audit=D.audit.slice(-500)}
@@ -2993,7 +3032,7 @@ function render(){
  _mm={};const FG=["fin","bank","money","statement","income","team"];
  $("#tabs").innerHTML=[["home","home"],["records","list"],["+",""],["fin","wallet"],["idTab","idcard"]].map(([k,i])=>{const on=view===k||(k==="fin"&&FG.includes(view));return k==="+"?`<button class="fab ${a?"on":""}" onclick="createSheet()" aria-label="${t("createT")}"><b>${IC(a?"stop":"plus")}</b></button>`:`<button class="${on?"on":""}" onclick="go('${k}')"><b>${IC(i,on?"act":"")}</b>${t(k==="fin"?"finT":k)}</button>`}).join("");
  $("#hG").classList.toggle("on",view==="settings");
- ({home:vHome,records:vRecords,map:vMap,statement:vStatement,idTab:vId,settings:vSettings,log:vLog,search:vSearch,team:()=>adminView("vTeam"),adminHome:()=>adminView("vAdminHome"),income:vIncome,money:vMoney,fin:vFin,bank:vBank})[view]();if(["fin","bank","money","statement"].includes(view))$("#main").insertAdjacentHTML("afterbegin",finSeg());if(view==="idTab")bindW2();if(view==="settings")bindModeSw();
+ ({home:vHome,records:vRecords,map:vMap,statement:vStatement,idTab:vId,settings:vSettings,log:vLog,search:vSearch,team:()=>adminView("vTeam"),adminHome:()=>adminView("vAdminHome"),income:vIncome,money:vMoney,fin:vMyMoney,bank:vBank})[view]();if(["fin","bank","money","statement"].includes(view))$("#main").insertAdjacentHTML("afterbegin",finSeg());if(view==="idTab")bindW2();if(view==="settings")bindModeSw();
  if(view==="records")bindSwipe(".rec[data-id]",el=>["rec",el.dataset.id]);if(view==="bank")bindSwipe(".brow[data-tx]",el=>["tx",el.dataset.tx]);
  if(!accOk())setTimeout(accountGate,500);
 }
@@ -3248,7 +3287,7 @@ async function recForm(id,preDay,tplId){if(!await requireAdmin())return;const r=
   <div class="f"><label>💰 ${t("dayPayL")} <small class="muted">(${t("optional")})</small></label><input id="rDP" type="number" min="0" step="1" inputmode="decimal" placeholder="${D.r.mode==="daily"?esc(String(D.r.dayRate||"")):t("dayPayHrs")}" value="${(r||tpl)&&(r||tpl).dayPay!=null?esc(String((r||tpl).dayPay)):""}"></div></div>
   <div class="tl" id="rC"></div>${r&&r.end&&kindOf(r)==="work"?`<button type="button" class="btn sec w" style="margin-top:10px" onclick="closeM();recForm(null,addDays(ymd(new Date(${r.start})),1),'${r.id}')">📋 ${t("copyDay")}</button>`:""}</div>
  <div id="pBox" style="margin-top:10px"><div class="f"><label>📍 ${t("placeL")}</label><input id="rPl" list="plList" placeholder="${t("placePh")}" value="${esc(r?placeOf(r):(last?placeOf(last):""))}"><datalist id="plList">${placeNames().map(n=>`<option value="${esc(n)}">`).join("")}</datalist></div>
- ${D.wallets.length>1?`<div class="f"><label>🏢 ${t("coPick")}</label><div class="chips wchips" id="rW">${D.wallets.map(w=>`<button type="button" class="chip ${(r?walletOfRec(r):(last?walletOfRec(last):wMain())).id===w.id?"on":""}" data-w="${w.id}" style="--wc:${w.color}" onclick="this.parentNode.dataset.t=1;this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===this))"><i></i>${esc(w.emp||wName(w))}</button>`).join("")}</div></div>`:""}
+ ${D.wallets.length>1?`<div class="f"><label>🏢 ${t("coPick")}</label><div class="chips wchips" id="rW">${D.wallets.map(w=>`<button type="button" class="chip ${(r?walletOfRec(r):(last?walletOfRec(last):wMain())).id===w.id?"on":""}" data-w="${w.id}" style="--wc:${w.color}" onclick="this.parentNode.dataset.t=1;this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===this))"><i></i>${esc(w.emp||(w===wMain()?D.s.employer:"")||wName(w))}</button>`).join("")}</div></div>`:""}
 </div>
  <div class="f" style="margin-top:10px"><label>📝 ${t("notes")}</label><input id="rNo" value="${esc(r&&r.note||"")}"></div>
  <div id="rMsg"></div>
@@ -3366,7 +3405,7 @@ function vMap(){
  <div class="card" style="margin-top:12px"><h2>📍 ${t("places")}</h2>${D.places.length?D.places.map(p=>`<div class="plc" onclick="mapObj.set(${p.lat},${p.lng},17)"><div class="m"><b>${esc(p.name)}</b><small>${p.r||200}m</small></div><a class="btn sec sm" href="${mapU(p)}" target="_blank" onclick="event.stopPropagation()">${t("openMap")}</a></div>`).join(""):`<div class="hint">${t("noPlaces")}</div>`}
  <div class="hint">🟢 ${t("places")} · 🟠 ${t("records")} (${monthRange(recMonth)[0].slice(0,7)}) · 🔵 ${t("myLoc")}<br>${t("mapNet")}</div></div>`;
  const z=mapFocus?17:D.places.length||rs.length?15:12;mapFocus=null;
- requestAnimationFrame(()=>{mapObj=makeMap($("#mapEl"),c.lat,c.lng,z);
+ requestAnimationFrame(()=>{if(!$("#mapEl"))return;mapObj=makeMap($("#mapEl"),c.lat,c.lng,z);
   D.places.forEach(p=>mapObj.items.push({k:"circ",lat:p.lat,lng:p.lng,r:p.r||200}));
   rs.forEach(r=>mapObj.items.push({k:"dot",lat:r.sLoc.lat,lng:r.sLoc.lng,rec:r}));
   D.places.forEach(p=>mapObj.items.push({k:"pin",lat:p.lat,lng:p.lng,label:p.name,place:p}));
