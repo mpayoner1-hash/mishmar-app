@@ -859,6 +859,26 @@ html.dark .gday{background:#1a221e}html.dark .gdb{background:rgba(255,255,255,.0
 .mco{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}.mco:last-child{border:0}.mco i{width:10px;height:10px;border-radius:50%;background:var(--wc);flex:0 0 auto}
 .mco .m{flex:1;min-width:0}.mco .m b{display:block;font-size:14.5px}.mco .m small{color:var(--mu);font-size:12.5px}.mco>b{white-space:nowrap;font-size:16px}
 html.dark .mmhero{background:linear-gradient(135deg,#145a2d,#07120c)}html.dark .mmhero.ok{background:var(--gl);color:var(--g2)}
+/* v56 records: weeks → days → shifts */
+.wkc{padding:14px 12px}
+.wkt{border-bottom:1.5px dashed var(--bd);padding:0 4px 10px;margin-bottom:6px}.wkt>b{display:block;font-size:15px;color:var(--g2)}
+.wks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.wks span{background:var(--bg);border-radius:10px;padding:4px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}.wks .pay{background:var(--gl);color:var(--g2)}
+.dg{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}.wkc .dg:nth-last-child(2){border-bottom:0}
+.dgd{flex:0 0 52px;height:58px;border-radius:14px;background:var(--gl);color:var(--g2);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.dgd b{font-size:19px}.dgd small{font-size:11px}.dgd.we{background:#fff1dc;color:#8a5600}.dgd.td{box-shadow:0 0 0 2px var(--g)}
+.dgl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dg.multi .dgl{border-inline-start:3px solid var(--g);padding-inline-start:10px;border-radius:2px}
+.rec.sl{border:0;padding:6px 2px;gap:8px;align-items:flex-start}
+.rec.sl .m .tt{font-size:15px;font-weight:700;white-space:nowrap}
+.rec.sl .sub{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:4px;font-size:12px}.rec.sl .sub .tag{margin:0;font-size:11.5px;padding:2px 8px}
+.rec.sl .sub .mu{color:var(--mu)}.rec.sl .sub .pln{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec.sl .edt{color:var(--mu);font-size:12px}
+.rec.sl .h{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:end;flex:0 0 auto}html[dir=rtl] .rec.sl .h{align-items:flex-start}
+.rec.sl .h b{font-size:16px;color:var(--g2)}.rec.sl .h .rp{font-size:13.5px;font-weight:800;color:var(--ink);opacity:1}.rec.sl .h .rr{font-size:11px;color:var(--mu);white-space:nowrap}
+.dgt{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--gl);color:var(--g2);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:800;margin-top:2px}.dgt b{white-space:nowrap}.dgt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dgr{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu);padding:2px 2px 0}.dgr b{font-weight:700;white-space:nowrap}
+.wkf{display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding:9px 10px;border-radius:12px;background:#0b0b0b;color:#fff;font-size:13px;font-weight:700}.wkf b{white-space:nowrap}
+html.dark .dgd.we{background:#2a2112;color:#f0c27a}html.dark .wkf{background:#1f2a24}
 </style>
 </head>
 <body>
@@ -891,6 +911,9 @@ Object.assign(T.en,{"gSetT": "Set your monthly goal", "gSetH": "and see every da
 Object.assign(T.ar,{"finT": "فلوسي", "mmOwes": "صاحب الشغل لازم يدفعلك", "mmAllPaid": "قبضت كل مصاريك", "mmWorked": "اشتغلت", "mmPaid": "قبضت", "mmLeft": "ضايلك", "mmDone": "خالص", "mmGotPay": "قبضت راتب", "mmAdj": "سلفة / خصم / زيادة", "mmByCo": "حسب الشركة", "mmMine": "مصاريفي الشخصية", "mmSpent": "صرفت هالشهر", "mmAddExp": "أضف مصروف", "mmAllTx": "كل الحركات", "mmMore": "التفاصيل والحقوق"});
 Object.assign(T.he,{"finT": "הכסף שלי", "mmOwes": "המעסיק צריך לשלם לך", "mmAllPaid": "קיבלת את כל הכסף", "mmWorked": "עבדת", "mmPaid": "קיבלת", "mmLeft": "נשאר לך", "mmDone": "סגור", "mmGotPay": "קיבלתי משכורת", "mmAdj": "מקדמה / ניכוי / תוספת", "mmByCo": "לפי חברה", "mmMine": "ההוצאות שלי", "mmSpent": "הוצאת החודש", "mmAddExp": "הוספת הוצאה", "mmAllTx": "כל התנועות", "mmMore": "פירוט וזכויות"});
 Object.assign(T.en,{"finT": "My money", "mmOwes": "Your employer owes you", "mmAllPaid": "You've been paid in full", "mmWorked": "Earned", "mmPaid": "Received", "mmLeft": "Still owed", "mmDone": "Settled", "mmGotPay": "I got paid", "mmAdj": "Advance / deduction / bonus", "mmByCo": "By company", "mmMine": "My spending", "mmSpent": "Spent this month", "mmAddExp": "Add expense", "mmAllTx": "All entries", "mmMore": "Details & rights"});
+Object.assign(T.ar,{"rDay": "مجموع اليوم", "rRun": "التراكمي", "rDays": "أيام", "rMonthSoFar": "مجموع الشهر لحد هون"});
+Object.assign(T.he,{"rDay": "סה״כ היום", "rRun": "מצטבר", "rDays": "ימים", "rMonthSoFar": "מצטבר החודש עד כאן"});
+Object.assign(T.en,{"rDay": "Day total", "rRun": "Running total", "rDays": "days", "rMonthSoFar": "Month so far"});
 Object.assign(T.ar,{endClash:"عندك وردية مسجّلة بتبدأ الساعة {t}. نسكّر الوردية الحالية على {t} عشان ما تتداخل الساعات؟",brTooLong:"الاستراحة أطول من الوردية"});
 Object.assign(T.he,{endClash:"יש משמרת רשומה שמתחילה ב־{t}. לסגור את המשמרת הנוכחית ב־{t} כדי שהשעות לא יחפפו?",brTooLong:"ההפסקה ארוכה מהמשמרת"});
 Object.assign(T.en,{endClash:"A saved shift starts at {t}. End the current shift at {t} so the hours don’t overlap?",brTooLong:"The break is longer than the shift"});
@@ -904,6 +927,7 @@ Object.assign(T.he,{shiftQuick:"משמרת מהירה (ממלא שעות)",optio
 Object.assign(T.en,{incYear:"Year",yAvgM:"Monthly average",yMonths:"months",yBest:"Best month",yTitle:"Yearly report",teamPdf:"PDF for employer",teamPdfT:"All workers summary",teamPdfHint:"One file: a summary page for all workers, then each worker’s statement.",teamPdfFoot:"After this page: each worker’s full statement.",agL:"Alert when arriving at or leaving the work place",agHint:"While the app is open, arriving at a saved place asks whether to start, and leaving with an open shift asks whether to end. Nothing is recorded on its own.",agNoPlaces:"Save a work place first.",agIn:"You arrived at {p}",agInQ:"Start work?",agOutT:"You left {p}",agOutQ:"The shift is still open. End it?",agNo:"No",autoFix:"automatic for this day",wdTitle:"Automatic fixed wage by weekday",wdHint:"Enter an amount for any weekday (e.g. Thursday 350) and every shift on that day is paid that amount. Empty = normal calculation.",goalL:"Monthly income goal",goalT:"Month goal",goalLeft:"Left",goalPerDay:"per day",goalDone:"Goal reached!",vsLastMonth:"vs the same period last month",forgotT:"Shift open for {h} hours",forgotS:"Forgot to tap end? Started",forgotFix:"Set end time",forgotNow:"End now",clashT:"Overlaps with",fixTag:"Fixed pay",copyDay:"Copy this shift to another day",shTy:"Shift",shiftsN:"Total shifts",hrsLine:"Work hours",hrsExcl:"(excluding fixed-pay shifts)",hrsPay:"Pay for hours",fixDays:"Fixed-pay shifts",toPay:"Total to pay",noBrk:"Calculated without break deduction",brkDed:"Breaks deducted",paySumT:"Payment summary"});
 Object.assign(T.en,{shiftQuick:"Quick shift (fills the times)",optional:"optional",dayPayHrs:"Empty = hourly",estPay:"Pay for this shift",estDay:"Total for {d} ({n} shifts):"});
 Object.assign(T.ar,{finT:"فلوسي"});Object.assign(T.he,{finT:"הכסף שלי"});Object.assign(T.en,{finT:"My money"});
+Object.assign(T.ar,{rSh:"ورديات"});Object.assign(T.he,{rSh:"משמרות"});Object.assign(T.en,{rSh:"shifts"});
 const KEY="mishmar_worker_clock_v1";
 const DEF_RIGHTS={mode:"legal",reg:8,nightReg:7,ot1h:2,ot1:125,ot2:150,fri:100,sat:150,hol:150,holOn:true,brk:0,dayRate:350};
 let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.recs)return d}catch(e){}return{recs:[],places:[],s:{}}})();
@@ -2358,7 +2382,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="55";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="56";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -3081,19 +3105,36 @@ function recRow(r,o){const d=new Date(r.start),on=!r.end&&kindOf(r)==="work",k=k
  <div class="h">${k==="work"?fH(netOf(r,o)):""}${k==="work"&&r.end&&o&&o.rpay&&o.rpay[r.id]?`<small class="rp${isFixedRec(r)?" fx":""}">${money(o.rpay[r.id])}</small>${rateTag(r,o)}`:""}</div></div>`}
 function vRecords(){
  const [f,to]=monthRange(recMonth),rs=recsBetween(f,to),o=calc(rs,D.r,D.s.rate);
- let html="",lastW=null;
- rs.forEach(r=>{const d=new Date(r.start),ws=ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay()));
-  if(ws!==lastW){const wm=rs.filter(x=>{const y=new Date(x.start);return ymd(new Date(y.getFullYear(),y.getMonth(),y.getDate()-y.getDay()))===ws}).reduce((a,x)=>a+netOf(x,o),0);
-   const we_=addDays(ws,6);html+=`<div class="wkh"><span>${t("weekOf")} <span class="ltr">${ws.slice(8)}/${ws.slice(5,7)} – ${we_.slice(8)}/${we_.slice(5,7)}</span></span><b class="ltr">${fH(wm)}</b></div>`;lastW=ws}
-  html+=recRow(r,o)});
+ /* weeks → days → shifts, with a total for every day and week, and a running total for the month */
+ const wkOf=ms=>{const d=new Date(ms);return ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay()))};
+ const weeks=[];rs.forEach(r=>{const w=wkOf(r.start),k=ymd(new Date(r.start));let W=weeks[weeks.length-1];if(!W||W.ws!==w)weeks.push(W={ws:w,days:[]});let Dd=W.days[W.days.length-1];if(!Dd||Dd.k!==k)W.days.push(Dd={k,list:[]});Dd.list.push(r)});
+ let run=0,runM=0,html="";
+ weeks.forEach(W=>{let wp=0,wm=0,wn=0,wd=0;
+  const dayH=W.days.map(Dd=>{const work=Dd.list.filter(r=>kindOf(r)==="work"),dm=work.reduce((a,r)=>a+netOf(r,o),0),dp=o.dayPay[Dd.k]||0,d=new Date(Dd.k+"T12:00");
+   if(work.length){wd++;wn+=work.length}wp+=dp;wm+=dm;run+=dp;runM+=dm;const we=d.getDay()>=5,today=Dd.k===ymd(new Date());
+   return `<div class="dg ${work.length>1?"multi":""}"><div class="dgd ${today?"td":we?"we":""}"><b>${pad(d.getDate())}</b><small>${t("ds")[d.getDay()]}</small></div>
+   <div class="dgl">${Dd.list.map(r=>shiftLine(r,o)).join("")}
+   ${work.length>1?`<div class="dgt"><span>∑ ${t("rDay")} · ${work.length} ${t("rSh")}</span><b class="ltr">${fH(dm)}${o.hp?` · ${money(dp)}`:""}</b></div>`:""}
+   ${o.hp&&dp?`<div class="dgr"><span>${t("rRun")}</span><b class="ltr">${money(run)}</b></div>`:""}</div></div>`}).join("");
+  const we_=addDays(W.ws,6);
+  html+=`<div class="card wkc"><div class="wkt"><b>${t("weekOf")} <span class="ltr">${W.ws.slice(8)}/${W.ws.slice(5,7)} – ${we_.slice(8)}/${we_.slice(5,7)}</span></b>
+   <div class="wks"><span>📅 ${wd} ${t("rDays")}</span><span>⏱ ${wn} ${t("rSh")}</span><span class="ltr">${fH(wm)}</span>${o.hp?`<span class="pay ltr">${money(wp)}</span>`:""}</div></div>${dayH}
+   <div class="wkf"><span>${t("rMonthSoFar")}</span><b class="ltr">${fH(runM)}${o.hp?` · ${money(run)}`:""}</b></div></div>`});
  $("#main").innerHTML=`${monthSw()}${dayStripHTML()}
  <div class="tot ${o.hp?"":"two"}"><div><span>${t("totalDays")}</span><b>${o.days}</b></div><div><span>${t("totalHours")}</span><b>${fH(o.tot)}</b></div>${o.hp?`<div><span>${t("totalPay")}</span><b style="font-size:16px">${money(o.pay)}</b></div>`:""}</div>
- <div class="card">${rs.length?html:`<div class="empty">${t("noRecords")}</div>`}
- <div class="acts2"><button class="btn" onclick="recForm()">➕ ${t("addDay")}</button><button class="btn sec" onclick="bulkForm()">📅 ${t("bulk")}</button></div>
+ ${rs.length?html:`<div class="card"><div class="empty">${t("noRecords")}</div></div>`}
+ <div class="card"><div class="acts2"><button class="btn" onclick="recForm()">➕ ${t("addDay")}</button><button class="btn sec" onclick="bulkForm()">📅 ${t("bulk")}</button></div>
  <button class="btn sec w" style="margin-top:8px" onclick="go('log')">🕓 ${t("logT")}${(D.trash||[]).length?` · 🗑 ${D.trash.length}`:""}</button></div>
  ${rs.length?`<button class="btn w" onclick="stFrom='${f}';stTo='${to}';go('statement')">📄 ${t("statement")}</button>`:""}`;
  requestAnimationFrame(()=>{const st=$("#dStrip");if(!st)return;const today=ymd(new Date()),b=st.querySelector(`[data-k="${today}"]`)||[...st.querySelectorAll(".has")].pop();if(b)b.scrollIntoView({inline:"center",block:"nearest"});scrollTo(0,0)});
 }
+/* one shift inside a day */
+function shiftLine(r,o){const k=kindOf(r),on=!r.end&&k==="work",pl=k==="work"?(placeOf(r)||locName(r.sLoc)):"",x=o&&o.rsrc&&o.rsrc[r.id],br=r.breaks&&r.breaks.length?Math.round(brMs(r,r.end||Date.now())/60000):0;
+ const rate=x?(x.k==="h"?`${money(x.v).replace(".00","")}/${t("hShort")}`:`${t("dailyShort")} ${money(x.v).replace(".00","")}`):"";
+ return `<div class="rec sl" data-day="${ymd(new Date(r.start))}" data-id="${r.id}" onclick="recForm('${r.id}')">
+ <div class="m">${k==="work"?`<span class="tt">${fT(r.start)} → ${on?"…":fT(r.end)}</span>`:`<b>${t(k)}</b>`}
+  <div class="sub">${k==="work"?typeTag(r,true):typeTag(r)}${holTag(r)}${on?`<span class="tag live">${t("inProgress")}</span>`:""}${r.edited?`<span class="edt" title="${t("edited")}">✎</span>`:""}${br?`<span class="mu">☕ ${br}′</span>`:""}${pl?`<span class="mu pln">📍 ${esc(pl)}</span>`:""}${r.note?`<span class="mu pln">📝 ${esc(r.note)}</span>`:""}</div></div>
+ <div class="h">${k==="work"?`<b>${fH(netOf(r,o))}</b>`:""}${k==="work"&&r.end&&o&&o.rpay&&o.rpay[r.id]!=null&&o.hp?`<small class="rp${x&&x.k==="d"?" fx":""}">${money(o.rpay[r.id])}</small>${rate?`<small class="rr">${rate}</small>`:""}`:""}</div></div>`}
 function vWelcome(){
  $("#main").innerHTML=`<div class="card" style="margin-top:16px;text-align:center"><img src="${LOGO}" style="width:110px;border-radius:14px"><div class="langs" style="margin-top:14px">${[["ar","عربي"],["he","עברית"],["en","English"]].map(([k,v])=>`<button class="btn sec ${k===L?"on":""}" onclick="setLang('${k}')">${v}</button>`).join("")}</div>
  <h2 style="font-size:22px;justify-content:center">${t("welcome")}</h2><p class="muted">${t("welcomeSub")}</p>
