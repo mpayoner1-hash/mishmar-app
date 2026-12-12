@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ساعات العمل – كرت الدوام بجيبك</title>
+<meta name="description" content="تطبيق تسجيل ساعات العمل والراتب للعمال والشركات – عربي، עברית، English">
+<link rel="icon" href="logo.png">
+<style>
+:root{--paper:#f3ecdc;--paper2:#ebe2cc;--ink:#1f1e1b;--ink2:#4a4537;--mute:#7a6e52;--red:#b3261e;--green:#1d5b33;--line:rgba(120,100,60,.18)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6;
+ background-image:repeating-linear-gradient(0deg,transparent 0 31px,var(--line) 31px 32px)}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* top strip like the edge of a time card */
+.strip{border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}.brand img{width:38px;height:38px;border-radius:6px;background:#000}
+.langs button{border:1.5px solid var(--ink);background:transparent;font:inherit;font-size:13px;padding:4px 10px;cursor:pointer;margin-inline-start:4px}
+.langs button.on{background:var(--ink);color:var(--paper)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:64px 0 56px;position:relative}
+.hero::before{content:"";position:absolute;inset-inline-start:-14px;top:0;bottom:0;width:2px;background:var(--red);opacity:.45}
+.kick{font-size:13px;letter-spacing:3px;color:var(--mute);text-transform:uppercase}
+h1{font-size:clamp(38px,6.4vw,70px);line-height:1.04;margin:10px 0 18px;letter-spacing:-1px;font-weight:900}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(179,38,30,.22) 62%)}
+.lead{font-size:19px;color:var(--ink2);max-width:34ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;font-weight:800;text-decoration:none;border:2px solid var(--ink);font-size:16px}
+.btn.solid{background:var(--ink);color:var(--paper)}.btn.solid:hover{background:var(--green);border-color:var(--green)}
+.btn.ghost:hover{background:var(--paper2)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+/* the card in the hero */
+.tcard{background:#f8f2e4;border:1.5px solid #cdbf9e;padding:18px 18px 14px;transform:rotate(-2.2deg);box-shadow:0 30px 50px -20px rgba(60,40,10,.45);position:relative}
+.tcard .hd{display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;color:var(--mute);border-bottom:1.5px solid var(--ink);padding-bottom:8px}
+.tcard table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+.tcard td{border-bottom:1px dashed #b9ab88;padding:7px 2px;unicode-bidi:isolate}.tcard td:nth-child(2),.tcard td:nth-child(3){direction:ltr}.tcard td:last-child{text-align:left}
+.tcard .tot td{border:0;font-weight:900;font-size:18px;padding-top:12px}
+.stamp{position:absolute;inset-inline-end:-18px;bottom:-22px;border:3px solid var(--red);color:var(--red);padding:6px 12px;transform:rotate(-12deg);font-weight:900;letter-spacing:2px;font-size:15px;background:rgba(243,236,220,.6);mix-blend-mode:multiply;text-align:center;line-height:1.2}
+.stamp small{display:block;font-size:10px;letter-spacing:3px}
+.holes{display:flex;gap:9px;margin:0 0 10px}.holes i{width:12px;height:12px;border-radius:50%;background:var(--ink)}.holes i.o{background:transparent;border:1.5px dashed #8c7d5c}
+/* sections */
+section{padding:56px 0;border-top:2px solid var(--ink)}
+.shead{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+.shead .n{font-size:14px;color:var(--red);font-weight:700}
+h2{font-size:clamp(28px,4vw,42px);margin:0;letter-spacing:-.5px;line-height:1.15}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink)}
+.step{padding:22px;border-inline-start:2px solid var(--ink);background:var(--paper)}.step:first-child{border-inline-start:0}
+.step .t{font-size:42px;font-weight:900;line-height:1}.step .t small{font-size:14px;color:var(--mute);margin-inline-start:6px}
+.step h3{margin:12px 0 6px;font-size:20px}.step p{margin:0;color:var(--ink2);font-size:15.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.list{list-style:none;padding:0;margin:0}.list li{padding:12px 0;border-bottom:1px dashed #b9ab88;display:flex;gap:12px}
+.list li b{min-width:26px;color:var(--red)}
+.side{background:var(--ink);color:var(--paper);padding:26px}.side h3{margin:0 0 8px;font-size:22px}.side p{color:#d9cfb8;margin:0 0 14px}
+.side .list li{border-color:#4e4a3e}.side .list li b{color:#e8b4a6}
+/* prices like a receipt */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.receipt{background:#fbf7ee;padding:24px 22px 30px;position:relative;box-shadow:0 18px 30px -18px rgba(60,40,10,.4)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:radial-gradient(circle at 8px -2px,transparent 8px,#fbf7ee 8.5px) 0 0/16px 12px repeat-x}
+.receipt h3{margin:0;font-size:15px;letter-spacing:3px;color:var(--mute);text-transform:uppercase}
+.receipt .big{font-size:56px;font-weight:900;line-height:1;margin:14px 0 2px}.receipt .big small{font-size:16px;color:var(--mute);font-weight:600}
+.receipt .row{display:flex;justify-content:space-between;border-bottom:1px dashed #c9bb98;padding:8px 0;font-size:15px}
+.receipt .pick{margin-top:18px}
+.receipt.hot{outline:2.5px solid var(--ink)}.receipt.hot .tag{position:absolute;top:-14px;inset-inline-start:18px;background:var(--red);color:#fff;font-size:12px;padding:3px 10px;letter-spacing:2px}
+.faq details{border-bottom:1.5px solid var(--ink);padding:16px 0}.faq summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none}.faq summary::before{content:"+ ";color:var(--red)}.faq details[open] summary::before{content:"− "}
+.faq p{color:var(--ink2);margin:10px 0 0}
+footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:820px){.hero,.two,.prices{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step{border-inline-start:0;border-top:2px solid var(--ink)}.step:first-child{border-top:0}.hero{padding-top:36px}.tcard{margin:10px 8px 20px}}
+@media (prefers-reduced-motion:no-preference){.tcard{animation:drop .9s cubic-bezier(.2,.9,.3,1.15) both}.stamp{animation:stamp .5s .8s cubic-bezier(.3,1.6,.5,1) both}}
+@keyframes drop{from{transform:translateY(-30px) rotate(4deg);opacity:0}}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.4);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="strip"><div class="brand"><img src="logo.png" alt=""><span data-t="name">ساعات العمل</span></div>
+  <div class="langs"><button data-l="ar" class="on">ع</button><button data-l="he">ע</button></div></div>
+
+ <div class="hero">
+  <div>
+   <div class="kick mono" data-t="kick">כרטיס נוכחות · بطاقة دوام</div>
+   <h1 data-t="h1">كرت الدوام صار <em>بجيبك</em>.</h1>
+   <p class="lead" data-t="lead">كبسة لما توصل، كبسة لما تروح. الساعات والإضافي والجمعة والسبت والراتب – كله بينحسب لحاله، وبتبعث الكشف لصاحب الشغل يوقّع عليه من هاتفه.</p>
+   <div class="cta"><a class="btn solid" id="dl" href="https://github.com/mpayoner1-hash/mishmar-app/releases/latest/download/mishmar-hours.apk"><span data-t="dl">نزّل التطبيق</span> <span class="mono">↓ APK</span></a>
+    <a class="btn ghost" id="co" href="https://wa.me/972524460190" data-t="co">عرض لشركتك</a></div>
+   <div class="note" data-t="note">أندرويد · عربي / עברית / English · 14 يوم مجاناً</div>
+  </div>
+  <div class="tcard"><div class="holes"><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i></div>
+   <div class="hd mono"><span data-t="card">WEEK 50 · שבוע</span><span>№ 0417</span></div>
+   <table class="mono">
+    <tr><td data-t="d1">أحد</td><td>07:58 → 16:04</td><td>8:06</td></tr>
+    <tr><td data-t="d2">اثنين</td><td>07:55 → 17:30</td><td>9:35</td></tr>
+    <tr><td data-t="d3">ثلاثاء</td><td>22:00 → 06:00</td><td>8:00</td></tr>
+    <tr><td data-t="d4">خميس</td><td>15:00 → 23:10</td><td>8:10</td></tr>
+    <tr class="tot"><td>Σ</td><td>33:51</td><td>₪1,486</td></tr>
+   </table>
+   <div class="stamp mono">APPROVED<small data-t="ok">معتمد ✓</small></div>
+  </div>
+ </div>
+</div>
+
+<section><div class="wrap">
+ <div class="shead"><span class="n mono">01</span><h2 data-t="s1">ثلاث كبسات، وخلصنا.</h2></div>
+ <div class="steps">
+  <div class="step"><div class="t mono">▶<small>IN</small></div><h3 data-t="a1">وصلت؟ كبسة</h3><p data-t="a1p">الوقت والمكان بينسجّلوا لحالهم. نسيت؟ بيذكّرك لما تكون جنب الشغل.</p></div>
+  <div class="step"><div class="t mono">■<small>OUT</small></div><h3 data-t="a2">خلصت؟ كبسة</h3><p data-t="a2p">ساعات عادية، 125%، 150%، جمعة، سبت وأعياد – حسب القانون، أو أجر ثابت باليوم.</p></div>
+  <div class="step"><div class="t mono">₪<small>PAY</small></div><h3 data-t="a3">شوف فلوسك</h3><p data-t="a3p">قديش اشتغلت، قديش قبضت، وقديش ضايلك عند صاحب الشغل – برقم واحد واضح.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap two">
+ <div><div class="shead"><span class="n mono">02</span><h2 data-t="s2">للعامل</h2></div>
+  <ul class="list">
+   <li><b class="mono">·</b><span data-t="w1">كشف PDF وExcel بالواتساب بكبسة</span></li>
+   <li><b class="mono">·</b><span data-t="w2">أكثر من شغل؟ كل شركة بسعرها وإضافيها</span></li>
+   <li><b class="mono">·</b><span data-t="w3">صوّر التلوش – بيقلك إذا انخصم منك إشي</span></li>
+   <li><b class="mono">·</b><span data-t="w4">هدف شهري، وكل يوم بتشوف قديش ضايلك</span></li>
+   <li><b class="mono">·</b><span data-t="w5">حقوقك بكلام بسيط: إجازة، مرضية، دمي هבראה</span></li>
+  </ul></div>
+ <div class="side"><div class="shead" style="margin-bottom:14px"><span class="n mono" style="color:#e8b4a6">03</span><h2 data-t="s3">للشركة</h2></div>
+  <p data-t="cp">بلا ورق، بلا ويش قال ويش ما قال.</p>
+  <ul class="list">
+   <li><b class="mono">·</b><span data-t="c1">العامل بيبعت الكشف، والمدير بيوقّع من هاتفه</span></li>
+   <li><b class="mono">·</b><span data-t="c2">طلبات تصحيح ساعات بموافقة المدير</span></li>
+   <li><b class="mono">·</b><span data-t="c3">ملف جاهز لقسم الرواتب</span></li>
+   <li><b class="mono">·</b><span data-t="c4">ملصق NFC على المدخل: لمسة بداية، لمسة نهاية</span></li>
+   <li><b class="mono">·</b><span data-t="c5">اسم شركتك ولوجوها جوا التطبيق</span></li>
+  </ul></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="shead"><span class="n mono">04</span><h2 data-t="s4">الأسعار</h2></div>
+ <div class="prices">
+  <div class="receipt"><h3 class="mono" data-t="p1">شخصي</h3><div class="big mono">₪19.90<small data-t="pm"> / شهر</small></div>
+   <div class="row"><span data-t="py">سنة كاملة</span><b class="mono">₪199</b></div><div class="row"><span data-t="pt">تجربة</span><b class="mono" data-t="pt2">14 يوم ببلاش</b></div>
+   <div class="row"><span data-t="pf">ساعات وكشف بالتطبيق</span><b class="mono" data-t="free">مجاني دايماً</b></div>
+   <a class="btn ghost pick" href="#" id="dl2" data-t="dl">نزّل التطبيق</a></div>
+  <div class="receipt hot"><span class="tag mono" data-t="best">للشركات</span><h3 class="mono" data-t="p2">شركات</h3><div class="big mono">₪9.90<small data-t="pw"> / عامل / شهر</small></div>
+   <div class="row"><span data-t="pmin">من</span><b class="mono" data-t="pmin2">5 عمال</b></div><div class="row"><span data-t="pinv">فاتورة</span><b class="mono" data-t="pinv2">وحدة للشركة</b></div>
+   <div class="row"><span data-t="pbr">اسمكم ولوجوكم</span><b class="mono">✓</b></div>
+   <a class="btn solid pick" href="#" id="co2" data-t="co">عرض لشركتك</a></div>
+ </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+ <div class="shead"><span class="n mono">05</span><h2 data-t="s5">أسئلة</h2></div>
+ <details><summary data-t="q1">وين بتنحفظ معلوماتي؟</summary><p data-t="q1a">على هاتفك بس، مع نسخة احتياطية تلقائية على حساب Google تبعك. ما في سيرفر بيشوف ساعاتك أو راتبك.</p></details>
+ <details><summary data-t="q2">بيحسب حسب القانون؟</summary><p data-t="q2a">بيحسب ساعات عادية وإضافي 125%/150% وورديات ليل وجمعة وسبت وأعياد حسب الإعدادات اللي بتختارها. هو أداة حساب ومش بديل عن محاسب.</p></details>
+ <details><summary data-t="q3">شو إذا نسيت أسكّر الوردية؟</summary><p data-t="q3a">التطبيق بيذكّرك بإشعار، وبتقدر تبعت طلب تصحيح للمدير يوافق عليه برابط.</p></details>
+ <details><summary data-t="q4">في آيفون؟</summary><p data-t="q4a">هلّأ أندرويد، والنسخة من المتصفح بتشتغل على أي هاتف.</p></details>
+</div></section>
+
+<div class="wrap"><footer><span>© Nashash Global LTD</span><span class="mono">052-446-0190</span><a href="../" data-t="web">افتح بالمتصفح</a><a href="../index.html?admin=1" data-t="adm">لوحة المدير</a></footer></div>
+
+<script>
+const T={he:{name:"שעות עבודה",kick:"כרטיס נוכחות · TIME CARD",h1:"כרטיס הנוכחות <em>בכיס</em>.",lead:"לחיצה כשמגיעים, לחיצה כשהולכים. שעות, נוספות, שישי ושבת ושכר – הכל מחושב לבד, ושולחים את הדוח למעסיק שחותם מהטלפון.",dl:"הורדת האפליקציה",co:"הצעה לחברה שלך",note:"אנדרואיד · עברית / عربي / English · 14 יום חינם",
+ card:"WEEK 50 · שבוע",d1:"ראשון",d2:"שני",d3:"שלישי",d4:"חמישי",ok:"מאושר ✓",s1:"שלוש לחיצות, וזהו.",a1:"הגעת? לחיצה",a1p:"השעה והמקום נרשמים לבד. שכחת? תזכורת כשאת/ה ליד העבודה.",a2:"סיימת? לחיצה",a2p:"רגילות, 125%, 150%, שישי, שבת וחגים – לפי החוק, או שכר יומי קבוע.",a3:"רואים את הכסף",a3p:"כמה עבדת, כמה קיבלת וכמה נשאר אצל המעסיק – במספר אחד ברור.",
+ s2:"לעובד",w1:"דוח PDF ו־Excel בוואטסאפ בלחיצה",w2:"כמה עבודות? כל חברה עם התעריף והנוספות שלה",w3:"צלמו את התלוש – תדעו אם קוזז משהו",w4:"יעד חודשי, וכל יום רואים כמה נשאר",w5:"הזכויות בשפה פשוטה: חופשה, מחלה, הבראה",
+ s3:"לחברה",cp:"בלי ניירת, בלי ויכוחים.",c1:"העובד שולח דוח, המנהל חותם מהטלפון",c2:"בקשות תיקון שעות באישור מנהל",c3:"קובץ מוכן למחלקת שכר",c4:"תג NFC בכניסה: נגיעה להתחלה, נגיעה לסיום",c5:"השם והלוגו שלכם בתוך האפליקציה",
+ s4:"מחירים",p1:"אישי",pm:" / חודש",py:"שנה מלאה",pt:"ניסיון",pt2:"14 יום חינם",pf:"שעות ודוח באפליקציה",free:"תמיד בחינם",best:"לחברות",p2:"חברות",pw:" / עובד / חודש",pmin:"מ־",pmin2:"5 עובדים",pinv:"חשבונית",pinv2:"אחת לחברה",pbr:"השם והלוגו שלכם",
+ s5:"שאלות",q1:"איפה נשמר המידע שלי?",q1a:"רק בטלפון שלך, עם גיבוי אוטומטי לחשבון Google שלך. אין שרת שרואה את השעות או השכר שלך.",q2:"מחשב לפי החוק?",q2a:"מחשב רגילות, נוספות 125%/150%, לילה, שישי, שבת וחגים לפי ההגדרות שבוחרים. זה כלי חישוב ולא תחליף לרו״ח.",q3:"מה אם שכחתי לסגור משמרת?",q3a:"תקבלו תזכורת, ואפשר לשלוח בקשת תיקון למנהל שמאשר בקישור.",q4:"יש לאייפון?",q4a:"כרגע אנדרואיד, והגרסה בדפדפן עובדת בכל טלפון.",web:"פתיחה בדפדפן",adm:"לוח מנהל"}};
+const AR={};document.querySelectorAll("[data-t]").forEach(e=>AR[e.dataset.t]=e.innerHTML);
+function setL(l){document.documentElement.lang=l;document.querySelectorAll("[data-t]").forEach(e=>{const v=l==="ar"?AR[e.dataset.t]:(T[l]||{})[e.dataset.t];if(v!=null)e.innerHTML=v});
+ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+ const msg=l==="he"?"שלום, אשמח להצעה לאפליקציית שעות העבודה לחברה שלנו":"مرحبا، بدي عرض لتطبيق ساعات العمل لشركتنا";["co","co2"].forEach(id=>document.getElementById(id).href="https://wa.me/972524460190?text="+encodeURIComponent(msg))}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>setL(b.dataset.l));
+document.getElementById("dl2").href=document.getElementById("dl").href;
+setL((navigator.language||"").startsWith("he")?"he":"ar");
+</script>
+</body>
+</html>

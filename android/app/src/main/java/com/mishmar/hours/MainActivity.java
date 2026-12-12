@@ -40,12 +40,17 @@ public class MainActivity extends Activity {
     private android.nfc.NfcAdapter nfc;
     /* what the next tapped tag/card is for: "card" | "read" | "write"; null = not listening */
     private volatile String nfcMode, nfcUri, nfcText;
-    private volatile String pendingTag;
+    private volatile String pendingTag, pendingLink;
 
     private void takeIntent(Intent i) {
         if (i == null || i.getAction() == null) return;
         String a = i.getAction();
         if (a.startsWith("com.mishmar.hours.")) pendingAction = a.substring("com.mishmar.hours.".length()).toLowerCase();
+        else if (Intent.ACTION_VIEW.equals(a) && i.getData() != null && "mishmar".equals(i.getData().getScheme()) && "open".equals(i.getData().getHost())) {
+            String path = i.getData().getPath();
+            pendingLink = path == null ? null : path.replaceFirst("^/", "");
+            pendingAction = "lnk";
+        }
         else if (android.nfc.NfcAdapter.ACTION_NDEF_DISCOVERED.equals(a)) {
             try {
                 android.os.Parcelable[] raw = i.getParcelableArrayExtra(android.nfc.NfcAdapter.EXTRA_NDEF_MESSAGES);
@@ -263,6 +268,13 @@ public class MainActivity extends Activity {
         }
 
         /** a tag that opened the app (or reached it while open) */
+        @JavascriptInterface
+        public String takeLink() { String x = pendingLink; pendingLink = null; return x == null ? "" : x; }
+
+        /** asks Android to include the latest data in the next automatic Google backup */
+        @JavascriptInterface
+        public void backupHint() { try { new android.app.backup.BackupManager(MainActivity.this).dataChanged(); } catch (Exception ignored) { } }
+
         @JavascriptInterface
         public String takeTag() { String x = pendingTag; pendingTag = null; return x; }
 
