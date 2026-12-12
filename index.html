@@ -789,6 +789,61 @@ html.dark .hls i,html.dark .cgrid i,html.dark .pacts .ai{color:#6fdc9c}
 .ai .dot2{stroke-width:2.2}
 /* any button: icon reacts when pressed */
 .btn:active .ei .ai,.chip:active .ei .ai,button:active>.ei .ai{transform:scale(.85) rotate(-6deg);transition:transform .15s}
+/* ===== v54: one rhythm for spacing, lines and sizes ===== */
+:root{--sp:12px;--sp2:16px;--fs:15.5px}
+body{line-height:1.5}
+main{padding:14px 14px 112px}
+.card{padding:var(--sp2);margin-bottom:var(--sp);border-radius:18px}
+h2{font-size:16.5px;line-height:1.3;margin:0 0 var(--sp);gap:8px}
+h2 .ei .ai{font-size:1.05em}
+.hint{font-size:13px;line-height:1.6;margin-top:8px}
+.btn{min-height:46px;line-height:1.25;padding:11px 16px;font-size:15px;border-radius:14px}
+.btn.sm{min-height:38px;padding:7px 12px;font-size:13.5px;border-radius:11px;white-space:nowrap}
+.btn.w{width:100%}
+.act{gap:10px}.row2{gap:10px}
+label{font-size:13px;line-height:1.35;margin-bottom:6px}
+.f{margin-bottom:var(--sp)}
+input,select,textarea{min-height:48px;font-size:16px;line-height:1.3}
+.chip{min-height:36px;font-size:13.5px;line-height:1.2;padding:7px 13px}
+.tag{line-height:1.35}
+small{line-height:1.45}
+/* profile header: buttons never break into two lines */
+.pacts{gap:8px;flex-wrap:nowrap}.pacts .btn.sm{min-height:40px;padding:7px 12px;flex:0 0 auto;white-space:nowrap}
+.pacts .btn.ib:not(:first-child){width:44px;padding:0}.pacts{min-width:0;flex-shrink:1}
+@media (max-width:400px){.pacts .pl{display:none}.pacts .btn.ib{width:44px;padding:0}}
+.pname{font-size:22px;line-height:1.25;padding:10px 16px 0}
+.pstats{margin:14px 12px 6px}.pstats div{padding:12px 2px}.pstats b{font-size:19px;line-height:1.2}.pstats small{font-size:12.5px}
+.hls{gap:14px;padding:14px 14px 16px}.hls i{width:60px;height:60px}.hls span{font-size:12px;margin-top:2px}
+/* clock: big but in proportion */
+.clock .tm{font-size:clamp(34px,10.5vw,42px);line-height:1.1;letter-spacing:0}
+.clock .dt{font-size:14px;margin-top:4px}
+.bigw{width:210px;height:210px;margin:14px auto 8px}
+.htabs{margin-bottom:var(--sp)}.htabs button{font-size:14px;padding:10px 4px;line-height:1.2}
+.sx summary{padding:14px 16px}.sx summary b{font-size:15.5px}.sx summary small{font-size:12.5px}
+.modal .mb h2{font-size:18px}
+.tabs button{font-size:11.5px;line-height:1.2;padding:8px 2px 10px}
+/* big text option: zoom a bit less so nothing breaks */
+.a11y-lg body{zoom:1.1}
+/* goal card */
+.gcard{display:flex;gap:14px;align-items:center;cursor:pointer;position:relative;overflow:hidden}
+.gring{position:relative;flex:0 0 auto;width:84px;height:84px}.gcard{gap:12px;padding:14px}.gring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gtrk{fill:none;stroke:var(--gl);stroke-width:9}.gval{fill:none;stroke:url(#gg);stroke-width:9;stroke-linecap:round;animation:gFill 1.2s cubic-bezier(.65,0,.35,1) both}
+@keyframes gFill{from{stroke-dashoffset:var(--c)}to{stroke-dashoffset:var(--o)}}
+.gpc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.gpc b{font-size:20px;color:var(--g2)}.gpc small{font-size:11px;color:var(--mu)}
+.ginfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.gtop{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--mu);font-weight:600;white-space:nowrap}.gtop b{font-size:17px;color:var(--ink);white-space:nowrap}
+.gday{background:var(--bg);border-radius:12px;padding:8px 10px}.gday.ok{background:var(--gl)}
+.gdl{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;font-weight:600}.gdl span,.gdl b{white-space:nowrap}
+.gdb{height:8px;border-radius:6px;background:rgba(0,0,0,.08);margin-top:6px;overflow:hidden}.gdb i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#f59e0b,#fbbf24);animation:gBar 1s .3s cubic-bezier(.65,0,.35,1) both}
+.gday.ok .gdb i{background:linear-gradient(90deg,#1d7a3e,#34d27a)}@keyframes gBar{from{width:0}}
+.gsub{font-size:12.5px;color:var(--mu);line-height:1.45}
+.gfull .gpc b{color:#ca8a04}
+.gnew{flex-direction:column;align-items:stretch;cursor:default}.gnh{display:flex;gap:12px;align-items:center}.gnh .ai{font-size:38px;color:var(--g2);flex:0 0 auto}.gnh b{display:block;font-size:16px}.gnh small{color:var(--mu);font-size:13px}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gconf{position:absolute;inset:0;pointer-events:none}.gconf i{position:absolute;top:-10px;left:calc(var(--i)*7% + 2%);width:7px;height:11px;border-radius:2px;background:hsl(calc(var(--i)*47),80%,55%);animation:gConf 1.8s calc(var(--i)*60ms) ease-in forwards}
+@keyframes gConf{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(170px) rotate(540deg);opacity:0}}
+html.dark .gday{background:#1a221e}html.dark .gdb{background:rgba(255,255,255,.08)}
+@media (prefers-reduced-motion:reduce){.gval,.gdb i,.gconf i{animation:none}}
 </style>
 </head>
 <body>
@@ -815,6 +870,9 @@ Object.assign(T.en,{"plT": "Subscription", "plSub": "Personal or company", "plMe
 Object.assign(T.ar,{"wTips": [["🚗", "سوق بحذر", "الطريق زلق بالمطر – خفّف السرعة وخلي مسافة كافية"], ["🧥", "البس منيح", "الليالي باردة – جاكيت وطبقات، خصوصاً بالورديات الليلية"], ["☔", "المطر جاي", "خذ مظلة أو جاكيت ضد المي قبل ما تطلع عالشغل"], ["⚠️", "انتبه وانت ماشي", "الأرضيات والدرج بيصيروا زلقين بالشتا"], ["🔥", "دفاية بأمان", "لا تحط الدفاية جنب أشياء بتشتعل، وطفيها لما تطلع"], ["☕", "اشرب إشي سخن", "مشروب دافي بالوردية بيساعدك تضل صاحي ودافي"], ["🔦", "خليك مبيّن", "بالليل والمطر البس إشي عاكس وخذ ضو معك"], ["🤒", "صحتك أول", "إذا تعبت أو سخنت لا تيجي عالشغل وبلّغ مسؤولك"]], "snSet": "نصائح الشتاء", "snSetH": "نصيحة قصيرة كل يوم بالرئيسية (سوق بحذر، البس منيح…) طول كانون الأول"});
 Object.assign(T.he,{"wTips": [["🚗", "סעו בזהירות", "הכביש חלק בגשם – האטו ושמרו מרחק"], ["🧥", "להתלבש חם", "הלילות קרים – מעיל ושכבות, במיוחד במשמרות לילה"], ["☔", "גשם בדרך", "קחו מטרייה או מעיל נגד מים לפני העבודה"], ["⚠️", "זהירות בהליכה", "רצפות ומדרגות חלקות בחורף"], ["🔥", "תנור בבטחה", "לא ליד דברים דליקים, ולכבות כשיוצאים"], ["☕", "שתו משהו חם", "שתייה חמה במשמרת עוזרת להישאר ער וחם"], ["🔦", "שיראו אתכם", "בלילה ובגשם לבשו משהו זוהר וקחו פנס"], ["🤒", "הבריאות קודם", "אם אתם חולים – לא להגיע ולעדכן את האחראי"]], "snSet": "טיפים לחורף", "snSetH": "טיפ קצר כל יום במסך הבית (נהיגה זהירה, ביגוד חם…) לאורך דצמבר"});
 Object.assign(T.en,{"wTips": [["🚗", "Drive carefully", "Roads are slippery in the rain – slow down and keep your distance"], ["🧥", "Dress warm", "Nights are cold – coat and layers, especially on night shifts"], ["☔", "Rain is coming", "Take an umbrella or a rain jacket before work"], ["⚠️", "Watch your step", "Floors and stairs get slippery in winter"], ["🔥", "Heaters safely", "Keep heaters away from anything that burns and switch off when you leave"], ["☕", "Drink something hot", "A warm drink on shift keeps you awake and warm"], ["🔦", "Stay visible", "At night and in rain wear something reflective and carry a light"], ["🤒", "Health first", "If you’re sick, stay home and tell your supervisor"]], "snSet": "Winter tips", "snSetH": "A short tip each day on the home screen (drive carefully, dress warm…) all of December"});
+Object.assign(T.ar,{"gSetT": "حدّد هدفك الشهري", "gSetH": "وبتشوف كل يوم كم لازم تشتغل لتوصله", "gOther": "رقم ثاني", "gMonth": "الشهر", "gToday": "هدف اليوم", "gDayOk": "حققت هدف اليوم", "gDayFree": "هدف اليوم متحقق", "gDays": "أيام ضايلة", "gHits": "{n} أيام حققت فيها الهدف"});
+Object.assign(T.he,{"gSetT": "הגדירו יעד חודשי", "gSetH": "ותראו כל יום כמה צריך לעבוד כדי להגיע אליו", "gOther": "סכום אחר", "gMonth": "חודש", "gToday": "יעד היום", "gDayOk": "עמדת ביעד היום", "gDayFree": "יעד היום הושג", "gDays": "ימים נותרו", "gHits": "{n} ימים ביעד"});
+Object.assign(T.en,{"gSetT": "Set your monthly goal", "gSetH": "and see every day how much you need to reach it", "gOther": "Other amount", "gMonth": "month", "gToday": "Today's goal", "gDayOk": "Today's goal reached", "gDayFree": "Today's goal is covered", "gDays": "days left", "gHits": "{n} days on target"});
 Object.assign(T.ar,{endClash:"عندك وردية مسجّلة بتبدأ الساعة {t}. نسكّر الوردية الحالية على {t} عشان ما تتداخل الساعات؟",brTooLong:"الاستراحة أطول من الوردية"});
 Object.assign(T.he,{endClash:"יש משמרת רשומה שמתחילה ב־{t}. לסגור את המשמרת הנוכחית ב־{t} כדי שהשעות לא יחפפו?",brTooLong:"ההפסקה ארוכה מהמשמרת"});
 Object.assign(T.en,{endClash:"A saved shift starts at {t}. End the current shift at {t} so the hours don’t overlap?",brTooLong:"The break is longer than the shift"});
@@ -1584,7 +1642,7 @@ function incomeCard(){if(!hasPay())return "";const n=new Date(),td=ymd(n),[wf,wt
 /* monthly goal progress and the same period last month */
 function goalBar(c,n){const g=+D.r.goal||0,pm=new Date(n.getFullYear(),n.getMonth()-1,1),pe=new Date(n.getFullYear(),n.getMonth()-1,Math.min(n.getDate(),new Date(n.getFullYear(),n.getMonth(),0).getDate()));
  const prev=incCalc(ymd(pm),ymd(pe)).pay,cmp=prev>0?Math.round((c.pay-prev)/prev*100):null;let h="";
- if(g>0){const pc=Math.min(100,Math.round(c.pay/g*100)),left=Math.max(0,g-c.pay),dl=new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-n.getDate()+1;
+ if(false&&g>0){const pc=Math.min(100,Math.round(c.pay/g*100)),left=Math.max(0,g-c.pay),dl=new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-n.getDate()+1;
   h+=`<div class="goal"><div class="gt"><span>🎯 ${t("goalT")} <b class="ltr">${money(g)}</b></span><b>${pc}%</b></div><div class="gbar"><i style="width:${pc}%"></i></div>
   <div class="gs">${left>0?`${t("goalLeft")} <b class="ltr">${money(left)}</b> · ${t("goalPerDay")} <b class="ltr">${money(left/dl)}</b>`:`🎉 ${t("goalDone")}`}</div></div>`}
  if(cmp!=null)h+=`<div class="gcmp ${cmp>=0?"up":"dn"}">${cmp>=0?"▲":"▼"} ${Math.abs(cmp)}% ${t("vsLastMonth")}</div>`;return h}
@@ -1939,7 +1997,7 @@ function postHTML(x){const now=Date.now(),when=ymd(new Date(x.ts))===ymd(new Dat
 function profHead(){const a=active(),m=ym(new Date()),[f,to]=monthRange(m),c=calc(recsBetween(f,to),D.r,D.s.rate),ri=roleInfo(),cov=DOCS.cover;
  const sh=recsBetween(f,to).filter(r=>kindOf(r)==="work").length;
  return `<div class="prof"><div class="pcover" ${cov?`style="background-image:url(${cov})"`:""}><button class="pcbtn" onclick="pickFile('cover')" aria-label="${t("pCover")}">📷</button></div>
- <div class="pbar"><div onclick="avatarSheet()">${avHTML("lg"+(a?" live":""))}</div><div class="pacts"><button class="btn sec sm ib" onclick="profForm()">${IC("pencil","loop")} ${t("pEdit")}</button><button class="btn sec sm ib" onclick="accQR()" aria-label="QR">${IC("qr","loop")}</button><button class="btn sec sm ib" onclick="speakMonth()" aria-label="voice">${IC("speaker","loop")}</button></div></div>
+ <div class="pbar"><div onclick="avatarSheet()">${avHTML("lg"+(a?" live":""))}</div><div class="pacts"><button class="btn sec sm ib" onclick="profForm()" aria-label="${t("pEdit")}">${IC("pencil","loop")}<span class="pl">${t("pEdit")}</span></button><button class="btn sec sm ib" onclick="accQR()" aria-label="QR">${IC("qr","loop")}</button><button class="btn sec sm ib" onclick="speakMonth()" aria-label="voice">${IC("speaker","loop")}</button></div></div>
  <div class="pname">${esc(D.s.name)} ${a?`<span class="plive">● ${t("onShift")}</span>`:""}</div>
  <div class="prole">${roleIconSVG(ri.ic,16)} ${esc(ri.lbl)}${D.s.employer?` · ${esc(D.s.employer)}`:""}</div>
  ${D.s.bio?`<div class="pbio">${esc(D.s.bio)}</div>`:""}
@@ -2281,7 +2339,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="53";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="54";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -2770,6 +2828,24 @@ function emText(n){const p=n.parentElement;if(!p||p.closest(EM_SKIP))return;EMRX
  if(last<s.length)f.appendChild(document.createTextNode(s.slice(last)));n.replaceWith(f)}
 new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData"){emText(m.target);continue}m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList&&n.classList.contains("ei"))return;emIcons(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 setTimeout(()=>emIcons(document.body),0);
+/* ================== v54: the monthly goal on the home screen – today's share of it, so progress shows every day ================== */
+function goalState(){const g=+D.r.goal||0;if(!(g>0))return null;const n=new Date(),m=ym(n),c=mCalc(m),dp=c.dayPay||{},td=ymd(n),last=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
+ let before=0,hits=0;for(let d=1;d<n.getDate();d++){const k=m+"-"+pad(d),tgt=Math.max(0,(g-before)/(last-d+1)),got=dp[k]||0;if(got>0&&got>=tgt-0.005)hits++;before+=got}
+ const today=dp[td]||0,daysLeft=last-n.getDate()+1,dayTgt=Math.max(0,(g-before)/daysLeft),month=c.pay||0;
+ return{g,month,pc:Math.min(100,month/g*100),today,dayTgt,dayPc:dayTgt>0?Math.min(100,today/dayTgt*100):100,left:Math.max(0,g-month),daysLeft,hits,done:month>=g,dayDone:dayTgt<=0||today>=dayTgt-0.005}}
+function goalCard(){if(!D.s.name||SHARED||ADMIN_MODE)return "";const G=goalState();
+ if(!G)return `<div class="card gcard gnew"><div class="gnh">${IC("target","in loop")}<div><b>${t("gSetT")}</b><small>${t("gSetH")}</small></div></div>
+  <div class="gchips">${[3000,5000,8000,10000].map(v=>`<button class="chip" onclick="goalSet(${v})">${money(v).replace(".00","")}</button>`).join("")}<button class="chip" onclick="goalForm()">✏️ ${t("gOther")}</button></div></div>`;
+ const R=34,C=2*Math.PI*R,off=C*(1-G.pc/100),key=ymd(new Date()),party=G.dayDone&&G.today>0&&D.s.goalParty!==key;
+ if(party){D.s.goalParty=key;save()}
+ return `<div class="card gcard ${G.done?"gfull":""}" onclick="goalForm()">
+ <div class="gring"><svg viewBox="0 0 80 80"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d27a"/><stop offset="1" stop-color="#145a2d"/></linearGradient></defs><circle cx="40" cy="40" r="${R}" class="gtrk"/><circle cx="40" cy="40" r="${R}" class="gval" style="--c:${C.toFixed(1)};--o:${off.toFixed(1)}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><div class="gpc"><b>${Math.floor(G.pc)}%</b><small>${t("gMonth")}</small></div></div>
+ <div class="ginfo"><div class="gtop"><span>🎯 ${t("goalT")}</span><b class="ltr">${money(G.month).replace(".00","")} / ${money(G.g).replace(".00","")}</b></div>
+  <div class="gday ${G.dayDone?"ok":""}"><div class="gdl"><span>${G.dayDone?(G.today>0?"✅ "+t("gDayOk"):"✅ "+t("gDayFree")):"☀️ "+t("gToday")}</span><b class="ltr">${money(Math.round(G.today)).replace(".00","")} / ${money(Math.ceil(G.dayTgt)).replace(".00","")}</b></div><div class="gdb"><i style="width:${G.dayPc.toFixed(1)}%"></i></div></div>
+  <div class="gsub">${G.done?"🎉 "+t("goalDone"):`${t("goalLeft")} <b class="ltr">${money(G.left).replace(".00","")}</b> · ${G.daysLeft} ${t("gDays")}`}${G.hits?` · 🔥 ${t("gHits").replace("{n}",G.hits)}`:""}</div></div>
+ ${party?`<div class="gconf">${Array.from({length:14},(_,i)=>`<i style="--i:${i}"></i>`).join("")}</div>`:""}</div>`}
+function goalSet(v){D.r.goal=Math.max(0,+v||0);save();_mm={};render();if(v>0){vib(40);toast("🎯 "+t("goalT")+": "+money(v))}}
+async function goalForm(){const v=await askText(t("goalL")+" ("+D.s.currency+")",D.r.goal?String(D.r.goal):"");if(v===null||v===undefined)return;const x=parseFloat(String(v).replace(/[^\d.]/g,""));goalSet(isFinite(x)?x:0)}
 /* ================== AUDIT LOG ================== */
 function audSnap(r){if(!r)return null;const o={s:r.start,e:r.end||null,k:kindOf(r),b:kindOf(r)==="work"?Math.round(brMs(r,r.end||r.start)/60000):0,n:r.note||""};if(r.place)o.p=r.place;if(r.dayPay!=null)o.w=r.dayPay;return o}
 function audLog(act,id,b,a){D.audit=D.audit||[];D.audit.push({ts:Date.now(),act,id,b,a});if(D.audit.length>500)D.audit=D.audit.slice(-500)}
@@ -2949,7 +3025,7 @@ function vHome(){
  else if(homeTab==="tools")body=` <div class="card"><h2>📶 NFC</h2>${nfcBox()}</div><div class="card"><h2>🧮 ${t("qcalc")}</h2><div class="g2"><div class="f"><label>${t("calcFrom")}</label>${tField("qF",D.s.qF||"08:00")}</div><div class="f"><label>${t("calcTo")}</label>${tField("qT",D.s.qT||"16:00")}</div></div>
  <div class="f"><label>☕ ${t("brkMin")}</label><input id="qB" type="number" min="0" step="5" inputmode="numeric" value="0"></div><div class="qres" id="qR"></div></div>`;
  else{const it=feedItems();body=`${wizCard()}${tplBar()}${planCard()}${weekCard()}${it.length?it.slice(0,feedN).map(postHTML).join("")+(it.length>feedN?`<button class="btn sec w" onclick="feedN+=25;render()">${t("feedMore")}</button>`:""):`<div class="card empty">${t("feedEmpty")}</div>`}`}
- $("#main").innerHTML=`${homeAlerts()}${profHead()}${status}<div class="htabs">${[["feed","news","hFeed"],["stats","chart","hStats"],["tools","tools","hTools"]].map(([k,i,l])=>`<button class="${homeTab===k?"on":""}" onclick="homeTab='${k}';render()">${IC(i,homeTab===k?"act":"")} ${t(l)}</button>`).join("")}</div>${body}`;
+ $("#main").innerHTML=`${homeAlerts()}${profHead()}${goalCard()}${status}<div class="htabs">${[["feed","news","hFeed"],["stats","chart","hStats"],["tools","tools","hTools"]].map(([k,i,l])=>`<button class="${homeTab===k?"on":""}" onclick="homeTab='${k}';render()">${IC(i,homeTab===k?"act":"")} ${t(l)}</button>`).join("")}</div>${body}`;
  if(homeTab==="tools")bindQ();setTimeout(badgeCheck,700);
 }
 function bindQ(){const run=()=>{const f=$("#qF").value,to=$("#qT").value,br=Math.max(0,+$("#qB").value||0);if(!f||!to){$("#qR").innerHTML="—";return}
