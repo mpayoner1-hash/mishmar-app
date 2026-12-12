@@ -646,6 +646,22 @@ html.a11y-lg body{zoom:1.15}html.a11y-hc{--mu:#2b302d;--bd:#7d8781;--ink2:#1c201
 .lgq.big{margin-bottom:12px}
 html.dark .tag.fx,html.dark .mode.flat,html.dark .rtag.rd{background:#2a2112;color:#f0c27a}html.dark .rec .h .rp.fx{color:#f0c27a}
 html.dark .doc{background:var(--cd);color:var(--ink)}html.dark .tile.hl{background:#2a2112;border-color:#5a4520}html.dark .tile.pay{border-color:#26513a}html.dark .sgi{border-color:#94a59c}
+/* v47 NFC */
+.nfcov{position:fixed;inset:0;z-index:80;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.nfcbx{background:var(--cd);color:var(--ink);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:26px 20px calc(20px + env(safe-area-inset-bottom));text-align:center;animation:nfcup .25s ease-out}
+@keyframes nfcup{from{transform:translateY(40px);opacity:0}}
+.nfcbx h3{margin:12px 0 4px;font-size:19px}.nfcbx p{color:var(--mu);margin:0 0 16px;font-size:14px}
+.nfcph{position:relative;width:96px;height:96px;margin:0 auto;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center}
+.nfcph b{font-size:40px;position:relative}
+.nfcw{position:absolute;inset:0;border-radius:50%;border:3px solid var(--g);opacity:0;animation:nfcp 1.8s ease-out infinite}.nfcw.d2{animation-delay:.9s}
+@keyframes nfcp{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.nfcov.busy .nfcw{animation-duration:.8s}
+.nfcst{font-weight:700;font-size:14px;padding:8px 12px;border-radius:12px;background:var(--gl);color:var(--g2);margin-bottom:10px}.nfcst.off{background:#fff3df;color:#8a5600}.nfcst.none{background:var(--bg);color:var(--mu)}
+.nfcg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nfcg .btn{margin:0;font-size:13.5px;padding:12px 8px}
+.nfcpl{display:flex;flex-direction:column;gap:8px}.nfcpl .btn{margin:0}
+.btn.nfcfill{margin:4px 0 12px;display:block;width:100%;text-align:center}.nfcfill small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}
+.nfccard{background:var(--bg);border-radius:14px;padding:12px;line-height:1.8;margin-top:8px}
+html.dark .nfcst.off{background:#2a2112;color:#f0c27a}
 </style>
 </head>
 <body>
@@ -663,6 +679,9 @@ he:{app:"רישום שעות עבודה",hello:"שלום",start:"התחלת עב
  dn:["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"],ds:["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"]},
 en:{app:"Work Time Clock",hello:"Hello",start:"Start work",end:"End work",tapStart:"Tap when you arrive",tapEnd:"Tap when you leave",working:"At work since",onShift:"On shift",place:"Location",locating:"Getting location...",noGps:"Could not get location – make sure GPS is on and allowed",savePlace:"Save place",placeName:"Work place name",today:"Today",home:"Home",records:"Records",map:"Map",statement:"Statement",settings:"Settings",month:"Month",totalDays:"Work days",totalHours:"Total hours",totalPay:"Amount",noRecords:"No records in this period",sendPdf:"📄 Send PDF via WhatsApp",downloadPdf:"Download PDF",sheetTitle:"Work Hours Statement",employer:"Employer",employee:"Employee",period:"Period",generated:"Issued",signEmp:"Employee signature",signEr:"Employer signature",page:"Page",edited:"edited",editedNote:"* Record edited or added manually",edit:"Edit",del:"Delete",save:"Save",cancel:"Cancel",date:"Date",day:"Day",startT:"Start",endT:"End",hours:"Hours",confirmEnd:"End work now?",confirmDel:"Delete this?",forgot:"It's been a long time – did you forget to tap End?",name:"Your full name",employerName:"Employer name",rate:"Hourly rate",currency:"Currency",language:"Language",places:"Saved work places",noPlaces:"No saved places. Save one from the map or when starting, and the app recognises it automatically.",backup:"Backup",restore:"Restore",saved:"Saved",required:"Please fill in the required fields",welcome:"Welcome 👋",welcomeSub:"Enter your name once. Then tap “Start” when you arrive and “End” when you leave.",preparing:"Preparing file...",downloaded:"File downloaded – attach it in WhatsApp",openMap:"Google Maps",inProgress:"Active",started:"✓ Recording started",ended:"✓ Work ended",gpsHint:"Location is saved only at the moment of start and end",shiftType:"Shift type",m:"Morning",e:"Evening",n:"Night",mI:"☀️ Morning",eI:"🌆 Evening",nI:"🌙 Night",kind:"Day type",work:"Work",vac:"Vacation",sick:"Sick",regular:"Regular hours",otL:"Overtime",fri:"Friday",sat:"Saturday",friH:"Friday hours",satH:"Saturday hours",breakdown:"Hours & rights breakdown",rights:"Worker rights & pay",regH:"Regular hours per day",nightReg:"Regular hours on a night shift",ot1h:"First-tier overtime hours",ot1:"Overtime tier 1 %",ot2:"Overtime tier 2 %",friR:"Friday pay rate %",satR:"Saturday pay rate %",brk:"Break deduction (min) for shifts over 6 hours",rightsHint:"Overtime is calculated per day. On Friday/Saturday the overtime premium is added on top of the day rate (e.g. Saturday + OT = 175%). Adjust to your contract.",shareLink:"🔗 Send electronic statement to anyone",eCopy:"Electronic copy of the statement",eCopyNote:"View-only copy sent from the app of",code:"Statement code",from:"From",to:"To",thisMonth:"This month",lastMonth:"Last month",myLoc:"My location",saveCenter:"📍 Save the place at the map centre",pickHint:"Move the map until the red cross is on the work place",radius:"Place radius (m)",week:"This week",yes:"Yes",no:"No",print:"🖨 Print",shifts:"Shifts",leaveDays:"Vacation / sick days",mapNet:"The map needs an internet connection",linkMsg:"View the full statement:",notes:"Note",invalidLink:"Invalid statement link",openApp:"Open the app",rec:"Record",
  dn:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],ds:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]}};
+Object.assign(T.ar,{"nfcSub": "بطاقات الدفع، كود الحساب وكرت العامل", "nfcSt_on": "✅ NFC شغّال", "nfcSt_off": "⚠ NFC مطفي بالهاتف", "nfcSt_web": "✅ NFC من المتصفح (قراءة وكتابة ملصقات)", "nfcSt_none": "✖ هاد الجهاز ما فيه NFC", "nfcReadB": "اقرأ ملصق / كرت", "nfcAccB": "كود حسابي على ملصق", "nfcCardB": "كرت العامل على ملصق", "nfcPlB": "ملصق مكان العمل", "nfcSet": "إعدادات NFC", "nfcTip": "ملصقات NFC من نوع NTAG215 أو NTAG216 بتشتغل منيح. ملصق مكان العمل: أول لمسة بتبدأ الوردية بالمكان، والثانية بتنهيها.", "nfcCardT": "قرّب بطاقة الدفع", "nfcCardH": "حط البطاقة على ظهر الهاتف وخليها ثابتة ثانيتين", "nfcReadT": "قرّب الملصق أو الكرت", "nfcReadH": "حطه على ظهر الهاتف", "nfcWriteT": "قرّب الملصق للكتابة", "nfcWriteH": "حط ملصق NFC فاضي أو قابل للكتابة على ظهر الهاتف", "nfcBusy": "قاعد بقرأ… لا تحرّك", "nfcLost": "البطاقة تحركت – رجّعها وخليها ثابتة", "nfcEmpty": "الملصق فاضي", "nfcNotTag": "هاد مش ملصق NFC عادي", "nfcNoCard": "ما قدرنا نقرأ البطاقة – جرّب مرة ثانية أو اكتب آخر 4 أرقام بإيدك", "nfcNotCard": "هاي مش بطاقة دفع", "nfcRO": "الملصق مقفول للكتابة", "nfcSmall": "الملصق صغير ({n} بايت، فيه {m}) – استعمل NTAG215 أو NTAG216", "nfcFail": "ما زبطت – جرّب مرة ثانية", "nfcWritten": "انكتب على الملصق", "nfcNone": "هاد الجهاز ما فيه NFC", "nfcOff": "NFC مطفي. نفتح الإعدادات لتشغله؟", "nfcApk": "قراءة بطاقات الدفع بتشتغل بتطبيق الأندرويد بس", "nfcNoPl": "ما في أماكن عمل محفوظة لسا", "nfcPlT": "ملصق لأي مكان؟", "nfcPlH": "الصق الملصق على المدخل. العامل بلمس الملصق بالهاتف: أول لمسة بداية الوردية بهاد المكان، الثانية نهايتها.", "nfcStartQ": "تبدأ الوردية في: {p}؟", "nfcFillB": "قرّب البطاقة من الهاتف", "nfcFillH": "بتتعبّى آخر 4 أرقام والانتهاء والشركة لحالها – الرقم الكامل ما بينحفظ", "nfcCardOk": "انقرت البطاقة – آخر 4 أرقام بس"});
+Object.assign(T.he,{"nfcSub": "כרטיסי תשלום, קוד החשבון וכרטיס העובד", "nfcSt_on": "✅ NFC פעיל", "nfcSt_off": "⚠ NFC כבוי בטלפון", "nfcSt_web": "✅ NFC מהדפדפן (קריאה וכתיבה של תגים)", "nfcSt_none": "✖ אין NFC במכשיר הזה", "nfcReadB": "קריאת תג / כרטיס", "nfcAccB": "קוד החשבון על תג", "nfcCardB": "כרטיס העובד על תג", "nfcPlB": "תג מקום עבודה", "nfcSet": "הגדרות NFC", "nfcTip": "תגי NFC מסוג NTAG215 או NTAG216 עובדים טוב. תג מקום עבודה: נגיעה ראשונה מתחילה משמרת במקום, השנייה מסיימת.", "nfcCardT": "קרבו את כרטיס התשלום", "nfcCardH": "הניחו את הכרטיס על גב הטלפון והחזיקו שתי שניות", "nfcReadT": "קרבו את התג או הכרטיס", "nfcReadH": "הניחו על גב הטלפון", "nfcWriteT": "קרבו תג לכתיבה", "nfcWriteH": "הניחו תג NFC ריק או ניתן לכתיבה על גב הטלפון", "nfcBusy": "קורא… לא לזוז", "nfcLost": "הכרטיס זז – החזירו והחזיקו יציב", "nfcEmpty": "התג ריק", "nfcNotTag": "זה לא תג NFC רגיל", "nfcNoCard": "לא הצלחנו לקרוא את הכרטיס – נסו שוב או הקלידו 4 ספרות אחרונות", "nfcNotCard": "זה לא כרטיס תשלום", "nfcRO": "התג נעול לכתיבה", "nfcSmall": "התג קטן ({n} בתים, יש {m}) – השתמשו ב־NTAG215 או NTAG216", "nfcFail": "לא הצליח – נסו שוב", "nfcWritten": "נכתב על התג", "nfcNone": "אין NFC במכשיר הזה", "nfcOff": "NFC כבוי. לפתוח הגדרות?", "nfcApk": "קריאת כרטיסי תשלום עובדת רק באפליקציית האנדרואיד", "nfcNoPl": "אין עדיין מקומות עבודה שמורים", "nfcPlT": "תג לאיזה מקום?", "nfcPlH": "הדביקו את התג בכניסה. נגיעה ראשונה בטלפון מתחילה משמרת במקום, השנייה מסיימת.", "nfcStartQ": "להתחיל משמרת ב: {p}?", "nfcFillB": "קרבו את הכרטיס לטלפון", "nfcFillH": "4 ספרות אחרונות, תוקף וחברה מתמלאים לבד – המספר המלא לא נשמר", "nfcCardOk": "הכרטיס נקרא – רק 4 ספרות אחרונות"});
+Object.assign(T.en,{"nfcSub": "Payment cards, account code and worker card", "nfcSt_on": "✅ NFC is on", "nfcSt_off": "⚠ NFC is off on this phone", "nfcSt_web": "✅ NFC in the browser (read & write tags)", "nfcSt_none": "✖ This device has no NFC", "nfcReadB": "Read a tag / card", "nfcAccB": "My account code on a tag", "nfcCardB": "Worker card on a tag", "nfcPlB": "Workplace tag", "nfcSet": "NFC settings", "nfcTip": "NTAG215 or NTAG216 stickers work well. Workplace tag: first tap starts the shift there, the next tap ends it.", "nfcCardT": "Hold your payment card", "nfcCardH": "Place the card on the back of the phone and hold it still for two seconds", "nfcReadT": "Hold the tag or card", "nfcReadH": "Place it on the back of the phone", "nfcWriteT": "Hold a tag to write", "nfcWriteH": "Place an empty or writable NFC tag on the back of the phone", "nfcBusy": "Reading… don’t move", "nfcLost": "The card moved – put it back and hold still", "nfcEmpty": "The tag is empty", "nfcNotTag": "This isn’t a regular NFC tag", "nfcNoCard": "Couldn’t read the card – try again or type the last 4 digits", "nfcNotCard": "This isn’t a payment card", "nfcRO": "The tag is locked", "nfcSmall": "The tag is too small ({n} bytes, has {m}) – use NTAG215 or NTAG216", "nfcFail": "Didn’t work – try again", "nfcWritten": "Written to the tag", "nfcNone": "This device has no NFC", "nfcOff": "NFC is off. Open settings?", "nfcApk": "Reading payment cards works in the Android app only", "nfcNoPl": "No saved workplaces yet", "nfcPlT": "Tag for which place?", "nfcPlH": "Stick the tag at the entrance. First tap with the phone starts the shift there, the next ends it.", "nfcStartQ": "Start the shift at: {p}?", "nfcFillB": "Hold the card to the phone", "nfcFillH": "Last 4 digits, expiry and network fill in by themselves – the full number is never saved", "nfcCardOk": "Card read – last 4 digits only"});
 Object.assign(T.ar,{endClash:"عندك وردية مسجّلة بتبدأ الساعة {t}. نسكّر الوردية الحالية على {t} عشان ما تتداخل الساعات؟",brTooLong:"الاستراحة أطول من الوردية"});
 Object.assign(T.he,{endClash:"יש משמרת רשומה שמתחילה ב־{t}. לסגור את המשמרת הנוכחית ב־{t} כדי שהשעות לא יחפפו?",brTooLong:"ההפסקה ארוכה מהמשמרת"});
 Object.assign(T.en,{endClash:"A saved shift starts at {t}. End the current shift at {t} so the hours don’t overlap?",brTooLong:"The break is longer than the shift"});
@@ -1893,6 +1912,7 @@ function syncWidget(){try{if(!window.AndroidApp||!AndroidApp.setWidget||SHARED||
  const st={on:!!a,start:a?a.start:0,title:(D.s.brandName||D.s.employer||"")+" · "+D.s.name,status:a?"● "+t("onShift"):t("wgOff"),sub:a?(placeOf(a)||locName(a.sLoc)||""):t("today")+": "+fH(tm),lblStart:"▶ "+t("wgStart"),lblEnd:"■ "+t("wgEnd")};
  const j=JSON.stringify(st);if(j!==_wgLast){_wgLast=j;AndroidApp.setWidget(j)}}catch(e){}}
 window.__nativeAction=function(){try{if(!window.AndroidApp||!AndroidApp.takeAction||!D.s.name||locked)return;const a=AndroidApp.takeAction();if(!a)return;
+ if(a==="tag"){const j=AndroidApp.takeTag&&AndroidApp.takeTag();if(j){let r={};try{r=JSON.parse(j)}catch(e){}setTimeout(()=>nfcHandle(r),250)}return}
  if(a==="toggle"){go("home");setTimeout(()=>{active()?doEnd():doStart()},300)}else if(a==="wallet")go("idTab");else go("home")}catch(e){}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){setTimeout(()=>window.__nativeAction(),200);recurRun()}});
 
@@ -1988,9 +2008,9 @@ const _pdOrig=processDoc;processDoc=async function(k,data,fromCam){const had=!!D
 
 /* ---------- share the worker card as a QR code ---------- */
 function cardQR(){const C=D.card||{},ri=roleInfo(),ex=C.expires?new Date(C.expires):null;
- const lines=[D.s.employer||"",D.s.name,ri.he,D.p.workerNo?"#"+D.p.workerNo:"",ex?"עד "+pad(ex.getDate())+"."+pad(ex.getMonth()+1)+"."+ex.getFullYear():"","כרטיס עובד פנימי – אינו מסמך רשמי"].filter(Boolean);
+ const lines=cardLines();
  let svg="";for(let n=lines.length;n>=2&&!svg;n--){try{svg=qrSVG(lines.slice(0,n).join("\n"))}catch(e){}}
- modal(`<h2>▦ ${t("qrCardT")}</h2><div class="pcodebig" style="background:#fff">${svg||"—"}<div>${esc(D.s.name)}${D.p.workerNo?" · #"+esc(D.p.workerNo):""}</div></div><div class="hint">${t("qrCardH")}</div><button class="btn sec w" style="margin-top:10px" onclick="closeM()">${t("close")}</button>`);setBright(true);
+ modal(`<h2>▦ ${t("qrCardT")}</h2><div class="pcodebig" style="background:#fff">${svg||"—"}<div>${esc(D.s.name)}${D.p.workerNo?" · #"+esc(D.p.workerNo):""}</div></div><div class="hint">${t("qrCardH")}</div>${nfcState()!=="none"?`<button class="btn sec w" style="margin-top:10px" onclick="nfcWriteCard()">📶 ${t("nfcCardB")}</button>`:""}<button class="btn sec w" style="margin-top:8px" onclick="closeM()">${t("close")}</button>`);setBright(true);
  const mo=$("#modal"),fn=()=>{if(!mo.classList.contains("on")){setBright(false);clearInterval(iv)}},iv=setInterval(fn,500)}
 
 /* ---------- wallet order + pin ---------- */
@@ -2157,7 +2177,7 @@ function accQR(tab){if(!D.acc||!D.acc.phone)return accountForm();tab=tab||"me";l
  modal(`<h2>▦ ${t("accQR")}</h2><div class="w2seg" style="margin-bottom:10px"><button class="${tab==="me"?"on":""}" onclick="accQR('me')">🪪 ${t("qrMe")}</button><button class="${tab==="vc"?"on":""}" onclick="accQR('vc')">📇 ${t("qrContact")}</button></div>
  <div class="qrbig"><div class="qrc">${svg}</div><div class="qrn">${avHTML("s")}<div><b>${esc(D.s.name)}</b><small class="ltr">${esc(D.acc.id)} · ${esc(phoneLocal(D.acc.phone))}</small></div></div></div>
  <div class="hint">${tab==="me"?t("qrUses"):t("qrVcH")}</div>
- <div class="row2"><button class="btn sec" onclick="qrShare()">📤 ${t("w2Share")}</button><button class="btn sec" onclick="closeM();setTimeout(scanQR,80)">📷 ${t("qrScan")}</button></div><button class="btn w" style="margin-top:8px" onclick="closeM()">${t("close")}</button>`);setBright(true);
+ <div class="row2"><button class="btn sec" onclick="qrShare()">📤 ${t("w2Share")}</button><button class="btn sec" onclick="closeM();setTimeout(scanQR,80)">📷 ${t("qrScan")}</button></div>${nfcState()!=="none"?`<div class="row2" style="margin-top:8px"><button class="btn sec" onclick="nfcWriteAcc()">📶 ${t("nfcAccB")}</button><button class="btn sec" onclick="closeM();nfcRead()">📲 ${t("nfcReadB")}</button></div>`:""}<button class="btn w" style="margin-top:8px" onclick="closeM()">${t("close")}</button>`);setBright(true);
  const mo=$("#modal"),iv=setInterval(()=>{if(!mo.classList.contains("on")){setBright(false);clearInterval(iv)}},500)}
 async function qrShare(){const svg=document.querySelector(".qrc svg");if(!svg)return;const c=document.createElement("canvas"),W=720;c.width=W;c.height=W+120;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,W+120);
  const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svg));await im.decode();x.drawImage(im,40,40,W-80,W-80);x.fillStyle="#111";x.font="bold 34px sans-serif";x.textAlign="center";x.fillText(D.s.name,W/2,W+20);x.font="26px sans-serif";x.fillStyle="#555";x.fillText((D.acc.id||"")+"  ·  "+phoneLocal(D.acc.phone),W/2,W+66);
@@ -2187,6 +2207,7 @@ async function placeForm(n){const old=n||"",i=pinfo(old),x=(D.r.prate||{})[old]|
  <div class="g2"><div class="f"><label>💲 ${t("prT")}</label><select id="pfK"><option value="">${t("prAuto")}</option><option value="h" ${x.k==="h"?"selected":""}>${t("prH1")}</option><option value="d" ${x.k==="d"?"selected":""}>${t("prD1")}</option></select></div><div class="f"><label>${esc(D.s.currency)}</label><input id="pfV" type="number" min="0" step="0.01" inputmode="decimal" value="${x.v||""}"></div></div>
  ${D.wallets.length>1?`<div class="f"><label>👛 ${t("wDef")}</label><select id="pfW"><option value="">—</option>${D.wallets.map(w=>`<option value="${w.id}" ${w0&&w0.id===w.id?"selected":""}>${esc(wName(w))}</option>`).join("")}</select></div>`:""}
  ${i.mgrPh?`<div class="row2"><a class="btn sec" href="tel:${esc(i.mgrPh)}">📞 ${t("qrCall")}</a><button type="button" class="btn sec" onclick="openExt('https://wa.me/${esc((normPhone(i.mgrPh)?e164(normPhone(i.mgrPh)):i.mgrPh).replace("+",""))}')">💬 WhatsApp</button></div>`:""}
+ ${old&&nfcState()!=="none"?`<button type="button" class="btn sec w" style="margin-top:8px" onclick='nfcWritePlace(${JSON.stringify(old).replace(/'/g,"&#39;")})'>📶 ${t("nfcPlB")}</button>`:""}
  ${old?`<button type="button" class="btn red w" style="margin-top:8px" onclick="sheetDone('del')">🗑 ${t("plDel")}</button>`:""}`;
  const r=await sheetForm(old?"📍 "+esc(old):"＋ "+t("plAdd"),body);
  if(r==="del"){if(!await ask(t("plDelQ"),t("del"),true))return;delete (D.pinfo||{})[old];if(D.r.prate)delete D.r.prate[old];D.wallets.forEach(w=>w.places=(w.places||[]).filter(p=>p!==old));save();return render()}
@@ -2420,7 +2441,7 @@ function cardHTML(p){const col=p.color||"#1e293b",ex=p.exp?daysTo(new Date(p.exp
  <div class="ccft"><span>${esc(p.holder||D.s.name||"")}</span>${mmyy?`<span class="ltr"><small>${t("ccExp")}</small> ${mmyy}</span>`:""}</div></div></div>`}
 async function cardForm(id){const p=id?D.passes.find(x=>x.id===id):{id:uid(),type:"bank",title:"",net:"visa",last4:"",exp:"",holder:D.s.name||"",color:"",note:""};if(!p)return;window._cc={net:p.net||"visa",color:p.color||CCOL[0]};
  const mm=p.exp?p.exp.slice(5,7)+"/"+p.exp.slice(2,4):"";
- const body=`<div class="msg ok sec4">🔒 ${t("ccSafe")}</div>
+ const body=`<div class="msg ok sec4">🔒 ${t("ccSafe")}</div>${NFCX()?`<button type="button" class="btn w nfcfill" onclick="nfcFillCard()">📲 ${t("nfcFillB")}<small>${t("nfcFillH")}</small></button>`:""}
  <div class="f"><label>🏦 ${t("ccBank")}</label><input id="ccB" value="${esc(p.title)}" placeholder="${t("ccBankH")}"></div>
  <label>${t("ccNet")}</label><div class="chips" style="justify-content:flex-start;flex-wrap:wrap;margin:6px 0 10px" id="ccN">${Object.entries(CNET).map(([k,v])=>`<button type="button" class="chip ${window._cc.net===k?"on":""}" data-n="${k}" onclick="window._cc.net='${k}';this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===this))">${v}</button>`).join("")}</div>
  <div class="g2"><div class="f"><label>${t("ccLast4")}</label><input id="ccL" inputmode="numeric" maxlength="23" autocomplete="off" dir="ltr" value="${esc(p.last4||"")}" placeholder="1234"></div><div class="f"><label>${t("ccExp")} (MM/YY)</label><input id="ccE" inputmode="numeric" maxlength="5" dir="ltr" value="${mm}" placeholder="08/29"></div></div>
@@ -2439,6 +2460,63 @@ function nfcPaySettings(){try{if(window.AndroidApp&&AndroidApp.openNfcPay){Andro
 function payHelp(){modal(`<h2>📲 ${t("ccPayT")}</h2><ol class="payst"><li>${t("ccPay1")}</li><li>${t("ccPay2")}</li><li>${t("ccPay3")}</li></ol><div class="hint">${t("ccPayWhy")}</div>
  <div class="row2"><button class="btn" onclick="closeM();gwPay()">💳 Google Wallet</button><button class="btn sec" onclick="closeM();nfcPaySettings()">⚙ ${t("ccNfcSet")}</button></div><button class="btn sec w" style="margin-top:8px" onclick="closeM()">${t("close")}</button>`)}
 
+/* ================== v47: NFC – bank card fill, stickers for the account code, the worker card and the workplace ================== */
+const NFCX=()=>!!(window.AndroidApp&&AndroidApp.nfcStart),WNFC=()=>!NFCX()&&("NDEFReader" in window);
+function nfcState(){if(NFCX()){try{if(!AndroidApp.hasNfc())return "none";return AndroidApp.nfcOn()?"on":"off"}catch(e){return "none"}}return WNFC()?"web":"none"}
+let _nfcCb=null,_nfcAc=null,_nfcEl=null;
+function nfcClose(){if(_nfcEl){_nfcEl.remove();_nfcEl=null}try{if(NFCX())AndroidApp.nfcStop()}catch(e){}if(_nfcAc){try{_nfcAc.abort()}catch(e){}_nfcAc=null}}
+/* waits for a card or sticker on the back of the phone. mode: card | read | write */
+function nfcGo(mode,cb,uri,text){nfcClose();const st=nfcState();
+ if(mode==="card"&&!NFCX())return toast(t("nfcApk"),4000);
+ if(st==="none")return toast(t("nfcNone"),4000);
+ if(st==="off"){ask(t("nfcOff"),t("nfcSet")).then(ok=>{if(ok)AndroidApp.nfcSettings()});return}
+ _nfcCb=cb;const el=_nfcEl=document.createElement("div");el.className="nfcov";
+ el.innerHTML=`<div class="nfcbx"><div class="nfcph"><span class="nfcw"></span><span class="nfcw d2"></span><b>${mode==="card"?"💳":"📶"}</b></div><h3>${t(mode==="card"?"nfcCardT":mode==="write"?"nfcWriteT":"nfcReadT")}</h3><p id="nfcP">${t(mode==="card"?"nfcCardH":mode==="write"?"nfcWriteH":"nfcReadH")}</p><button class="btn sec w">${t("cancel")}</button></div>`;
+ el.querySelector("button").onclick=nfcClose;document.body.appendChild(el);vib(20);
+ if(NFCX()){AndroidApp.nfcStart(mode,uri||"",text||"");return}
+ /* browser (Chrome on Android) */
+ const nd=new NDEFReader();_nfcAc=new AbortController();
+ if(mode==="write")nd.write({records:[{recordType:"url",data:uri},...(text?[{recordType:"text",data:text,lang:"he"}]:[])]},{signal:_nfcAc.signal}).then(()=>window.__nfc({k:"write",ok:true})).catch(e=>{if(e.name!=="AbortError")window.__nfc({k:"write",err:"other"})});
+ else nd.scan({signal:_nfcAc.signal}).then(()=>{nd.onreading=e=>{const o={k:"read"};for(const r of e.message.records){try{const v=new TextDecoder(r.encoding||"utf-8").decode(r.data);if(r.recordType==="url"||r.recordType==="absolute-url"){if(!o.uri)o.uri=v}else if(r.recordType==="text"||r.mediaType){if(!o.text)o.text=v}}catch(x){}}if(!o.uri&&!o.text)o.err="empty";window.__nfc(o)};nd.onreadingerror=()=>window.__nfc({k:"read",err:"other"})}).catch(()=>window.__nfc({k:"read",err:"other"}))}
+window.__nfcSt=s=>{const p=document.getElementById("nfcP");if(p&&s==="busy"){p.textContent=t("nfcBusy");_nfcEl&&_nfcEl.classList.add("busy")}};
+window.__nfc=j=>{let r=j;try{if(typeof j==="string")r=JSON.parse(j)}catch(e){r={err:"other"}}
+ if(r.err==="lost"){const p=document.getElementById("nfcP");if(p)p.textContent=t("nfcLost");vib([80,60,80]);return}
+ const cb=_nfcCb;_nfcCb=null;nfcClose();if(r.ok||(!r.err))vib(60);else vib([200,80,200]);
+ if(r.err){const m={empty:"nfcEmpty",notndef:"nfcNotTag",noread:"nfcNoCard",notcard:"nfcNotCard",ro:"nfcRO",small:"nfcSmall"}[r.err]||"nfcFail";return toast(t(m).replace("{n}",r.need||"").replace("{m}",r.max||""),4500)}
+ if(cb)cb(r)};
+/* what a sticker means */
+function nfcHandle(r){const u=String(r.uri||""),x=r.text||"";
+ if(u.startsWith("mishmar://acc"))return qrResult(x);
+ if(u.startsWith("mishmar://card"))return cardTagView(x);
+ if(u.startsWith("mishmar://shift"))return shiftTag(x);
+ qrResult(x||u)}
+function nfcRead(){nfcGo("read",nfcHandle)}
+const nfcDone=r=>{if(r.ok)toast("✓ "+t("nfcWritten"),3000)};
+function nfcWriteAcc(){if(!D.acc||!D.acc.phone)return accountForm();closeM();nfcGo("write",nfcDone,"mishmar://acc",accPayload())}
+function cardLines(){const C=D.card||{},ri=roleInfo(),ex=C.expires?new Date(C.expires):null;
+ return [D.s.employer||"",D.s.name,ri.he,D.p.workerNo?"#"+D.p.workerNo:"",ex?"עד "+pad(ex.getDate())+"."+pad(ex.getMonth()+1)+"."+ex.getFullYear():"","כרטיס עובד פנימי – אינו מסמך רשמי"].filter(Boolean)}
+function nfcWriteCard(){ensureCard();closeM();nfcGo("write",nfcDone,"mishmar://card",cardLines().join("\n"))}
+function nfcWritePlace(n){if(!n)return;closeM();nfcGo("write",nfcDone,"mishmar://shift",n)}
+function nfcPlacePick(){const ps=allPlaces();if(!ps.length)return toast(t("nfcNoPl"),3500);
+ modal(`<h2>📍 ${t("nfcPlT")}</h2><div class="hint" style="margin-top:0">${t("nfcPlH")}</div><div class="nfcpl">${ps.map(n=>`<button class="btn sec w" onclick='nfcWritePlace(${JSON.stringify(n).replace(/'/g,"&#39;")})'>📍 ${esc(n)}</button>`).join("")}</div><button class="btn sec w" style="margin-top:8px" onclick="closeM()">${t("close")}</button>`)}
+function cardTagView(x){const L2=String(x||"").split("\n").filter(Boolean);
+ modal(`<div class="gate"><div class="gic">🪪</div><h2>${esc(L2[1]||L2[0]||"")}</h2><div class="nfccard">${L2.map((l,i)=>i===1?"":`<div class="${i===L2.length-1?"muted":""}">${esc(l)}</div>`).join("")}</div><button class="btn w" style="margin-top:12px" onclick="closeM()">${t("close")}</button></div>`)}
+/* workplace sticker: one tap starts the shift there, the next tap ends it */
+async function shiftTag(place){if(!D.s.name||locked)return;go("home");const a=active();
+ if(a){return doEnd()}
+ if(!await ask(t("nfcStartQ").replace("{p}",place||"—"),t("start")))return;
+ await doStart();const r=active();if(r&&place){r.place=place;save();render();toast("▶ "+t("started")+" · 📍 "+place,3000)}}
+/* fill the wallet card form from a tapped bank card – only last 4 digits, expiry and network */
+function nfcFillCard(){nfcGo("card",r=>{if(!r.ok)return;const l=$("#ccL"),e=$("#ccE"),h=$("#ccH");if(l)l.value=r.last4||"";
+ if(e&&r.exp&&r.exp.length===4)e.value=r.exp.slice(2,4)+"/"+r.exp.slice(0,2);
+ if(h&&r.holder&&!h.value.trim())h.value=r.holder;
+ if(r.net&&CNET[r.net]){window._cc.net=r.net;document.querySelectorAll("#ccN .chip").forEach(c=>c.classList.toggle("on",c.dataset.n===r.net))}
+ toast("✓ "+t("nfcCardOk"),3000)})}
+function nfcBox(){const st=nfcState();
+ return `<div class="nfcst ${st}">${t("nfcSt_"+st)}</div>
+ <div class="nfcg"><button class="btn sec" onclick="nfcRead()">📶 ${t("nfcReadB")}</button><button class="btn sec" onclick="nfcWriteAcc()">▦ ${t("nfcAccB")}</button><button class="btn sec" onclick="nfcWriteCard()">🪪 ${t("nfcCardB")}</button><button class="btn sec" onclick="nfcPlacePick()">📍 ${t("nfcPlB")}</button></div>
+ ${st==="off"||st==="on"?`<button class="btn sec w sm" style="margin-top:8px" onclick="AndroidApp.nfcSettings()">⚙ ${t("nfcSet")}</button>`:""}
+ <div class="hint">${t("nfcTip")}</div>`}
 /* ================== AUDIT LOG ================== */
 function audSnap(r){if(!r)return null;const o={s:r.start,e:r.end||null,k:kindOf(r),b:kindOf(r)==="work"?Math.round(brMs(r,r.end||r.start)/60000):0,n:r.note||""};if(r.place)o.p=r.place;if(r.dayPay!=null)o.w=r.dayPay;return o}
 function audLog(act,id,b,a){D.audit=D.audit||[];D.audit.push({ts:Date.now(),act,id,b,a});if(D.audit.length>500)D.audit=D.audit.slice(-500)}
@@ -2615,7 +2693,7 @@ function vHome(){
 `;
  let body="";
  if(homeTab==="stats")body=`${tr.length?`<div class="card"><h2>${t("today")}<span class="ltr" style="color:var(--g2)">${fH(tm)}</span></h2>${tr.map(r=>recRow(r)).join("")}</div>`:""}${homeStats()}<button class="btn w wrapbtn" onclick="wrapOpen()">🎬 ${t("wrapHl")}</button>`;
- else if(homeTab==="tools")body=` <div class="card"><h2>🧮 ${t("qcalc")}</h2><div class="g2"><div class="f"><label>${t("calcFrom")}</label>${tField("qF",D.s.qF||"08:00")}</div><div class="f"><label>${t("calcTo")}</label>${tField("qT",D.s.qT||"16:00")}</div></div>
+ else if(homeTab==="tools")body=` <div class="card"><h2>📶 NFC</h2>${nfcBox()}</div><div class="card"><h2>🧮 ${t("qcalc")}</h2><div class="g2"><div class="f"><label>${t("calcFrom")}</label>${tField("qF",D.s.qF||"08:00")}</div><div class="f"><label>${t("calcTo")}</label>${tField("qT",D.s.qT||"16:00")}</div></div>
  <div class="f"><label>☕ ${t("brkMin")}</label><input id="qB" type="number" min="0" step="5" inputmode="numeric" value="0"></div><div class="qres" id="qR"></div></div>`;
  else{const it=feedItems();body=`${wizCard()}${tplBar()}${planCard()}${weekCard()}${it.length?it.slice(0,feedN).map(postHTML).join("")+(it.length>feedN?`<button class="btn sec w" onclick="feedN+=25;render()">${t("feedMore")}</button>`:""):`<div class="card empty">${t("feedEmpty")}</div>`}`}
  $("#main").innerHTML=`${homeAlerts()}${profHead()}${status}<div class="htabs">${[["feed","📰","hFeed"],["stats","📊","hStats"],["tools","🧰","hTools"]].map(([k,i,l])=>`<button class="${homeTab===k?"on":""}" onclick="homeTab='${k}';render()">${i} ${t(l)}</button>`).join("")}</div>${body}`;
@@ -2693,6 +2771,7 @@ ${D.places.length?D.places.map(p=>`<div class="plc"><div class="m"><b>${esc(p.na
  <div class="f"><label>${t("pin")}</label><input id="sP" type="password" inputmode="numeric" maxlength="4" value="${esc(D.s.pin)}"></div>
  <div class="hint">${t("pinHint")}</div>
  ${bioAvail()?`<label class="sw" style="margin-top:10px"><input type="checkbox" id="sBio" ${D.s.bio?"checked":""}> 🔐 ${t("bioL")}</label><div class="hint" style="margin:0 0 6px">${t("bioHint")}</div>`:""}${D.s.pin?`<button class="btn sec sm" style="margin-top:8px" onclick="locked=true;render()">${t("lockNow")}</button>`:""}<div class="row2" style="margin-top:10px"><button class="btn sec" onclick="legalOpen('privacy')">🔒 ${t("tPrivacy")}</button><button class="btn sec" onclick="legalOpen('terms')">📜 ${t("tTerms")}</button></div>`)+
+ sx("nfc","📶","NFC",nfcBox(),t("nfcSub"))+
  sx("bk","💾",t("bkT"),`<div class="hint" style="margin-top:0">${t("bkHint")}</div>
  <div class="bkst">${t("bkLast")}: <b class="ltr">${D.s.lastBk?dmy(D.s.lastBk):t("bkNever")}</b></div>
  <div class="act" style="margin:0"><button class="btn" onclick="doBackup()">${t("bkSave")}</button>

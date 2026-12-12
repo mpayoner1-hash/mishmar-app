@@ -37,11 +37,24 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCallback;
     private volatile String pendingAction;
     private android.speech.tts.TextToSpeech tts;
+    private android.nfc.NfcAdapter nfc;
+    /* what the next tapped tag/card is for: "card" | "read" | "write"; null = not listening */
+    private volatile String nfcMode, nfcUri, nfcText;
+    private volatile String pendingTag;
 
     private void takeIntent(Intent i) {
         if (i == null || i.getAction() == null) return;
         String a = i.getAction();
         if (a.startsWith("com.mishmar.hours.")) pendingAction = a.substring("com.mishmar.hours.".length()).toLowerCase();
+        else if (android.nfc.NfcAdapter.ACTION_NDEF_DISCOVERED.equals(a)) {
+            try {
+                android.os.Parcelable[] raw = i.getParcelableArrayExtra(android.nfc.NfcAdapter.EXTRA_NDEF_MESSAGES);
+                org.json.JSONObject o = raw != null && raw.length > 0 ? NfcKit.parse((android.nfc.NdefMessage) raw[0]) : new org.json.JSONObject();
+                if (!o.has("uri") && i.getData() != null) o.put("uri", i.getData().toString());
+                pendingTag = o.toString();
+                pendingAction = "tag";
+            } catch (Exception ignored) { }
+        }
     }
 
     @Override
@@ -55,6 +68,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        nfc = android.nfc.NfcAdapter.getDefaultAdapter(this);
         takeIntent(getIntent());
         getWindow().setStatusBarColor(0xFF0B0B0B);
         web = new WebView(this);
@@ -175,6 +189,42 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         Reminders.schedule(this);
+        if (nfcMode != null) startReader();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        try { if (nfc != null) nfc.disableReaderMode(this); } catch (Exception ignored) { }
+    }
+
+    private void startReader() {
+        if (nfc == null) return;
+        int flags = android.nfc.NfcAdapter.FLAG_READER_NFC_A | android.nfc.NfcAdapter.FLAG_READER_NFC_B
+                | android.nfc.NfcAdapter.FLAG_READER_NFC_F | android.nfc.NfcAdapter.FLAG_READER_NFC_V;
+        if ("card".equals(nfcMode)) flags = android.nfc.NfcAdapter.FLAG_READER_NFC_A | android.nfc.NfcAdapter.FLAG_READER_NFC_B
+                | android.nfc.NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK;
+        android.os.Bundle opts = new android.os.Bundle();
+        opts.putInt(android.nfc.NfcAdapter.EXTRA_READER_PRESENCE_CHECK_DELAY, 400);
+        try {
+            nfc.enableReaderMode(this, tag -> {
+                String m = nfcMode;
+                if (m == null) return;
+                js("window.__nfcSt&&window.__nfcSt('busy')");
+                org.json.JSONObject r;
+                if ("card".equals(m)) r = NfcKit.readCard(tag);
+                else if ("write".equals(m)) r = NfcKit.writeTag(tag, nfcUri, nfcText);
+                else r = NfcKit.readTag(tag);
+                try { r.put("k", m); } catch (Exception ignored) { }
+                if (!"lost".equals(r.optString("err"))) {
+                    nfcMode = null;
+                    runOnUiThread(() -> { try { nfc.disableReaderMode(MainActivity.this); } catch (Exception ignored) { } });
+                }
+                js("window.__nfc&&window.__nfc(" + org.json.JSONObject.quote(r.toString()) + ")");
+            }, flags, opts);
+        } catch (Exception e) {
+            js("window.__nfc&&window.__nfc(" + org.json.JSONObject.quote("{\"err\":\"other\"}") + ")");
+        }
     }
 
     private void js(final String code) {
@@ -187,6 +237,35 @@ public class MainActivity extends Activity {
 
     /** Called from JavaScript: writes a file and opens the Android share sheet (WhatsApp etc.). */
     class Bridge {
+        /* ---------- NFC ---------- */
+        @JavascriptInterface
+        public boolean hasNfc() { return nfc != null; }
+
+        @JavascriptInterface
+        public boolean nfcOn() { return nfc != null && nfc.isEnabled(); }
+
+        @JavascriptInterface
+        public void nfcSettings() {
+            try { startActivity(new Intent(android.provider.Settings.ACTION_NFC_SETTINGS)); } catch (Exception ignored) { }
+        }
+
+        /** mode: "card" (bank card – last 4 digits, expiry, network only), "read" (sticker/card), "write" (uri + text). Result → window.__nfc(json) */
+        @JavascriptInterface
+        public void nfcStart(String mode, String uri, String text) {
+            nfcMode = mode; nfcUri = uri; nfcText = text;
+            runOnUiThread(MainActivity.this::startReader);
+        }
+
+        @JavascriptInterface
+        public void nfcStop() {
+            nfcMode = null;
+            runOnUiThread(() -> { try { if (nfc != null) nfc.disableReaderMode(MainActivity.this); } catch (Exception ignored) { } });
+        }
+
+        /** a tag that opened the app (or reached it while open) */
+        @JavascriptInterface
+        public String takeTag() { String x = pendingTag; pendingTag = null; return x; }
+
         @JavascriptInterface
         public void shareFile(String base64, String name, String mime, String text) {
             try {
