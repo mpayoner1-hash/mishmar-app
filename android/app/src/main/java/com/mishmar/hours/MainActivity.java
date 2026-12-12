@@ -35,8 +35,6 @@ public class MainActivity extends Activity {
     private GeolocationPermissions.Callback geoCallback;
     private String geoOrigin;
     private ValueCallback<Uri[]> fileCallback;
-    private android.nfc.NfcAdapter nfc;
-    private volatile String[] chipKey;
     private volatile String pendingAction;
     private android.speech.tts.TextToSpeech tts;
 
@@ -61,7 +59,6 @@ public class MainActivity extends Activity {
             java.security.Security.removeProvider("BC");
             java.security.Security.insertProviderAt(new org.bouncycastle.jce.provider.BouncyCastleProvider(), 1);
         } catch (Throwable ignored) { }
-        nfc = android.nfc.NfcAdapter.getDefaultAdapter(this);
         takeIntent(getIntent());
         getWindow().setStatusBarColor(0xFF0B0B0B);
         web = new WebView(this);
@@ -186,17 +183,6 @@ public class MainActivity extends Activity {
 
     private void js(final String code) {
         runOnUiThread(() -> web.evaluateJavascript(code, null));
-    }
-
-    private void stopChip() {
-        chipKey = null;
-        try { if (nfc != null) nfc.disableReaderMode(this); } catch (Exception ignored) { }
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        stopChip();
     }
 
     private void bioResult(boolean ok) {
@@ -338,40 +324,6 @@ public class MainActivity extends Activity {
                 android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
                 lp.screenBrightness = on ? 1f : android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
                 getWindow().setAttributes(lp);
-            });
-        }
-
-        @JavascriptInterface
-        public boolean hasNfc() { return nfc != null; }
-
-        @JavascriptInterface
-        public boolean nfcOn() { return nfc != null && nfc.isEnabled(); }
-
-        @JavascriptInterface
-        public void nfcSettings() {
-            try { startActivity(new Intent(android.provider.Settings.ACTION_NFC_SETTINGS)); } catch (Exception ignored) { }
-        }
-
-        @JavascriptInterface
-        public void nfcStop() { runOnUiThread(MainActivity.this::stopChip); }
-
-        /** Waits for an ID card on the back of the phone and reads it with the printed key. Result → window.__nfc(json). */
-        @JavascriptInterface
-        public void nfcRead(String docNo, String dob, String exp) {
-            if (nfc == null) { js("window.__nfc&&window.__nfc({err:'other'})"); return; }
-            chipKey = new String[]{docNo, dob, exp};
-            runOnUiThread(() -> {
-                android.os.Bundle opts = new android.os.Bundle();
-                opts.putInt(android.nfc.NfcAdapter.EXTRA_READER_PRESENCE_CHECK_DELAY, 500);
-                nfc.enableReaderMode(MainActivity.this, tag -> {
-                    String[] k = chipKey;
-                    if (k == null) return;
-                    js("window.__nfcSt&&window.__nfcSt('reading')");
-                    org.json.JSONObject r = ChipReader.read(tag, k[0], k[1], k[2]);
-                    if (!"lost".equals(r.optString("err"))) runOnUiThread(MainActivity.this::stopChip);
-                    js("window.__nfc&&window.__nfc(" + org.json.JSONObject.quote(r.toString()) + ")");
-                }, android.nfc.NfcAdapter.FLAG_READER_NFC_A | android.nfc.NfcAdapter.FLAG_READER_NFC_B
-                        | android.nfc.NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK | android.nfc.NfcAdapter.FLAG_READER_NO_PLATFORM_SOUNDS, opts);
             });
         }
 
