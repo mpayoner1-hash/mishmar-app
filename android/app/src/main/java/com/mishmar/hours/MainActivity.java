@@ -38,6 +38,7 @@ public class MainActivity extends Activity {
     private android.nfc.NfcAdapter nfc;
     private volatile String[] chipKey;
     private volatile String pendingAction;
+    private android.speech.tts.TextToSpeech tts;
 
     private void takeIntent(Intent i) {
         if (i == null || i.getAction() == null) return;
@@ -282,6 +283,26 @@ public class MainActivity extends Activity {
                 }
                 return true;
             } catch (Exception e) { return false; }
+        }
+
+        /** read a short summary aloud with the phone's text-to-speech */
+        @JavascriptInterface
+        public void speak(final String text, final String lang) {
+            runOnUiThread(() -> {
+                try {
+                    if (tts == null) {
+                        tts = new android.speech.tts.TextToSpeech(MainActivity.this, st -> {
+                            if (st == android.speech.tts.TextToSpeech.SUCCESS && tts != null) {
+                                tts.setLanguage(java.util.Locale.forLanguageTag(lang));
+                                tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "mh");
+                            }
+                        });
+                    } else {
+                        tts.setLanguage(java.util.Locale.forLanguageTag(lang));
+                        tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "mh");
+                    }
+                } catch (Exception ignored) { }
+            });
         }
 
         /** home-screen widget state (JSON from the web app) */
