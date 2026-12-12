@@ -662,6 +662,14 @@ html.dark .doc{background:var(--cd);color:var(--ink)}html.dark .tile.hl{backgrou
 .btn.nfcfill{margin:4px 0 12px;display:block;width:100%;text-align:center}.nfcfill small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}
 .nfccard{background:var(--bg);border-radius:14px;padding:12px;line-height:1.8;margin-top:8px}
 html.dark .nfcst.off{background:#2a2112;color:#f0c27a}
+/* v48 plans */
+.plans{display:grid;gap:10px;margin:8px 0}
+.plan{border:1.5px solid var(--bd);border-radius:18px;padding:14px;background:var(--cd)}.plan.pme{border-color:var(--g);box-shadow:0 0 0 3px var(--gl)}.plan.cur{background:var(--gl)}
+.plan .pt{font-weight:800;font-size:15px}.plan .pp{margin:6px 0 2px}.plan .pp b{font-size:28px;color:var(--g2)}.plan .pp small{color:var(--mu);margin-inline-start:4px}
+.plan .py{font-size:12.5px;color:var(--mu)}.plan ul{margin:8px 0 10px;padding-inline-start:18px;font-size:13.5px;line-height:1.7}.plan .btn{margin:6px 0 0}
+.pst{font-weight:700;font-size:14px;padding:9px 12px;border-radius:12px;margin-bottom:8px;background:var(--bg);color:var(--mu)}.pst.on{background:var(--gl);color:var(--g2)}.pst.tr{background:#fff3df;color:#8a5600}
+.pnag{background:#fff3df;color:#8a5600;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:14px;cursor:pointer}.pnag.fr{background:var(--gl);color:var(--g2)}
+html.dark .pst.tr,html.dark .pnag{background:#2a2112;color:#f0c27a}html.dark .pnag.fr{background:var(--gl);color:var(--g2)}
 </style>
 </head>
 <body>
@@ -682,6 +690,9 @@ en:{app:"Work Time Clock",hello:"Hello",start:"Start work",end:"End work",tapSta
 Object.assign(T.ar,{"nfcSub": "بطاقات الدفع، كود الحساب وكرت العامل", "nfcSt_on": "✅ NFC شغّال", "nfcSt_off": "⚠ NFC مطفي بالهاتف", "nfcSt_web": "✅ NFC من المتصفح (قراءة وكتابة ملصقات)", "nfcSt_none": "✖ هاد الجهاز ما فيه NFC", "nfcReadB": "اقرأ ملصق / كرت", "nfcAccB": "كود حسابي على ملصق", "nfcCardB": "كرت العامل على ملصق", "nfcPlB": "ملصق مكان العمل", "nfcSet": "إعدادات NFC", "nfcTip": "ملصقات NFC من نوع NTAG215 أو NTAG216 بتشتغل منيح. ملصق مكان العمل: أول لمسة بتبدأ الوردية بالمكان، والثانية بتنهيها.", "nfcCardT": "قرّب بطاقة الدفع", "nfcCardH": "حط البطاقة على ظهر الهاتف وخليها ثابتة ثانيتين", "nfcReadT": "قرّب الملصق أو الكرت", "nfcReadH": "حطه على ظهر الهاتف", "nfcWriteT": "قرّب الملصق للكتابة", "nfcWriteH": "حط ملصق NFC فاضي أو قابل للكتابة على ظهر الهاتف", "nfcBusy": "قاعد بقرأ… لا تحرّك", "nfcLost": "البطاقة تحركت – رجّعها وخليها ثابتة", "nfcEmpty": "الملصق فاضي", "nfcNotTag": "هاد مش ملصق NFC عادي", "nfcNoCard": "ما قدرنا نقرأ البطاقة – جرّب مرة ثانية أو اكتب آخر 4 أرقام بإيدك", "nfcNotCard": "هاي مش بطاقة دفع", "nfcRO": "الملصق مقفول للكتابة", "nfcSmall": "الملصق صغير ({n} بايت، فيه {m}) – استعمل NTAG215 أو NTAG216", "nfcFail": "ما زبطت – جرّب مرة ثانية", "nfcWritten": "انكتب على الملصق", "nfcNone": "هاد الجهاز ما فيه NFC", "nfcOff": "NFC مطفي. نفتح الإعدادات لتشغله؟", "nfcApk": "قراءة بطاقات الدفع بتشتغل بتطبيق الأندرويد بس", "nfcNoPl": "ما في أماكن عمل محفوظة لسا", "nfcPlT": "ملصق لأي مكان؟", "nfcPlH": "الصق الملصق على المدخل. العامل بلمس الملصق بالهاتف: أول لمسة بداية الوردية بهاد المكان، الثانية نهايتها.", "nfcStartQ": "تبدأ الوردية في: {p}؟", "nfcFillB": "قرّب البطاقة من الهاتف", "nfcFillH": "بتتعبّى آخر 4 أرقام والانتهاء والشركة لحالها – الرقم الكامل ما بينحفظ", "nfcCardOk": "انقرت البطاقة – آخر 4 أرقام بس"});
 Object.assign(T.he,{"nfcSub": "כרטיסי תשלום, קוד החשבון וכרטיס העובד", "nfcSt_on": "✅ NFC פעיל", "nfcSt_off": "⚠ NFC כבוי בטלפון", "nfcSt_web": "✅ NFC מהדפדפן (קריאה וכתיבה של תגים)", "nfcSt_none": "✖ אין NFC במכשיר הזה", "nfcReadB": "קריאת תג / כרטיס", "nfcAccB": "קוד החשבון על תג", "nfcCardB": "כרטיס העובד על תג", "nfcPlB": "תג מקום עבודה", "nfcSet": "הגדרות NFC", "nfcTip": "תגי NFC מסוג NTAG215 או NTAG216 עובדים טוב. תג מקום עבודה: נגיעה ראשונה מתחילה משמרת במקום, השנייה מסיימת.", "nfcCardT": "קרבו את כרטיס התשלום", "nfcCardH": "הניחו את הכרטיס על גב הטלפון והחזיקו שתי שניות", "nfcReadT": "קרבו את התג או הכרטיס", "nfcReadH": "הניחו על גב הטלפון", "nfcWriteT": "קרבו תג לכתיבה", "nfcWriteH": "הניחו תג NFC ריק או ניתן לכתיבה על גב הטלפון", "nfcBusy": "קורא… לא לזוז", "nfcLost": "הכרטיס זז – החזירו והחזיקו יציב", "nfcEmpty": "התג ריק", "nfcNotTag": "זה לא תג NFC רגיל", "nfcNoCard": "לא הצלחנו לקרוא את הכרטיס – נסו שוב או הקלידו 4 ספרות אחרונות", "nfcNotCard": "זה לא כרטיס תשלום", "nfcRO": "התג נעול לכתיבה", "nfcSmall": "התג קטן ({n} בתים, יש {m}) – השתמשו ב־NTAG215 או NTAG216", "nfcFail": "לא הצליח – נסו שוב", "nfcWritten": "נכתב על התג", "nfcNone": "אין NFC במכשיר הזה", "nfcOff": "NFC כבוי. לפתוח הגדרות?", "nfcApk": "קריאת כרטיסי תשלום עובדת רק באפליקציית האנדרואיד", "nfcNoPl": "אין עדיין מקומות עבודה שמורים", "nfcPlT": "תג לאיזה מקום?", "nfcPlH": "הדביקו את התג בכניסה. נגיעה ראשונה בטלפון מתחילה משמרת במקום, השנייה מסיימת.", "nfcStartQ": "להתחיל משמרת ב: {p}?", "nfcFillB": "קרבו את הכרטיס לטלפון", "nfcFillH": "4 ספרות אחרונות, תוקף וחברה מתמלאים לבד – המספר המלא לא נשמר", "nfcCardOk": "הכרטיס נקרא – רק 4 ספרות אחרונות"});
 Object.assign(T.en,{"nfcSub": "Payment cards, account code and worker card", "nfcSt_on": "✅ NFC is on", "nfcSt_off": "⚠ NFC is off on this phone", "nfcSt_web": "✅ NFC in the browser (read & write tags)", "nfcSt_none": "✖ This device has no NFC", "nfcReadB": "Read a tag / card", "nfcAccB": "My account code on a tag", "nfcCardB": "Worker card on a tag", "nfcPlB": "Workplace tag", "nfcSet": "NFC settings", "nfcTip": "NTAG215 or NTAG216 stickers work well. Workplace tag: first tap starts the shift there, the next tap ends it.", "nfcCardT": "Hold your payment card", "nfcCardH": "Place the card on the back of the phone and hold it still for two seconds", "nfcReadT": "Hold the tag or card", "nfcReadH": "Place it on the back of the phone", "nfcWriteT": "Hold a tag to write", "nfcWriteH": "Place an empty or writable NFC tag on the back of the phone", "nfcBusy": "Reading… don’t move", "nfcLost": "The card moved – put it back and hold still", "nfcEmpty": "The tag is empty", "nfcNotTag": "This isn’t a regular NFC tag", "nfcNoCard": "Couldn’t read the card – try again or type the last 4 digits", "nfcNotCard": "This isn’t a payment card", "nfcRO": "The tag is locked", "nfcSmall": "The tag is too small ({n} bytes, has {m}) – use NTAG215 or NTAG216", "nfcFail": "Didn’t work – try again", "nfcWritten": "Written to the tag", "nfcNone": "This device has no NFC", "nfcOff": "NFC is off. Open settings?", "nfcApk": "Reading payment cards works in the Android app only", "nfcNoPl": "No saved workplaces yet", "nfcPlT": "Tag for which place?", "nfcPlH": "Stick the tag at the entrance. First tap with the phone starts the shift there, the next ends it.", "nfcStartQ": "Start the shift at: {p}?", "nfcFillB": "Hold the card to the phone", "nfcFillH": "Last 4 digits, expiry and network fill in by themselves – the full number is never saved", "nfcCardOk": "Card read – last 4 digits only"});
+Object.assign(T.ar,{"plT": "الاشتراك", "plSub": "أفراد أو شركات", "plMe": "اشتراك شخصي", "plMonth": "شهر", "plYear": "أو ₪{y} للسنة (شهرين ببلاش)", "plCo": "اشتراك الشركات", "plWorker": "لكل عامل بالشهر", "plCoMin": "من {n} عمال وطالع · الشركة بتدفع عن عمالها", "pf1": "كشف PDF وExcel وإرسال واتساب", "pf2": "عدة شركات ومطاعم بنفس الوقت", "pf3": "قراءة التلوش ومقارنته", "pf4": "ملصقات NFC وتقويم الورديات", "pf5": "طلب دفع PDF لصاحب الشغل", "pc1": "كل ميزات الاشتراك الشخصي لكل عامل", "pc2": "سعر أرخص لكل عامل", "pc3": "فاتورة وحدة للشركة", "plGet": "بدي أشترك", "plBit": "ادفع ببيت", "plCoGet": "اشتراك لشركتي", "plSee": "شوف الباقات", "plRenew": "جدّد", "licEnter": "عندي كود تفعيل", "licEnterH": "الصق الكود اللي وصلك بالواتساب بعد الدفع", "licAct": "فعّل", "licBad": "الكود مش صحيح", "licOld": "الكود منتهي", "licOther": "هاد الكود لحساب ثاني", "licOk": "تم التفعيل ⭐", "licMe": "اشتراكك الشخصي شغّال", "licCo": "اشتراك عن طريق شركة: {c}", "licUntil": "لغاية", "licBitCopied": "انسخ رقم ביט – حوّل ₪{a} وبعدها اضغط «بدي أشترك» وابعت صورة التحويل", "stMe": "اشتراك شخصي", "stCo": "اشتراك شركة {c}", "stTrial": "تجربة مجانية – ضايل {n} أيام", "stFree": "الباقة المجانية: تسجيل الساعات والكشف بالتطبيق", "pwT": "ميزة للمشتركين", "pwH": "تسجيل الساعات والكشف بالتطبيق ببلاش دايماً. هاي الميزة مع الاشتراك:", "nagFree": "خلصت التجربة المجانية", "nagOld": "خلص الاشتراك", "nagSoon": "الاشتراك بيخلص {d}", "waMeMsg": "مرحبا، بدي اشتراك شخصي بتطبيق ساعات العمل (₪{p} بالشهر / ₪{y} بالسنة)", "waCoMsg": "مرحبا، بدي اشتراك شركات بتطبيق ساعات العمل", "coName": "اسم الشركة", "coWorkers": "عدد العمال"});
+Object.assign(T.he,{"plT": "מנוי", "plSub": "פרטי או חברות", "plMe": "מנוי אישי", "plMonth": "חודש", "plYear": "או ₪{y} לשנה (חודשיים מתנה)", "plCo": "מנוי חברות", "plWorker": "לעובד לחודש", "plCoMin": "מ־{n} עובדים · החברה משלמת עבור העובדים", "pf1": "דוח PDF ו־Excel ושליחה בוואטסאפ", "pf2": "כמה חברות ומסעדות במקביל", "pf3": "קריאת תלוש והשוואה", "pf4": "תגי NFC ויומן משמרות", "pf5": "בקשת תשלום PDF למעסיק", "pc1": "כל יכולות המנוי האישי לכל עובד", "pc2": "מחיר זול יותר לעובד", "pc3": "חשבונית אחת לחברה", "plGet": "אני רוצה מנוי", "plBit": "תשלום בביט", "plCoGet": "מנוי לחברה שלי", "plSee": "לחבילות", "plRenew": "חידוש", "licEnter": "יש לי קוד הפעלה", "licEnterH": "הדביקו את הקוד שקיבלתם בוואטסאפ אחרי התשלום", "licAct": "הפעלה", "licBad": "הקוד לא תקין", "licOld": "הקוד פג תוקף", "licOther": "הקוד שייך לחשבון אחר", "licOk": "הופעל ⭐", "licMe": "המנוי האישי פעיל", "licCo": "מנוי דרך החברה: {c}", "licUntil": "עד", "licBitCopied": "מספר הביט הועתק – העבירו ₪{a} ואז «אני רוצה מנוי» ושלחו צילום של ההעברה", "stMe": "מנוי אישי", "stCo": "מנוי חברה {c}", "stTrial": "ניסיון חינם – נשארו {n} ימים", "stFree": "חבילה חינמית: רישום שעות ודוח באפליקציה", "pwT": "יכולת למנויים", "pwH": "רישום שעות והדוח באפליקציה תמיד בחינם. היכולת הזו במנוי:", "nagFree": "תקופת הניסיון הסתיימה", "nagOld": "המנוי הסתיים", "nagSoon": "המנוי מסתיים {d}", "waMeMsg": "שלום, אני רוצה מנוי אישי לאפליקציית שעות העבודה (₪{p} לחודש / ₪{y} לשנה)", "waCoMsg": "שלום, אני רוצה מנוי חברות לאפליקציית שעות העבודה", "coName": "שם החברה", "coWorkers": "מספר עובדים"});
+Object.assign(T.en,{"plT": "Subscription", "plSub": "Personal or company", "plMe": "Personal plan", "plMonth": "month", "plYear": "or ₪{y} a year (2 months free)", "plCo": "Company plan", "plWorker": "per worker / month", "plCoMin": "From {n} workers · the company pays for its workers", "pf1": "PDF & Excel statements, send on WhatsApp", "pf2": "Several companies and restaurants at once", "pf3": "Payslip reading and comparison", "pf4": "NFC tags and shift calendar", "pf5": "Payment request PDF for the employer", "pc1": "Everything in the personal plan, for every worker", "pc2": "Lower price per worker", "pc3": "One invoice for the company", "plGet": "I want to subscribe", "plBit": "Pay with Bit", "plCoGet": "Plan for my company", "plSee": "See plans", "plRenew": "Renew", "licEnter": "I have an activation code", "licEnterH": "Paste the code you got on WhatsApp after paying", "licAct": "Activate", "licBad": "The code isn’t valid", "licOld": "The code has expired", "licOther": "This code belongs to another account", "licOk": "Activated ⭐", "licMe": "Your personal plan is active", "licCo": "Plan through the company: {c}", "licUntil": "until", "licBitCopied": "Bit number copied – send ₪{a}, then tap «I want to subscribe» and send a screenshot", "stMe": "Personal plan", "stCo": "Company plan {c}", "stTrial": "Free trial – {n} days left", "stFree": "Free plan: hours and the statement in the app", "pwT": "For subscribers", "pwH": "Logging hours and the in-app statement are always free. This feature comes with a plan:", "nagFree": "The free trial has ended", "nagOld": "The plan has ended", "nagSoon": "Your plan ends {d}", "waMeMsg": "Hi, I'd like the personal plan for the work hours app (₪{p}/month / ₪{y}/year)", "waCoMsg": "Hi, I'd like the company plan for the work hours app", "coName": "Company name", "coWorkers": "Number of workers"});
 Object.assign(T.ar,{endClash:"عندك وردية مسجّلة بتبدأ الساعة {t}. نسكّر الوردية الحالية على {t} عشان ما تتداخل الساعات؟",brTooLong:"الاستراحة أطول من الوردية"});
 Object.assign(T.he,{endClash:"יש משמרת רשומה שמתחילה ב־{t}. לסגור את המשמרת הנוכחית ב־{t} כדי שהשעות לא יחפפו?",brTooLong:"ההפסקה ארוכה מהמשמרת"});
 Object.assign(T.en,{endClash:"A saved shift starts at {t}. End the current shift at {t} so the hours don’t overlap?",brTooLong:"The break is longer than the shift"});
@@ -2148,7 +2159,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="47";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="48";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -2517,6 +2528,68 @@ function nfcBox(){const st=nfcState();
  <div class="nfcg"><button class="btn sec" onclick="nfcRead()">📶 ${t("nfcReadB")}</button><button class="btn sec" onclick="nfcWriteAcc()">▦ ${t("nfcAccB")}</button><button class="btn sec" onclick="nfcWriteCard()">🪪 ${t("nfcCardB")}</button><button class="btn sec" onclick="nfcPlacePick()">📍 ${t("nfcPlB")}</button></div>
  ${st==="off"||st==="on"?`<button class="btn sec w sm" style="margin-top:8px" onclick="AndroidApp.nfcSettings()">⚙ ${t("nfcSet")}</button>`:""}
  <div class="hint">${t("nfcTip")}</div>`}
+/* ================== v48: subscriptions – individuals and companies (per worker), signed activation codes ================== */
+/* prices shown in the app (₪). Individuals pay more, companies pay less per worker. */
+const PRICE={p:19.9,py:199,c:9.9,cmin:5},TRIAL_DAYS=14,OWNER_WA="972524460190";
+const LIC_PUB={"kty": "EC", "crv": "P-256", "x": "02ELDUKnbL46MKxbDr5KY9Sh4d9S8JvvUjTW1EpfyBY", "y": "M3g9Ik_qTP5mbaGJlTFIqUuk_KKGFd1VdFCcZ2jN_34"};
+let _licV=null;/* null = not checked yet, true/false after the signature check */
+function licParse(code){const m=String(code||"").replace(/\s+/g,"").match(/MH1\.([\w-]+)\.([\w-]+)/);if(!m)return null;
+ try{const raw=new TextDecoder().decode(unb64u(m[1])),f=raw.split("|");
+  const o=f[0]==="p"?{t:"p",a:f[1],e:f[2],i:f[3]}:f[0]==="c"?{t:"c",c:f[1],n:+f[2]||0,e:f[3],i:f[4]}:null;if(!o||!/^\d{4}-\d\d-\d\d$/.test(o.e))return null;
+  o.code="MH1."+m[1]+"."+m[2];o.msg=m[1];o.sig=m[2];return o}catch(e){return null}}
+async function licVerify(o){try{if(!o||!crypto.subtle)return false;const k=await crypto.subtle.importKey("jwk",LIC_PUB,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+ return await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,unb64u(o.sig),new TextEncoder().encode(o.msg))}catch(e){return false}}
+const today0=()=>ymd(new Date());
+function trialLeft(){if(!D.s.trial0){if(!D.s.name||SHARED)return TRIAL_DAYS;D.s.trial0=Date.now()}return Math.max(0,TRIAL_DAYS-Math.floor((Date.now()-D.s.trial0)/864e5))}
+let _licP=null;
+/* the plan always comes from the signed code itself, never from fields that could be edited */
+function licCur(){const l=D.lic;if(!l||!l.code)return null;if(!_licP||_licP.code!==l.code)_licP=licParse(l.code);return _licP}
+function licLive(){const l=licCur();return !!(l&&_licV===true&&l.e>=today0()&&(l.t!=="p"||!D.acc||l.a===D.acc.id))}
+function plan(){if(licLive()){const l=licCur();return{k:l.t,until:l.e,co:l.c}}const tl=trialLeft();return tl>0?{k:"trial",left:tl}:{k:"free"}}
+function isPro(){if(ADMIN_MODE||SHARED)return true;return plan().k!=="free"}
+async function licActivate(code){const o=licParse(code);if(!o)return toast("⛔ "+t("licBad"),3500);
+ if(!await licVerify(o))return toast("⛔ "+t("licBad"),3500);
+ if(o.e<today0())return toast("⛔ "+t("licOld"),3500);
+ if(o.t==="p"&&(!D.acc||o.a!==D.acc.id))return toast("⛔ "+t("licOther"),4500);
+ D.lic={code:o.code,at:Date.now()};_licP=null;_licV=true;save();closeM();vib([60,40,60]);render();
+ modal(`<div class="gate"><div class="gic">⭐</div><h2>${t("licOk")}</h2><p class="muted">${o.t==="c"?t("licCo").replace("{c}",esc(o.c)):t("licMe")}<br>${t("licUntil")} <b class="ltr">${fmtD(o.e)}</b></p><button class="btn w" onclick="closeM()">${t("close")}</button></div>`)}
+function licCodeForm(){modal(`<h2>🔑 ${t("licEnter")}</h2><div class="hint" style="margin-top:0">${t("licEnterH")}</div><textarea id="licC" rows="3" dir="ltr" style="width:100%;font-family:monospace;font-size:13px" placeholder="MH1.xxxx.xxxx"></textarea>
+ <div class="act"><button class="btn sec" onclick="closeM()">${t("cancel")}</button><button class="btn" onclick="licActivate($('#licC').value)">✓ ${t("licAct")}</button></div>`);
+ setTimeout(async()=>{try{const c=await navigator.clipboard.readText();if(licParse(c)&&$("#licC")&&!$("#licC").value)$("#licC").value=licParse(c).code}catch(e){}},200)}
+function licAsk(kind){const a=D.acc||{};let msg;
+ if(kind==="c")msg=`${t("waCoMsg")}\n${t("coName")}: ${D.s.employer||""}\n${t("coWorkers")}: \n${t("accId")}: ${a.id||""}\n${D.s.name||""} ${a.phone?phoneLocal(a.phone):""}`;
+ else msg=`${t("waMeMsg").replace("{p}",PRICE.p.toFixed(2)).replace("{y}",PRICE.py)}\n${t("accId")}: ${a.id||""}\n${D.s.name||""} ${a.phone?phoneLocal(a.phone):""}`;
+ openExt("https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(msg))}
+async function licBit(amt){await copyTxt(BIT_PHONE);toast(t("licBitCopied").replace("{a}",amt),4500);try{if(window.AndroidApp&&AndroidApp.openApp){AndroidApp.openApp(BIT_PKG);return}}catch(e){}}
+function plansHTML(){const P=plan();
+ return `<div class="plans">
+ <div class="plan pme ${P.k==="p"?"cur":""}"><div class="pt">👤 ${t("plMe")}</div><div class="pp"><b class="ltr">₪${PRICE.p.toFixed(2)}</b><small>/ ${t("plMonth")}</small></div><div class="py">${t("plYear").replace("{y}",PRICE.py)}</div>
+  <ul><li>${t("pf1")}</li><li>${t("pf2")}</li><li>${t("pf3")}</li><li>${t("pf4")}</li><li>${t("pf5")}</li></ul>
+  <button class="btn w" onclick="licAsk('p')">💬 ${t("plGet")}</button><button class="btn sec w" onclick="licBit('${PRICE.p.toFixed(2)}')">💸 ${t("plBit")}</button></div>
+ <div class="plan pco ${P.k==="c"?"cur":""}"><div class="pt">🏢 ${t("plCo")}</div><div class="pp"><b class="ltr">₪${PRICE.c.toFixed(2)}</b><small>/ ${t("plWorker")}</small></div><div class="py">${t("plCoMin").replace("{n}",PRICE.cmin)}</div>
+  <ul><li>${t("pc1")}</li><li>${t("pc2")}</li><li>${t("pc3")}</li></ul>
+  <button class="btn sec w" onclick="licAsk('c')">🏢 ${t("plCoGet")}</button></div></div>
+ <button class="btn sec w" style="margin-top:4px" onclick="licCodeForm()">🔑 ${t("licEnter")}</button>`}
+function planStatus(){const P=plan();
+ if(P.k==="p")return `<div class="pst on">⭐ ${t("stMe")} · ${t("licUntil")} <b class="ltr">${fmtD(P.until)}</b></div>`;
+ if(P.k==="c")return `<div class="pst on">🏢 ${t("stCo").replace("{c}",esc(P.co))} · ${t("licUntil")} <b class="ltr">${fmtD(P.until)}</b></div>`;
+ if(P.k==="trial")return `<div class="pst tr">🎁 ${t("stTrial").replace("{n}",P.left)}</div>`;
+ return `<div class="pst fr">${t("stFree")}</div>`}
+function planBox(){return planStatus()+(plan().k==="p"||plan().k==="c"?`<button class="btn sec w sm" onclick="licCodeForm()">🔑 ${t("licEnter")}</button>`:plansHTML())}
+function paywall(){modal(`<h2>⭐ ${t("pwT")}</h2><div class="hint" style="margin-top:0">${t("pwH")}</div>${planStatus()}${plansHTML()}<button class="btn sec w" style="margin-top:8px" onclick="closeM()">${t("close")}</button>`)}
+function planNag(){const P=plan(),l=D.lic;if(ADMIN_MODE||SHARED||!D.s.name||(l&&_licV===null))return "";
+ if(P.k==="trial"&&P.left<=3)return `<div class="pnag" onclick="paywall()">🎁 ${t("stTrial").replace("{n}",P.left)} · <b>${t("plSee")}</b></div>`;
+ if(P.k==="free"&&(l||D.s.trial0))return `<div class="pnag fr" onclick="paywall()">⭐ ${t(l?"nagOld":"nagFree")} · <b>${t("plSee")}</b></div>`;
+ if((P.k==="p"||P.k==="c")&&daysTo(new Date(P.until+"T00:00").getTime())<=5)return `<div class="pnag" onclick="paywall()">⏳ ${t("nagSoon").replace("{d}",fmtD(P.until))} · <b>${t("plRenew")}</b></div>`;
+ return ""}
+/* paid features */
+const proGate=fn=>function(...a){if(!isPro()){paywall();return}return fn.apply(this,a)};
+sharePDF=proGate(sharePDF);exportXlsx=proGate(exportXlsx);shareLink=proGate(shareLink);payReqPDF=proGate(payReqPDF);planICS=proGate(planICS);slipScan=proGate(slipScan);coWizard=proGate(coWizard);
+nfcWriteAcc=proGate(nfcWriteAcc);nfcWriteCard=proGate(nfcWriteCard);nfcWritePlace=proGate(nfcWritePlace);nfcPlacePick=proGate(nfcPlacePick);
+{const wf=walletForm;walletForm=function(id){if(!id&&D.wallets.length>=1&&!isPro()){paywall();return}return wf.apply(this,arguments)}}
+/* first run of this version starts the free trial; the code is checked again on every start */
+if(D.lic&&D.lic.code)licVerify(licCur()).then(ok=>{_licV=ok;try{render()}catch(e){}});else _licV=false;
+setTimeout(()=>{try{if(!D.s.trial0&&D.s.name&&!SHARED){D.s.trial0=Date.now();save()}}catch(e){}},400);
 /* ================== AUDIT LOG ================== */
 function audSnap(r){if(!r)return null;const o={s:r.start,e:r.end||null,k:kindOf(r),b:kindOf(r)==="work"?Math.round(brMs(r,r.end||r.start)/60000):0,n:r.note||""};if(r.place)o.p=r.place;if(r.dayPay!=null)o.w=r.dayPay;return o}
 function audLog(act,id,b,a){D.audit=D.audit||[];D.audit.push({ts:Date.now(),act,id,b,a});if(D.audit.length>500)D.audit=D.audit.slice(-500)}
@@ -2558,7 +2631,7 @@ function agTick(l){if(l.acc>250)return;const a=active(),np=nearPlace(l),day=ymd(
 function agDismiss(){if(!agSug)return;const a=active();if(agSug.k==="in")agSeen["in"+agSug.p.id]=ymd(new Date());else if(a)agSeen["out"+a.id]=1;agSug=null;render()}
 function agAct(){const k=agSug&&agSug.k;agDismiss();if(k==="in")doStart();else if(k==="out")doEnd()}
 document.addEventListener("visibilitychange",()=>setTimeout(agStart,300));
-function homeAlerts(){let h=minWageCard();setTimeout(agStart,0);
+function homeAlerts(){let h=planNag()+minWageCard();setTimeout(agStart,0);
  if(agSug)h+=`<div class="alertb geo"><span>📍 <b>${agSug.k==="in"?t("agIn").replace("{p}",esc(agSug.p.name)):t("agOutT").replace("{p}",esc(agSug.p.name))}</b><br><small>${agSug.k==="in"?t("agInQ"):t("agOutQ")}</small></span>
   <div class="fbtn"><button class="btn sm${agSug.k==="out"?" red":""}" onclick="agAct()">${agSug.k==="in"?"▶ "+t("start"):"■ "+t("end")}</button><button class="btn sec sm" onclick="agDismiss()">${t("agNo")}</button></div></div>`;const ao=active(),lim=(D.s.remEnd!=null?+D.s.remEnd:12)||12;
  if(ao&&!ao.longOk&&Date.now()-ao.start>lim*36e5){const te=ao.start+typicalMin(ao)*6e4;const hh=Math.floor((Date.now()-ao.start)/36e5);h+=`<div class="alertb bad forgot"><span>⏰ <b>${t("forgotT").replace("{h}",hh)}</b><br><small>${t("forgotS")} ${fT(ao.start)} · ${dmy(ao.start)}</small></span>
@@ -2737,6 +2810,7 @@ function vWelcome(){
 /* ---------- settings ---------- */
 function vSettings(){const r=D.r;const num=(id,v,st)=>`<input id="${id}" type="number" inputmode="decimal" step="${st||1}" value="${v}">`;
  $("#main").innerHTML=`<div class="sxhead">${avHTML("s")}<div style="flex:1"><b>${esc(D.s.name)}</b><small class="ltr">${esc((D.acc&&D.acc.id)||"")}</small></div><button class="btn wabtn sm" onclick="supportWA()" aria-label="WhatsApp">💬</button></div>`+
+ sx("plan","⭐",t("plT"),planBox(),t("plSub"))+
  sx("acc","👤",t("sxAcc"),`${accountBox()}
  <div class="f"><label>${t("name")}</label><input id="sN" value="${esc(D.s.name)}"></div>
  <div class="f"><label>${t("employerName")}</label><input id="sE" value="${esc(D.s.employer)}"></div>`,D.acc&&D.acc.phone?phoneLocal(D.acc.phone):"")+
