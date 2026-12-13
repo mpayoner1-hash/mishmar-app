@@ -987,7 +987,7 @@ const isMishmar=e=>/משמר\s*הבטחון|mishmar/i.test(String(e||""));
 function coLogo(e){return DOCS.brandLogo||(isMishmar(e===undefined?D.s.employer:e)?LOGO_MISHMAR:appLogo())}
 /* the Yomi hourglass logo, drawn in the current brand colour */
 let _ylC=null,_ylU=null;
-function appLogo(){const c=(D&&D.s&&D.s.brandColor)||"#0038B8";if(c===_ylC)return _ylU;
+function appLogo(){const c=BC();if(c===_ylC)return _ylU;
  const h=c.replace("#",""),n=parseInt(h.length===3?h.split("").map(x=>x+x).join(""):h,16),lum=(.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255,fg=lum>.62?"#111111":"#ffffff",au=lum>.62?"#5a3d00":"#FFC94D",au2=lum>.62?"#ffffff":"#C98A00";
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="${c}"/><path d="M30 18 H66 M30 78 H66" stroke="${fg}" stroke-width="5.5" stroke-linecap="round"/><path d="M34 20 C34 36 46 42 48 48 C46 54 34 60 34 76 H62 C62 60 50 54 48 48 C50 42 62 36 62 20 Z" fill="none" stroke="${fg}" stroke-width="4.2" stroke-linejoin="round"/><path d="M39 26 H57 C55 34 50 38 48 42 C46 38 41 34 39 26 Z" fill="${au}"/><circle cx="48" cy="55" r="1.9" fill="${au}"/><circle cx="48" cy="67" r="8.6" fill="${au}"/><circle cx="48" cy="67" r="6" fill="none" stroke="${au2}" stroke-width="1.3"/></svg>`;
  _ylC=c;_ylU="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);return _ylU}
@@ -2513,7 +2513,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="68";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="69";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
