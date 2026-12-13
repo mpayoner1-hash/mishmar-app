@@ -1,5 +1,5 @@
-const CACHE="mishmar-hours-v75";
-const FILES=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./icon-maskable-192.png","./icon-maskable-512.png","./admin.js","./admin.html","./promo/01-coast.webp"];
+const CACHE="mishmar-hours-v76";
+const FILES=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./icon-maskable-192.png","./icon-maskable-512.png","./admin.js","./admin.html","./sigs.js","./promo/01-coast.webp"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{

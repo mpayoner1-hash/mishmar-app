@@ -1171,6 +1171,15 @@ summary>span{min-width:0;flex:1 1 auto}summary>em{flex:0 0 auto}
 .cccust{display:grid;place-items:center;font-size:15px;position:relative;overflow:hidden}.cccust input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .ccsts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ccsts button{padding:6px;border-radius:14px;border:2px solid var(--bd);background:var(--cd);color:inherit;font:inherit;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;gap:4px}.ccsts button img{width:100%;border-radius:8px}.ccsts button.on{border-color:var(--g);font-weight:800}
 .ccsug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ccsug button{border:1.5px dashed var(--g);background:var(--gl);color:var(--g2);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+
+/* v76 signature studio */
+.sgbig{background:#fff;border-radius:16px;padding:6px;border:1px solid var(--bd);box-shadow:var(--sh)}.sgbig svg{display:block;width:100%;height:auto}
+.sgnm{text-align:center;font-size:12.5px;color:var(--mu);margin:6px 0 4px}
+.sglang,.sgcat{display:flex;gap:6px;overflow-x:auto;margin:6px 0}.sglang button,.sgcat button{flex:0 0 auto;border:1.5px solid var(--bd);background:var(--cd);color:inherit;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}.sglang button.on,.sgcat button.on{border-color:var(--g);background:var(--gl);color:var(--g2);font-weight:800}
+.sgact{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:8px 0}.sgact .btn{margin:0}
+.sgcount{font-size:12.5px;color:var(--mu);margin:4px 0}
+.sggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:52vh;overflow:auto;padding:2px}.sggrid button{background:#fff;border:2px solid var(--bd);border-radius:12px;padding:4px 4px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:0}.sggrid button.on{border-color:var(--g);box-shadow:0 0 0 2px var(--gl)}
+.sgth{display:block;aspect-ratio:600/220}.sgth svg{width:100%;height:100%;display:block}.sggrid small{font-size:11px;color:#555;text-align:center}
 </style>
 
 </head>
@@ -1285,6 +1294,9 @@ Object.assign(T.en,{"prAdmT": "Campaigns"});
 Object.assign(T.ar,{"ccNew": "بطاقة عمل لشركة / مطعم", "ccNewH": "لكل شغل بطاقة بشعاره ولونه واسمه", "ccEdit": "تعديل بطاقة العمل", "ccCo": "اسم الشركة / المطعم", "ccCoPh": "مثلاً: مطعم أبو علي", "ccType": "نوع الشغل", "ccLogo": "الشعار", "ccLogoUp": "ارفع الشعار", "ccLogoCh": "غيّر الشعار", "ccColor": "اللون (بينأخذ من الشعار لحاله)", "ccStyle": "شكل البطاقة", "ccRole": "الوظيفة", "ccNo": "رقم العامل", "ccIss": "تاريخ الإصدار", "ccExp": "ساري حتى", "ccDone": "انضافت البطاقة لمحفظتك", "ccDelQ": "تحذف بطاقة العمل هاي؟", "cct_restaurant": "مطعم", "cct_super": "سوبرماركت", "cct_security": "حراسة", "cct_cleaning": "تنظيف", "cct_build": "بناء", "cct_delivery": "توصيل", "cct_hotel": "فندق", "cct_office": "مكتب", "cct_other": "غيره", "ccs_classic": "كلاسيكي", "ccs_bold": "جريء", "ccs_split": "مقسوم", "ccs_minimal": "بسيط"});
 Object.assign(T.he,{"ccNew": "כרטיס עובד לחברה / מסעדה", "ccNewH": "לכל עבודה כרטיס עם הלוגו, הצבע והשם שלה", "ccEdit": "עריכת כרטיס עובד", "ccCo": "שם החברה / המסעדה", "ccCoPh": "למשל: מסעדת אבו עלי", "ccType": "סוג העבודה", "ccLogo": "לוגו", "ccLogoUp": "העלאת לוגו", "ccLogoCh": "החלפת לוגו", "ccColor": "צבע (נלקח מהלוגו אוטומטית)", "ccStyle": "עיצוב הכרטיס", "ccRole": "תפקיד", "ccNo": "מס׳ עובד", "ccIss": "תאריך הנפקה", "ccExp": "בתוקף עד", "ccDone": "הכרטיס נוסף לארנק", "ccDelQ": "למחוק את כרטיס העובד?", "cct_restaurant": "מסעדה", "cct_super": "סופרמרקט", "cct_security": "אבטחה", "cct_cleaning": "ניקיון", "cct_build": "בנייה", "cct_delivery": "משלוחים", "cct_hotel": "מלון", "cct_office": "משרד", "cct_other": "אחר", "ccs_classic": "קלאסי", "ccs_bold": "נועז", "ccs_split": "מפוצל", "ccs_minimal": "מינימלי"});
 Object.assign(T.en,{"ccNew": "Work card for a company / restaurant", "ccNewH": "Every job gets its own card with its logo, colour and name", "ccEdit": "Edit work card", "ccCo": "Company / restaurant name", "ccCoPh": "e.g. Abu Ali Restaurant", "ccType": "Type of work", "ccLogo": "Logo", "ccLogoUp": "Upload logo", "ccLogoCh": "Change logo", "ccColor": "Colour (taken from the logo automatically)", "ccStyle": "Card design", "ccRole": "Job title", "ccNo": "Worker no.", "ccIss": "Issued", "ccExp": "Valid until", "ccDone": "Card added to your wallet", "ccDelQ": "Delete this work card?", "cct_restaurant": "Restaurant", "cct_super": "Supermarket", "cct_security": "Security", "cct_cleaning": "Cleaning", "cct_build": "Construction", "cct_delivery": "Delivery", "cct_hotel": "Hotel", "cct_office": "Office", "cct_other": "Other", "ccs_classic": "Classic", "ccs_bold": "Bold", "ccs_split": "Split", "ccs_minimal": "Minimal"});
+Object.assign(T.ar,{"sgBtn": "توقيع جاهز (112 شكل)", "sgT": "استوديو التوقيع", "sgName": "اكتب اسمك", "sgOrig": "زي ما كتبته", "sgEdit": "عدّل الكتابة بهاللغة", "sgUse": "استخدمه كتوقيعي", "sgAll": "الكل", "sgAnim": "حيوانات", "sgBirds": "طيور", "sgSea": "بحر", "sgSym": "رموز", "sgShapes": "شكل", "sgCredit": "الرسومات من game-icons.net (CC BY 3.0).", "offlineErr": "لازم إنترنت أول مرة"});
+Object.assign(T.he,{"sgBtn": "חתימה מעוצבת (112 סגנונות)", "sgT": "סטודיו חתימה", "sgName": "כתבו את השם", "sgOrig": "כפי שנכתב", "sgEdit": "עריכת הכתיב בשפה זו", "sgUse": "להשתמש כחתימה שלי", "sgAll": "הכל", "sgAnim": "חיות", "sgBirds": "ציפורים", "sgSea": "ים", "sgSym": "סמלים", "sgShapes": "סגנונות", "sgCredit": "האיורים מ‑game-icons.net (CC BY 3.0).", "offlineErr": "צריך אינטרנט בפעם הראשונה"});
+Object.assign(T.en,{"sgBtn": "Styled signature (112 designs)", "sgT": "Signature studio", "sgName": "Type your name", "sgOrig": "As typed", "sgEdit": "Edit the spelling in this language", "sgUse": "Use as my signature", "sgAll": "All", "sgAnim": "Animals", "sgBirds": "Birds", "sgSea": "Sea", "sgSym": "Symbols", "sgShapes": "designs", "sgCredit": "Artwork from game-icons.net (CC BY 3.0).", "offlineErr": "Needs internet the first time"});
 const KEY="mishmar_worker_clock_v1";
 const DEF_RIGHTS={mode:"legal",reg:8,nightReg:7,ot1h:2,ot1:125,ot2:150,fri:100,sat:150,hol:150,holOn:true,brk:0,dayRate:350};
 let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.recs)return d}catch(e){}return{recs:[],places:[],s:{}}})();
@@ -1627,13 +1639,13 @@ addEventListener("resize",()=>layoutWallet());
 /* ================== ELECTRONIC SIGNATURE ================== */
 function sigBBox(d){const n=(d||"").match(/-?\d+(\.\d+)?/g);if(!n||n.length<2)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
  for(let i=0;i+1<n.length;i+=2){const x=+n[i],y=+n[i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}const p=8;return{x:x0-p,y:y0-p,w:Math.max(20,x1-x0+2*p),h:Math.max(20,y1-y0+2*p)}}
-function sigSVG(d,col){const b=sigBBox(d);if(!b)return "";return `<svg viewBox="${b.x} ${b.y} ${b.w} ${b.h}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><path d="${d}" fill="none" stroke="${col||"#0b2a20"}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+function sigSVG(d,col){const b=sigBBox(d);if(!b)return "";const F=d.startsWith("f|");if(F)d=d.slice(2);return `<svg viewBox="${b.x} ${b.y} ${b.w} ${b.h}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><path d="${d}" ${F?`fill="${col||"#0b2a20"}" fill-rule="evenodd"`:`fill="none" stroke="${col||"#0b2a20"}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`}/></svg>`}
 /* fit a signature into a box (x,y,w,h) inside another SVG (user units) */
-function sigFitSVG(d,x,y,w,h,col,align){const b=sigBBox(d);if(!b)return "";const sc=Math.min(w/b.w,h/b.h),dw=b.w*sc,ox=align==="end"?x+w-dw:x+(w-dw)/2,oy=y+(h-b.h*sc)/2;
- return `<g transform="translate(${ox.toFixed(3)} ${oy.toFixed(3)}) scale(${sc.toFixed(5)}) translate(${-b.x} ${-b.y})"><path d="${d}" fill="none" stroke="${col||"#0b2a20"}" stroke-width="${(0.34/sc).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+function sigFitSVG(d,x,y,w,h,col,align){const b=sigBBox(d);if(!b)return "";const F=d.startsWith("f|");if(F)d=d.slice(2);const sc=Math.min(w/b.w,h/b.h),dw=b.w*sc,ox=align==="end"?x+w-dw:x+(w-dw)/2,oy=y+(h-b.h*sc)/2;
+ return `<g transform="translate(${ox.toFixed(3)} ${oy.toFixed(3)}) scale(${sc.toFixed(5)}) translate(${-b.x} ${-b.y})"><path d="${d}" ${F?`fill="${col||"#0b2a20"}" fill-rule="evenodd"`:`fill="none" stroke="${col||"#0b2a20"}" stroke-width="${(0.34/sc).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"`}/></g>`}
 /* draw a signature on a canvas */
 function sigDraw(c,d,x,y,w,h,lw){const b=sigBBox(d);if(!b||!window.Path2D)return;const sc=Math.min(w/b.w,h/b.h);c.save();c.translate(x+(w-b.w*sc)/2,y+(h-b.h*sc)/2);c.scale(sc,sc);c.translate(-b.x,-b.y);
- c.strokeStyle="#0b2a20";c.lineWidth=(lw||3)/sc;c.lineCap="round";c.lineJoin="round";c.stroke(new Path2D(d));c.restore()}
+ if(d.startsWith("f|")){c.fillStyle="#0b2a20";c.fill(new Path2D(d.slice(2)),"evenodd")}else{c.strokeStyle="#0b2a20";c.lineWidth=(lw||3)/sc;c.lineCap="round";c.lineJoin="round";c.stroke(new Path2D(d))}c.restore()}
 /* signature pad sheet → resolves with an SVG path string (viewBox 0 0 600 200) */
 function sigPad(title){return new Promise(res=>{const el=document.createElement("div");el.className="calov";
  el.innerHTML=`<div class="calbx"><div class="grab"></div><h2 style="margin:0 0 10px">✍️ ${esc(title)}</h2><div class="sigbox"><canvas></canvas><div class="sigln"></div><span class="sighint">${t("signHere")}</span></div>
@@ -1652,7 +1664,7 @@ function sigPad(title){return new Promise(res=>{const el=document.createElement(
 async function signMine(){const d=await sigPad(t("mySig"));if(!d)return;D.sig=D.sig||{};D.sig.w={d,ts:Date.now()};save();render();toast(t("sigSaved"))}
 async function delSig(k){if(k==="e"&&!await requireAdmin())return;if(!await ask(t("delSig")+"?",t("del"),true))return;if(D.sig)delete D.sig[k];save();render()}
 function sigBlock(k){const sg=D.sig&&D.sig[k];return `<div class="sigpv">${sg?sigSVG(sg.d):t("noSig")}</div>${sg?`<div class="hint" style="margin:0 0 6px">${t("signedOn")} ${dmy(sg.ts)} ${fT(sg.ts)}</div>`:""}
- <div class="cardacts" style="margin:6px 0 8px"><button class="btn" onclick="${k==="w"?"signMine()":"signEmployer()"}">${sg?t("reSign"):t("signBtn")}</button>${sg?`<button class="btn sec" onclick="delSig('${k}')">${t("delSig")}</button>`:""}</div>`}
+ <div class="cardacts" style="margin:6px 0 8px"><button class="btn" onclick="${k==="w"?"signMine()":"signEmployer()"}">${sg?t("reSign"):t("signBtn")}</button>${k==="w"?`<button class="btn sec" onclick="sgStudio()">✨ ${t("sgBtn")}</button>`:""}${sg?`<button class="btn sec" onclick="delSig('${k}')">${t("delSig")}</button>`:""}</div>`}
 /* ================== JOB ROLES + ICONS ================== */
 const SH="M12 2.5L19.5 5.3V11c0 4.6-3.2 8.4-7.5 10.3C7.7 19.4 4.5 15.6 4.5 11V5.3Z";
 const ROLES=[
@@ -2755,7 +2767,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="75";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="76";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -3739,6 +3751,9 @@ function ccSave(){_cc.co=(_cc.co||"").trim();if(!_cc.co)return toast("⚠ "+t("c
 async function ccDel(id){if(!await ask(t("ccDelQ"),t("del"),true))return;D.ccards=ccList().filter(x=>x.id!==id);delete DOCS["clogo_"+id];saveDocs();save();document.querySelectorAll(".w2o").forEach(e=>e.remove());document.documentElement.classList.remove("w2lock");render()}
 async function ccPng(id){const cc=ccList().find(x=>x.id===id);if(!cc)return;const im=new Image();im.onload=async()=>{const cv=document.createElement("canvas");cv.width=1712;cv.height=1080;cv.getContext("2d").drawImage(im,0,0,1712,1080);
  cv.toBlob(async b=>{const nm=(cc.co||"card").replace(/[\\/:*?"<>|]+/g,"")+"_card.png";if(!(await nativeShare(b,nm,"image/png","")))dlBlob(b,nm)},"image/png")};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ccSVG(cc,{w:1712,h:1080}))}
+
+/* v76: signature studio lives in sigs.js (art + 112 styles), loaded on first use */
+function sgStudio(){if(window.SG_READY)return sgOpen();toast("⏳",900);const sc=document.createElement("script");sc.src="sigs.js?v="+APP_VER;sc.onload=()=>{try{closeM()}catch(e){}sgOpen()};sc.onerror=()=>toast("⚠ "+t("offlineErr"),3500);document.head.appendChild(sc)}
 /* ================== AUDIT LOG ================== */
 function audSnap(r){if(!r)return null;const o={s:r.start,e:r.end||null,k:kindOf(r),b:kindOf(r)==="work"?Math.round(brMs(r,r.end||r.start)/60000):0,n:r.note||""};if(r.place)o.p=r.place;if(r.dayPay!=null)o.w=r.dayPay;return o}
 function audLog(act,id,b,a){D.audit=D.audit||[];D.audit.push({ts:Date.now(),act,id,b,a});if(D.audit.length>500)D.audit=D.audit.slice(-500)}
