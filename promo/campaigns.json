@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "updated": "2026-12-13",
+ "campaigns": [
+  {
+   "id": "gta6",
+   "on": true,
+   "prize": "g",
+   "from": "2026-12-01",
+   "to": "",
+   "aud": "all",
+   "slides": [
+    {
+     "img": "promo/01-coast.webp",
+     "dur": 5,
+     "on": true,
+     "glow": "#e0553a"
+    },
+    {
+     "img": "promo/02-flamingo.webp",
+     "dur": 5,
+     "on": true,
+     "glow": "#ef6f8f"
+    },
+    {
+     "img": "promo/03-speedboat.webp",
+     "dur": 5,
+     "on": true,
+     "glow": "#19b3a4"
+    },
+    {
+     "img": "promo/04-midnight.webp",
+     "dur": 5,
+     "on": true,
+     "glow": "#8b4dd6"
+    },
+    {
+     "img": "promo/05-gift.webp",
+     "dur": 5,
+     "on": true,
+     "glow": "#f0b23c"
+    }
+   ],
+   "txt": {
+    "ar": {
+     "chip": "هدية المشتركين",
+     "title": "GTA VI",
+     "sub": "اجمع 1500 نقطة وخذها هدية",
+     "tag": "اشتراكك ممكن يكون بداية مغامرتك القادمة!"
+    },
+    "he": {
+     "chip": "מתנת המנויים",
+     "title": "GTA VI",
+     "sub": "צברו 1500 נקודות וקבלו במתנה",
+     "tag": "המנוי שלך יכול להיות תחילת ההרפתקה הבאה!"
+    },
+    "en": {
+     "chip": "Subscribers' gift",
+     "title": "GTA VI",
+     "sub": "Collect 1500 points and get it free",
+     "tag": "Your subscription could be the start of your next adventure!"
+    }
+   }
+  }
+ ]
+}

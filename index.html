@@ -1002,6 +1002,75 @@ html.dark .mpop .maplibregl-popup-content{background:#1a221e;color:#e4ece7}
 @keyframes iName{to{clip-path:inset(0 0 0 0);opacity:1}}
 @keyframes iUp{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* v71 premium rewards carousel */
+.promo{position:relative;margin:2px 0 14px;isolation:isolate}
+.promo .prglow{position:absolute;inset:10% 6% -6%;border-radius:28px;background:var(--pg);filter:blur(28px);opacity:.42;z-index:-1;transition:background 1s ease}
+html.dark .promo .prglow{opacity:.34}
+.promo .prv{position:relative;aspect-ratio:5/2;border-radius:20px;overflow:hidden;background:#04161a;container-type:inline-size;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;box-shadow:0 10px 28px -12px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
+.promo .prs{position:absolute;inset:0;opacity:0;transform:translateX(calc(var(--dx,0px)*.25)) scale(1.02);transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1)}
+.promo .prs.on{opacity:1;transform:translateX(var(--dx,0px)) scale(1)}
+.promo .prs img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:30% 50%}
+.promo .prs.on img{animation:prKB 7s ease-out both}
+.promo.paused .prs.on img{animation-play-state:paused}
+@keyframes prKB{from{transform:scale(1)}to{transform:scale(1.06)}}
+.promo .prshade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,rgba(1,23,27,.55) 62%,rgba(1,23,27,.78));pointer-events:none}
+.promo .prtx{position:absolute;top:0;bottom:0;right:0;width:46%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1cqw;padding:0 2.5cqw;text-align:center;color:#fffdf8;pointer-events:none}
+.promo .prtx>*{animation:prIn .6s cubic-bezier(.2,.8,.2,1) both}.promo .prtx>*:nth-child(2){animation-delay:.06s}.promo .prtx>*:nth-child(3){animation-delay:.12s}.promo .prtx>*:nth-child(4),.promo .prtx>*:nth-child(5){animation-delay:.18s}
+@keyframes prIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.prchip{display:inline-flex;align-items:center;gap:4px;font-size:max(10px,2.7cqw);font-weight:800;color:#ffbc56;letter-spacing:.01em}
+.promo .prtt{font-size:min(10.5cqw,46px);line-height:.95;font-weight:900;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.45);font-family:"Montserrat","Segoe UI",system-ui,sans-serif}
+.promo .prsb{font-size:max(9.5px,2.5cqw);opacity:.9;line-height:1.3}
+.prcta{display:inline-flex;align-items:center;gap:6px;margin-top:.6cqw;padding:max(5px,1.4cqw) max(10px,3.2cqw);border-radius:99px;background:#ffbc56;color:#011e24;font-weight:900;font-size:max(10.5px,2.8cqw);box-shadow:0 6px 18px -6px rgba(255,188,86,.7)}
+.prcta b{font-size:1.2em;line-height:1}.prcta.win{background:linear-gradient(90deg,#ffd36e,#ffbc56)}.prcta.off{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.prmini{display:block;width:72%;height:max(5px,1.3cqw);border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:.6cqw}.prmini i{display:block;height:100%;background:linear-gradient(90deg,#19b3a4,#ffbc56);border-radius:9px}
+.prpts{font-size:max(10px,2.5cqw);font-weight:800;color:#ffbc56}
+.promo .prpp{position:absolute;left:8px;bottom:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.38);color:#fff;font-size:10px;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;z-index:2}
+.prdots{display:flex;justify-content:center;gap:6px;margin-top:9px}
+.prdots button{width:7px;height:7px;padding:0;border:0;border-radius:6px;background:color-mix(in srgb,var(--mu) 45%,transparent);overflow:hidden;cursor:pointer;transition:width .35s ease,background .35s}
+.prdots button.on{width:26px;background:color-mix(in srgb,var(--mu) 30%,transparent)}
+.prdots button i{display:block;height:100%;width:0;background:#ffbc56;border-radius:6px}
+.prdots button.on i{animation:prDot linear forwards}
+.promo.paused .prdots button.on i{animation:none;width:100%}
+@keyframes prDot{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.promo .prs,.promo .prs img,.promo .prtx>*{animation:none!important;transition:opacity .2s!important}.prdots button.on i{animation:none;width:100%}}
+/* bottom sheet */
+.bsx{position:fixed;inset:0;z-index:1200;pointer-events:none}
+.bsx .bsb{position:absolute;inset:0;background:rgba(2,8,8,.55);opacity:0;transition:opacity .3s;pointer-events:auto;backdrop-filter:blur(2px)}
+.bsx.in .bsb{opacity:1}
+.bsx .bsp{position:absolute;left:0;right:0;bottom:0;max-width:620px;margin:0 auto;height:76vh;background:var(--cd);color:inherit;border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.9,.2,1),height .35s cubic-bezier(.2,.9,.2,1);pointer-events:auto;display:flex;flex-direction:column;box-shadow:0 -12px 40px rgba(0,0,0,.35)}
+.bsx.in .bsp{transform:none}.bsx .bsp.full{height:94vh}
+.bsh{padding:10px 0 6px;cursor:grab;touch-action:none;display:flex;justify-content:center;flex:0 0 auto}.bsh i{width:42px;height:5px;border-radius:5px;background:color-mix(in srgb,var(--mu) 55%,transparent)}
+.bsc{overflow:auto;padding:0 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.prhero{position:relative;aspect-ratio:5/2;border-radius:18px;background-size:cover;background-position:center left;overflow:hidden;box-shadow:0 10px 26px -12px var(--pg)}
+.prhero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,rgba(1,23,27,.8))}
+.prhx{position:absolute;z-index:1;top:0;bottom:0;right:0;width:48%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;text-align:center}
+.prhx b{font-size:clamp(26px,9vw,44px);font-weight:900;font-family:"Montserrat","Segoe UI",system-ui,sans-serif;line-height:1}
+.prbadge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(255,188,86,.18);color:#ffbc56;border:1px solid rgba(255,188,86,.45)}
+.prtag{font-size:17px;font-weight:800;text-align:center;margin:14px 6px 10px;line-height:1.45}
+.prcdw{text-align:center;margin-bottom:10px}.prcdw small{color:var(--mu)}
+.prcd{display:flex;justify-content:center;gap:8px;margin-top:6px}.prcd span{min-width:52px;padding:6px 4px;border-radius:12px;background:var(--bg);display:flex;flex-direction:column}.prcd b{font-size:20px;font-variant-numeric:tabular-nums}.prcd small{font-size:10.5px;color:var(--mu)}
+.prst{border-radius:16px;padding:12px 14px;margin:6px 0 10px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.prst.go,.prst.win{background:linear-gradient(135deg,color-mix(in srgb,#19b3a4 16%,var(--cd)),var(--cd));border:1px solid color-mix(in srgb,#19b3a4 35%,transparent)}
+.prst.win{background:linear-gradient(135deg,color-mix(in srgb,#ffbc56 22%,var(--cd)),var(--cd));border-color:rgba(255,188,86,.5)}
+.prst small{color:var(--mu);font-size:12.5px;line-height:1.5}.prst1{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.prbar{height:10px;border-radius:8px;background:color-mix(in srgb,var(--mu) 18%,transparent);overflow:hidden}.prbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#19b3a4,#ffbc56);transition:width .8s}
+.warnx{color:#c62828!important}
+.prcta2{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.prgo{background:linear-gradient(90deg,#0f8f86,#19b3a4);border:0;box-shadow:0 10px 24px -10px #19b3a4}
+.prprice{text-align:center;font-size:12px;color:var(--mu);line-height:1.5}
+.pracc{border:1px solid var(--bd);border-radius:14px;margin-bottom:8px;overflow:hidden;background:var(--cd)}
+.pracc summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;font-size:15px}.pracc summary::-webkit-details-marker{display:none}
+.pracc summary b{flex:1}.pracc summary i{font-style:normal;transition:transform .3s;color:var(--mu)}.pracc[open] summary i{transform:rotate(180deg)}
+.pracc .prbody{padding:0 14px 12px;font-size:13.5px;line-height:1.65;animation:prAcc .35s ease}
+@keyframes prAcc{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.prul{padding-inline-start:18px;margin:6px 0}.prul li{margin-bottom:5px}.prnote{color:var(--mu);font-size:12.5px}
+.pacs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.pac{flex:0 0 auto;min-width:130px;text-align:start;border:1.5px solid var(--bd);background:var(--cd);color:inherit;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px;font:inherit;cursor:pointer}.pac.on{border-color:var(--g);background:var(--gl)}.pac small{color:var(--mu);font-size:11.5px}.pac.add{align-items:center;justify-content:center;font-weight:800;color:var(--g2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pasl{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:14px;padding:8px;margin-bottom:8px;background:var(--cd)}.pasl.off{opacity:.5}.pasl.drag{opacity:.4}.pasl img{width:110px;aspect-ratio:5/2;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.pagr{cursor:grab;color:var(--mu);font-weight:900}.pasf{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12.5px;min-width:0}.pasf select{padding:2px 4px;width:auto}.pasf input[type=color]{width:28px;height:22px;padding:0;border:0;background:none;vertical-align:middle}
+.pabt{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pabt .btn{margin:0;padding:6px 8px;min-width:0}
+.sw{position:relative;display:inline-block;width:42px;height:24px;vertical-align:middle;margin-inline-start:auto}.sw input{display:none}.sw span{position:absolute;inset:0;border-radius:20px;background:var(--bd);transition:.2s}.sw span:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+span{background:var(--g)}.sw input:checked+span:after{inset-inline-start:21px}
 </style>
 
 </head>
@@ -1107,6 +1176,12 @@ Object.assign(T.en,{"ptT": "Yomi points", "ptSub": "Every subscribed day = a poi
 Object.assign(T.ar,{"appName": "يومي"});
 Object.assign(T.he,{"appName": "יומי"});
 Object.assign(T.en,{"appName": "Yomi"});
+Object.assign(T.ar,{"prSubShort": "اشترك وابدأ", "prReady": "جاهزة إلك", "prEnded": "انتهت الحملة", "prPause": "إيقاف/تشغيل", "prGiftT": "جائزة المشتركين", "prSubBadge": "مشترك", "prEndsIn": "الحملة بتخلص بعد", "prD": "يوم", "prH": "ساعة", "prM": "دقيقة", "prS": "ثانية", "prNotSub": "لسا مش مشترك", "prNotSubH": "اشترك وكل يوم اشتراك بيعطيك نقطة. لما توصل {p} نقطة بتطلب الجائزة.", "prEndedH": "الحملة انتهت. نقاطك بتضل محفوظة حسب الشروط وبتقدر تبدّلها بهدايا ثانية.", "prIn": "أنت مشارك – بتجمع نقاط", "prWinT": "وصلت للجائزة!", "prWinH": "رصيدك بيكفي – اطلبها هلّق وبتوصلك خلال 14 يوم عمل.", "prLeft": "ضايلك {n} نقطة: تقريباً {d} يوم اشتراك شخصي، أو {f} أصحاب بيشتركوا عن طريقك.", "prSubNow": "اشترك الآن وابدأ تجمع نقاط للجائزة", "prPrice": "₪{m} بالشهر أو ₪{y} بالسنة · الاشتراك ما بيتجدد لحاله – بتجدده إنت بكود جديد.", "prClaim": "اطلب الجائزة", "prMore": "أكمل شروط المشاركة", "prMine": "عرض تفاصيل مشاركتي", "prS1": "تفاصيل الجائزة", "prS2": "شروط المشاركة", "prS3": "كيف تربح الجائزة؟", "prS4": "متى بتوصلك الجائزة؟", "prS5": "حالة مشاركتي", "prS6": "الشروط والأحكام", "prNeed": "بتحتاج {p} نقطة من «نقاط يومي».", "prPlat": "الأجهزة: {x}.", "prDeliver": "بنبعت الكود الرقمي خلال 14 يوم عمل من طلبك، بعد ما نتحقق من أكوادك.", "prRedeemHow": "لما يكمل رصيدك: «اطلب الجائزة» ← اختار الجهاز ← بينبعت طلبك.", "prWhen": "ما في قرعة ولا إعلان فائز: كل مشترك بيوصل {p} نقطة بياخد الجائزة. بتطلبها من التطبيق أول ما يكمل رصيدك، وبتوصلك خلال 14 يوم عمل.", "prUntil": "الحملة الإعلانية لغاية {d}.", "prAll": "كل الهدايا والنقاط", "prFrom": "حملة", "prNoteT": "قرّبت توصل للجائزة 🎮", "prNoteX": "افتح يومي وشوف إذا رصيد نقاطك صار بيكفي لـ GTA VI"});
+Object.assign(T.he,{"prSubShort": "להצטרפות", "prReady": "מחכה לך", "prEnded": "הקמפיין הסתיים", "prPause": "עצירה/הפעלה", "prGiftT": "פרס המנויים", "prSubBadge": "מנוי", "prEndsIn": "הקמפיין מסתיים בעוד", "prD": "ימים", "prH": "שעות", "prM": "דקות", "prS": "שניות", "prNotSub": "עדיין לא מנוי", "prNotSubH": "הצטרפו וכל יום מנוי נותן נקודה. כשמגיעים ל‑{p} נקודות מבקשים את הפרס.", "prEndedH": "הקמפיין הסתיים. הנקודות נשמרות לפי התנאים ואפשר להמיר אותן במתנות אחרות.", "prIn": "את/ה משתתף/ת – צוברים נקודות", "prWinT": "הגעת לפרס!", "prWinH": "יש לך מספיק נקודות – בקשו עכשיו, יגיע תוך 14 ימי עסקים.", "prLeft": "נשארו {n} נקודות: בערך {d} ימי מנוי פרטי, או {f} חברים שמצטרפים דרכך.", "prSubNow": "הצטרפו עכשיו והתחילו לצבור נקודות לפרס", "prPrice": "₪{m} לחודש או ₪{y} לשנה · המנוי לא מתחדש לבד – מחדשים בקוד חדש.", "prClaim": "לקבלת הפרס", "prMore": "להשלמת תנאי ההשתתפות", "prMine": "פרטי ההשתתפות שלי", "prS1": "פרטי הפרס", "prS2": "תנאי השתתפות", "prS3": "איך זוכים בפרס?", "prS4": "מתי מקבלים את הפרס?", "prS5": "מצב ההשתתפות שלי", "prS6": "תנאים והגבלות", "prNeed": "צריך {p} נקודות מ«נקודות יומי».", "prPlat": "קונסולות: {x}.", "prDeliver": "הקוד הדיגיטלי נשלח תוך 14 ימי עסקים מהבקשה, אחרי בדיקת הקודים.", "prRedeemHow": "כשהיתרה מספיקה: «לקבלת הפרס» ← בחירת קונסולה ← הבקשה נשלחת.", "prWhen": "אין הגרלה ואין הכרזת זוכה: כל מנוי שמגיע ל‑{p} נקודות מקבל את הפרס. מבקשים באפליקציה ברגע שהיתרה מספיקה, ומקבלים תוך 14 ימי עסקים.", "prUntil": "הקמפיין הפרסומי עד {d}.", "prAll": "כל המתנות והנקודות", "prFrom": "קמפיין", "prNoteT": "כמעט הגעת לפרס 🎮", "prNoteX": "פתחו את יומי ובדקו אם יש מספיק נקודות ל‑GTA VI"});
+Object.assign(T.en,{"prSubShort": "Join now", "prReady": "Ready for you", "prEnded": "Campaign ended", "prPause": "Pause/play", "prGiftT": "Subscribers' prize", "prSubBadge": "Subscriber", "prEndsIn": "Campaign ends in", "prD": "days", "prH": "hrs", "prM": "min", "prS": "sec", "prNotSub": "Not subscribed yet", "prNotSubH": "Subscribe and every day earns a point. Reach {p} points and claim the prize.", "prEndedH": "The campaign is over. Your points are kept under the terms and can be swapped for other gifts.", "prIn": "You're in – collecting points", "prWinT": "You reached the prize!", "prWinH": "Your balance is enough – claim it now, it arrives within 14 business days.", "prLeft": "{n} points to go: about {d} days of a personal plan, or {f} friends who join through you.", "prSubNow": "Subscribe now and start collecting points for the prize", "prPrice": "₪{m} a month or ₪{y} a year · plans don't renew by themselves – you renew with a new code.", "prClaim": "Claim the prize", "prMore": "Complete the requirements", "prMine": "See my participation", "prS1": "Prize details", "prS2": "How to take part", "prS3": "How do you win it?", "prS4": "When do you get it?", "prS5": "My participation", "prS6": "Terms and conditions", "prNeed": "You need {p} Yomi points.", "prPlat": "Consoles: {x}.", "prDeliver": "The digital code is sent within 14 business days of your request, after your codes are checked.", "prRedeemHow": "When your balance is enough: «Claim the prize» → pick a console → request sent.", "prWhen": "No draw and no winner announcement: every subscriber who reaches {p} points gets the prize. Claim it in the app as soon as your balance is enough; it arrives within 14 business days.", "prUntil": "The ad campaign runs until {d}.", "prAll": "All gifts and points", "prFrom": "Campaign", "prNoteT": "Almost at the prize 🎮", "prNoteX": "Open Yomi and check if your points cover GTA VI"});
+Object.assign(T.ar,{"prAdmT": "الحملات"});
+Object.assign(T.he,{"prAdmT": "קמפיינים"});
+Object.assign(T.en,{"prAdmT": "Campaigns"});
 const KEY="mishmar_worker_clock_v1";
 const DEF_RIGHTS={mode:"legal",reg:8,nightReg:7,ot1h:2,ot1:125,ot2:150,fri:100,sat:150,hol:150,holOn:true,brk:0,dayRate:350};
 let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.recs)return d}catch(e){}return{recs:[],places:[],s:{}}})();
@@ -2570,7 +2645,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="70";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="71";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -2969,7 +3044,7 @@ function licCodeForm(){modal(`<h2>🔑 ${t("licEnter")}</h2><div class="hint" st
  setTimeout(async()=>{try{const c=await navigator.clipboard.readText();if(licParse(c)&&$("#licC")&&!$("#licC").value)$("#licC").value=licParse(c).code}catch(e){}},200)}
 function licAsk(kind){const a=D.acc||{};let msg;
  if(kind==="c")msg=`${t("waCoMsg")}\n${t("coName")}: ${D.s.employer||""}\n${t("coWorkers")}: \n${t("accId")}: ${a.id||""}\n${D.s.name||""} ${a.phone?phoneLocal(a.phone):""}`;
- else msg=`${t("waMeMsg").replace("{p}",PRICE.p.toFixed(2)).replace("{y}",PRICE.py)}\n${t("accId")}: ${a.id||""}\n${D.s.name||""} ${a.phone?phoneLocal(a.phone):""}${D.s.ref?"\n"+t("invBy")+": "+D.s.ref:""}`;
+ else msg=`${t("waMeMsg").replace("{p}",PRICE.p.toFixed(2)).replace("{y}",PRICE.py)}\n${t("accId")}: ${a.id||""}\n${D.s.name||""} ${a.phone?phoneLocal(a.phone):""}${D.s.ref?"\n"+t("invBy")+": "+D.s.ref:""}${(()=>{try{const c=localStorage.getItem("yPromoSrc");return c?"\n📣 "+t("prFrom")+": "+c:""}catch(e){return ""}})()}`;
  openExt("https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(msg))}
 async function licBit(amt){await copyTxt(BIT_PHONE);toast(t("licBitCopied").replace("{a}",amt),4500);try{if(window.AndroidApp&&AndroidApp.openApp){AndroidApp.openApp(BIT_PKG);return}}catch(e){}}
 function plansHTML(){const P=plan();
@@ -3354,6 +3429,108 @@ function ptsSend(k){const r=RWD.find(x=>x.k===k),P=ptsNow(),a=D.acc||{};if(!r||P
 function ptsTerms(){modal(`<h2>🏆 ${t("ptT")}</h2><ol class="rwt">${[1,2,3,4,5,6,7,8].map(i=>`<li>${t("ptR"+i).replace("{n}",PT_REF).replace("{g}",PT_GAP)}</li>`).join("")}</ol>
  <div class="hint">${t("rwOrg")}</div><button class="btn w" onclick="closeM()">${t("close")}</button>`)}
 setTimeout(rwCheck,900);
+
+/* ================== v71: Premium rewards carousel + prize sheet (driven by promo/campaigns.json, managed from the admin panel) ================== */
+const PROMO_DEF={"v":1,"updated":"2026-12-13","campaigns":[{"id":"gta6","on":true,"prize":"g","from":"2026-12-01","to":"","aud":"all","slides":[{"img":"promo/01-coast.webp","dur":5,"on":true,"glow":"#e0553a"},{"img":"promo/02-flamingo.webp","dur":5,"on":true,"glow":"#ef6f8f"},{"img":"promo/03-speedboat.webp","dur":5,"on":true,"glow":"#19b3a4"},{"img":"promo/04-midnight.webp","dur":5,"on":true,"glow":"#8b4dd6"},{"img":"promo/05-gift.webp","dur":5,"on":true,"glow":"#f0b23c"}],"txt":{"ar":{"chip":"هدية المشتركين","title":"GTA VI","sub":"اجمع 1500 نقطة وخذها هدية","tag":"اشتراكك ممكن يكون بداية مغامرتك القادمة!"},"he":{"chip":"מתנת המנויים","title":"GTA VI","sub":"צברו 1500 נקודות וקבלו במתנה","tag":"המנוי שלך יכול להיות תחילת ההרפתקה הבאה!"},"en":{"chip":"Subscribers' gift","title":"GTA VI","sub":"Collect 1500 points and get it free","tag":"Your subscription could be the start of your next adventure!"}}}]};
+const PROMO_LOCAL=PROMO_DEF.campaigns[0].slides.map(s=>s.img);
+let PR=null,_prI=0,_prT=null,_prPause=false,_prIO=null,_prCd=null;
+const prRM=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+function promoData(){if(PR)return PR;try{const c=JSON.parse(localStorage.getItem("yPromo")||"null");if(c&&c.d&&Array.isArray(c.d.campaigns))PR=c.d}catch(e){}return PR||PROMO_DEF}
+async function promoFetch(force){try{const c=JSON.parse(localStorage.getItem("yPromo")||"null");if(!force&&c&&Date.now()-c.at<30*60e3)return;
+ const r=await fetch(BASE+"promo/campaigns.json?t="+Math.floor(Date.now()/6e5),{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(!d||!Array.isArray(d.campaigns))return;
+ const old=JSON.stringify(promoData());localStorage.setItem("yPromo",JSON.stringify({at:Date.now(),d}));PR=d;if(old!==JSON.stringify(d)&&view==="home")render()}catch(e){}}
+function prImg(p){p=String(p||"");if(/^(https?:|data:|blob:)/.test(p))return p;return PROMO_LOCAL.includes(p)?p:BASE+p}
+const prDay=n=>_dS(_dU(today0())+n*864e5);
+function prCamps(d){d=d||promoData();const t0=today0(),live=licLive();
+ return(d.campaigns||[]).filter(c=>c.on!==false&&(!c.from||c.from<=t0)&&(!c.to||c.to>=prDay(-7))&&(c.aud!=="sub"||live)&&(c.aud!=="free"||!live)&&(c.slides||[]).some(s=>s.on!==false))}
+function prSlides(d){const o=[];prCamps(d).forEach(c=>(c.slides||[]).filter(s=>s.on!==false).forEach(s=>o.push({c,s})));return o}
+function prTxt(c,k){const T0=c.txt||{};return((T0[L]||{})[k])||((T0.ar||{})[k])||""}
+function prRew(c){return RWD.find(r=>r.k===c.prize)||RWD[RWD.length-1]}
+/* the user's real state for a campaign – from the signed subscription and the points system, nothing invented */
+function prState(c){const R=prRew(c),live=licLive(),P=ptsNow(),ended=!!(c.to&&c.to<today0());
+ const k=ended?"end":!live?"free":P.bal>=R.p?"win":"go";return{R,live,P,ended,k,need:Math.max(0,R.p-P.bal),pct:Math.min(100,Math.round(P.bal/R.p*100))}}
+function prStat(id,k){try{const S=JSON.parse(localStorage.getItem("yPromoSt")||"{}"),x=S[id]||(S[id]={v:0,c:0,s:0,vd:""});
+ if(k==="v"){const d=today0();if(x.vd===d)return;x.vd=d}x[k]=(x[k]||0)+1;localStorage.setItem("yPromoSt",JSON.stringify(S))}catch(e){}}
+function prCtaMini(st){if(st.k==="end")return `<span class="prcta off">${t("prEnded")}</span>`;
+ if(st.k==="free")return `<span class="prcta">${t("prSubShort")} <b>‹</b></span>`;
+ if(st.k==="win")return `<span class="prcta win">🎉 ${t("prReady")}</span>`;
+ return `<span class="prmini"><i style="width:${st.pct}%"></i></span><span class="prpts ltr">${st.P.bal} / ${st.R.p}</span>`}
+function prOverlay(x){const st=prState(x.c);return `<span class="prchip">🏆 ${esc(prTxt(x.c,"chip"))}</span><b class="prtt" dir="auto">${esc(prTxt(x.c,"title"))}</b><small class="prsb">${esc(prTxt(x.c,"sub"))}</small>${prCtaMini(st)}`}
+function promoBlock(d,preview){if(!preview&&(ADMIN_MODE||SHARED||!D.s.name))return "";const S=prSlides(d);if(!S.length)return "";
+ if(_prI>=S.length)_prI=0;const x=S[_prI];if(!preview)prStat(x.c.id,"v");
+ return `<section class="promo${preview?" pv":""}" id="${preview?"promoPv":"promo"}" style="--pg:${x.s.glow||"#19b3a4"}" aria-roledescription="carousel">
+ <div class="prglow"></div>
+ <div class="prv">${S.map((y,i)=>`<div class="prs ${i===_prI?"on":""}" data-i="${i}"><img ${i===0?'fetchpriority="high"':'loading="lazy"'} decoding="async" src="${esc(prImg(y.s.img))}" alt="" draggable="false" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=BASE+'${esc(y.s.img)}'}"></div>`).join("")}
+  <div class="prshade"></div>
+  <div class="prtx">${prOverlay(x)}</div>
+  ${S.length>1?`<button class="prpp" onclick="event.stopPropagation();prToggle()" aria-label="${t("prPause")}">${_prPause?"▶":"❚❚"}</button>`:""}
+ </div>
+ ${S.length>1?`<div class="prdots">${S.map((y,i)=>`<button class="${i===_prI?"on":""}" onclick="prGo(${i})" aria-label="${i+1}"><i style="animation-duration:${(+y.s.dur||5)}s"></i></button>`).join("")}</div>`:""}
+ </section>`}
+function prEl(){return document.getElementById("promo")||document.getElementById("promoPv")}
+function prGo(i,dir){const el=prEl();if(!el)return;const S=prSlides(el.id==="promoPv"?window._prDraft:null);if(!S.length)return;_prI=(i+S.length)%S.length;const x=S[_prI];
+ el.querySelectorAll(".prs").forEach((s,j)=>{s.classList.toggle("on",j===_prI);s.classList.toggle("bk",dir<0&&j===_prI)});
+ el.querySelectorAll(".prdots button").forEach((b,j)=>{b.classList.toggle("on",j===_prI)});el.style.setProperty("--pg",x.s.glow||"#19b3a4");
+ const tx=el.querySelector(".prtx");if(tx)tx.innerHTML=prOverlay(x);prPlay()}
+function prPlay(){clearTimeout(_prT);_prT=null;const el=prEl();if(!el)return;el.classList.toggle("paused",_prPause||prRM());if(_prPause||prRM()||document.hidden)return;
+ const S=prSlides(el.id==="promoPv"?window._prDraft:null);if(S.length<2)return;_prT=setTimeout(()=>{if(!prEl())return;prGo(_prI+1,1)},(+((S[_prI]||{}).s||{}).dur||5)*1000)}
+function prStop(){clearTimeout(_prT);_prT=null}
+function prToggle(){_prPause=!_prPause;const b=prEl()&&prEl().querySelector(".prpp");if(b)b.textContent=_prPause?"▶":"❚❚";prPlay()}
+function prMount(){const el=prEl();if(!el)return prStop();const v=el.querySelector(".prv");let x0=null,y0=0,mv=false;
+ v.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;mv=false};
+ v.onpointermove=e=>{if(x0===null)return;const dx=e.clientX-x0;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-y0))mv=true;if(mv)v.style.setProperty("--dx",dx+"px")};
+ v.onpointerup=v.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;v.style.removeProperty("--dx");x0=null;
+  if(mv&&Math.abs(dx)>40){const rtl=document.documentElement.dir==="rtl";prGo(_prI+((dx<0)!==rtl?1:-1),dx<0?1:-1);return}
+  if(!mv&&!e.target.closest(".prpp")&&e.type==="pointerup")prOpen()};
+ if(_prIO)_prIO.disconnect();if(window.IntersectionObserver){_prIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)prPlay();else prStop()})},{threshold:.3});_prIO.observe(el)}
+ prPlay()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)prStop();else if(prEl())prPlay()});
+
+/* ---------- bottom sheet ---------- */
+function bsClose(){const el=document.querySelector(".bsx");if(!el)return;clearInterval(_prCd);el.classList.remove("in");setTimeout(()=>el.remove(),320)}
+function prCountdown(to){const e=new Date(to+"T23:59:59").getTime()-Date.now();if(e<=0)return "";const d=Math.floor(e/864e5),h=Math.floor(e%864e5/36e5),m=Math.floor(e%36e5/6e4),s=Math.floor(e%6e4/1e3);
+ return `<div class="prcd ltr">${[[d,t("prD")],[h,t("prH")],[m,t("prM")],[s,t("prS")]].map(([v,l])=>`<span><b>${String(v).padStart(2,"0")}</b><small>${l}</small></span>`).join("")}</div>`}
+function prSec(ic,title,body,open){return `<details class="pracc"${open?" open":""}><summary><span>${ic}</span><b>${title}</b><i>⌄</i></summary><div class="prbody">${body}</div></details>`}
+function prOpen(i){const S=prSlides();const x=S[i==null?_prI:i]||S[0];if(!x)return;const c=x.c,st=prState(c),R=st.R,P=st.P;prStat(c.id,"c");
+ const li=a=>`<ul class="prul">${a.map(s=>`<li>${s}</li>`).join("")}</ul>`;
+ const days=st.need;/* one point per paid personal day */
+ const mine=st.k==="free"?`<div class="prst free"><b>${t("prNotSub")}</b><small>${t("prNotSubH").replace("{p}",R.p)}</small></div>`
+  :st.k==="end"?`<div class="prst end"><b>${t("prEnded")}</b><small>${t("prEndedH")}</small></div>`
+  :`<div class="prst ${st.k}"><div class="prst1"><span>${st.k==="win"?"🎉 "+t("prWinT"):"✅ "+t("prIn")}</span><b class="ltr">${P.bal} / ${R.p}</b></div>
+    <div class="prbar"><i style="width:${st.pct}%"></i></div>
+    <small>${st.k==="win"?t("prWinH"):t("prLeft").replace("{n}",st.need).replace("{d}",days).replace("{f}",Math.ceil(st.need/PT_REF))}</small>
+    ${P.lapsed?`<small class="warnx">⚠ ${t("ptLapsed")}</small>`:""}</div>`;
+ const cta=st.k==="free"?`<button class="btn w prgo" onclick="prSub('${c.id}')">⭐ ${t("prSubNow")}</button><div class="prprice">${t("prPrice").replace("{m}",PRICE.p.toFixed(2)).replace("{y}",PRICE.py)}</div>`
+  :st.k==="win"?`<button class="btn w prgo" onclick="bsClose();ptsRedeem('${R.k}')">${R.ic} ${t("prClaim")}</button>`
+  :st.k==="end"?`<button class="btn sec w" onclick="bsClose();ptsOpen()">🏆 ${t("ptSee")}</button>`
+  :`<button class="btn w prgo" onclick="bsClose();ptsOpen()">🚀 ${t("prMore")}</button><button class="btn sec w" onclick="document.getElementById('prMine').open=true;document.getElementById('prMine').scrollIntoView({behavior:'smooth',block:'center'})">⭐ ${t("prMine")}</button>`;
+ const el=document.createElement("div");el.className="bsx";
+ el.innerHTML=`<div class="bsb"></div><div class="bsp" role="dialog" aria-modal="true"><div class="bsh"><i></i></div><div class="bsc">
+  <div class="prhero" style="background-image:url('${esc(prImg(x.s.img))}');--pg:${x.s.glow||"#19b3a4"}"><div class="prhx"><span class="prchip">🏆 ${t("prGiftT")}</span><b dir="auto">${esc(prTxt(c,"title"))}</b>${st.live?`<span class="prbadge">⭐ ${t("prSubBadge")}</span>`:""}</div></div>
+  <p class="prtag">${esc(prTxt(c,"tag"))}</p>
+  ${c.to&&!st.ended?`<div class="prcdw"><small>${t("prEndsIn")}</small><div id="prCd">${prCountdown(c.to)}</div></div>`:""}
+  ${mine}
+  <div class="prcta2">${cta}</div>
+  ${prSec("🎁",t("prS1"),`<p><b>${t("rw_"+R.k)}</b> – ${t("rwd_"+R.k)}.</p>${li([t("prNeed").replace("{p}",R.p),R.k==="g"?t("prPlat").replace("{x}",RW_PLAT.join(" / ")):"",t("prDeliver")].filter(Boolean))}`,true)}
+  ${prSec("📋",t("prS2"),li([t("ptR1"),t("ptR2").replace("{n}",PT_REF),t("ptR5"),t("ptR6").replace("{g}",PT_GAP)]))}
+  ${prSec("🎮",t("prS3"),li([t("ptE1"),t("ptE2"),t("ptE3").replace("{n}",PT_REF),t("prRedeemHow")])+`<p class="prnote">${t("ptR4")}</p>`)}
+  ${prSec("📅",t("prS4"),`<p>${t("prWhen").replace("{p}",R.p)}</p>${c.to?`<p>${t("prUntil").replace("{d}",fmtD(c.to))}</p>`:""}`)}
+  <details class="pracc" id="prMine"${st.live?" open":""}><summary><span>⭐</span><b>${t("prS5")}</b><i>⌄</i></summary><div class="prbody">${mine}</div></details>
+  ${prSec("📜",t("prS6"),`<ol class="rwt">${[1,2,3,4,5,6,7,8].map(i=>`<li>${t("ptR"+i).replace("{n}",PT_REF).replace("{g}",PT_GAP)}</li>`).join("")}</ol><p class="prnote">${t("rwOrg")}</p>`)}
+  <button class="lnk" style="display:block;margin:10px auto 4px" onclick="bsClose();ptsOpen()">${t("prAll")} ‹</button>
+ </div></div>`;
+ document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add("in"));vib(12);
+ el.querySelector(".bsb").onclick=bsClose;
+ if(c.to&&!st.ended){clearInterval(_prCd);_prCd=setInterval(()=>{const b=document.getElementById("prCd");if(!b)return clearInterval(_prCd);b.innerHTML=prCountdown(c.to)},1000)}
+ if(st.k==="win"){const k="yPrWin_"+c.id+"_"+((D.s.rdm||[]).length);if(!localStorage.getItem(k)){localStorage.setItem(k,"1");setTimeout(confetti,350)}}
+ /* drag the handle: up = full height, down = close */
+ const p=el.querySelector(".bsp"),h=el.querySelector(".bsh");let y0=null,dy=0;
+ h.onpointerdown=e=>{y0=e.clientY;dy=0;p.style.transition="none";h.setPointerCapture(e.pointerId)};
+ h.onpointermove=e=>{if(y0===null)return;dy=e.clientY-y0;p.style.transform=`translateY(${Math.max(dy,-40)}px)`};
+ h.onpointerup=h.onpointercancel=()=>{if(y0===null)return;y0=null;p.style.transition="";p.style.transform="";if(dy>110)bsClose();else if(dy<-30)p.classList.add("full");else if(dy>30&&p.classList.contains("full"))p.classList.remove("full")};
+ h.onclick=()=>p.classList.toggle("full")}
+function prSub(id){try{localStorage.setItem("yPromoSrc",id)}catch(e){}prStat(id,"s");bsClose();setTimeout(paywall,330)}
+setTimeout(()=>promoFetch(),1500);
 /* ================== AUDIT LOG ================== */
 function audSnap(r){if(!r)return null;const o={s:r.start,e:r.end||null,k:kindOf(r),b:kindOf(r)==="work"?Math.round(brMs(r,r.end||r.start)/60000):0,n:r.note||""};if(r.place)o.p=r.place;if(r.dayPay!=null)o.w=r.dayPay;return o}
 function audLog(act,id,b,a){D.audit=D.audit||[];D.audit.push({ts:Date.now(),act,id,b,a});if(D.audit.length>500)D.audit=D.audit.slice(-500)}
@@ -3416,6 +3593,7 @@ function nativeNotes(){const N=[],now=Date.now();
  const a=weekCalc(0);for(let i=0;i<4;i++){const d=new Date(sat);d.setDate(d.getDate()+7*i);N.push({id:10+i,at:d.getTime(),title:t("wsNoteT"),text:i===0&&a.tot?t("wsNoteTx").replace("{h}",fH(a.tot)).replace("{d}",a.days):t("wsNoteGen")})}
  const ac=active();if(ac){const at=ac.start+(typicalMin(ac)+40)*6e4;if(at>now)N.push({id:60,at,title:t("ntEndT"),text:t("ntEndX").replace("{h}",fH(typicalMin(ac)))})}
  if(!D.s.lastBk||now-D.s.lastBk>6*864e5){const f=new Date();f.setDate(f.getDate()+((5-f.getDay()+7)%7||7));f.setHours(12,0,0,0);N.push({id:61,at:f.getTime(),title:t("ntBkT"),text:t("ntBkX")})}
+ try{if(licLive()){const P2=ptsNow(),g2=RWD[RWD.length-1],nd=g2.p-P2.bal;if(nd>0&&nd<=120){const at=new Date();at.setDate(at.getDate()+nd);at.setHours(10,0,0,0);N.push({id:63,at:at.getTime(),title:t("prNoteT"),text:t("prNoteX")})}}}catch(e){}
  try{const R2=rightsCalc();if(R2.months>=11){const n2=new Date(),j=new Date(n2.getFullYear(),5,20,10,0);if(j.getTime()<=now)j.setFullYear(j.getFullYear()+1);N.push({id:62,at:j.getTime(),title:t("ntHavT"),text:t("ntHavX")})}}catch(e){}
  return N}
 /* ================== MONTHLY CHART ================== */
@@ -3497,9 +3675,10 @@ function render(){
  if(SHARED){$("#tabs").innerHTML="";$("#hG").style.display="none";return vShared()}$("#hG").style.display=D.s.name?"":"none";
  if(ADMIN_MODE){$("#hG").style.display="none";$("#hS").textContent="🖥 "+t("admPanel");
   if(D.s.adminPin&&adminUntil<Date.now()){$("#tabs").innerHTML="";$("#main").innerHTML=`<div class="card empty">🔐 ${t("admT")}</div>`;if(!window._admAsk){window._admAsk=1;requireAdmin().then(ok=>{window._admAsk=0;if(ok)render();else location.href="index.html"})}return}
-  if(!["team","adminHome"].includes(view))view="adminHome";
-  $("#tabs").innerHTML=[["adminHome","🖥","admPanel"],["team","👥","team"]].map(([k,i,l])=>`<button class="${view===k?"on":""}" onclick="go('${k}')"><b>${i}</b>${t(l)}</button>`).join("");
-  return ({team:()=>adminView("vTeam"),adminHome:()=>adminView("vAdminHome")})[view]()}
+  if(/[?&]owner=1/.test(location.search))try{localStorage.setItem("yOwner","1")}catch(e){}const OWN=localStorage.getItem("yOwner")==="1";
+  if(!["team","adminHome"].concat(OWN?["promoAdm"]:[]).includes(view))view="adminHome";
+  $("#tabs").innerHTML=[["adminHome","🖥","admPanel"],["team","👥","team"]].concat(OWN?[["promoAdm","📣","prAdmT"]]:[]).map(([k,i,l])=>`<button class="${view===k?"on":""}" onclick="go('${k}')"><b>${i}</b>${t(l)}</button>`).join("");
+  return ({team:()=>adminView("vTeam"),adminHome:()=>adminView("vAdminHome"),promoAdm:()=>adminView("vPromoAdm")})[view]()}
  if(!D.s.name){$("#tabs").innerHTML="";return vWelcome()}
  if(locked){$("#tabs").innerHTML="";return vLock()}
  _mm={};const FG=["fin","bank","money","statement","income","team"];
@@ -3508,8 +3687,9 @@ function render(){
  ({home:vHome,records:vRecords,map:vMap,statement:vStatement,idTab:vId,settings:vSettings,log:vLog,search:vSearch,team:()=>adminView("vTeam"),adminHome:()=>adminView("vAdminHome"),income:vIncome,money:vMoney,fin:vMyMoney,bank:vBank})[view]();if(["fin","bank","money","statement"].includes(view))$("#main").insertAdjacentHTML("afterbegin",finSeg());if(view==="idTab")bindW2();if(view==="settings")bindModeSw();
  if(view==="records")bindSwipe(".rec[data-id]",el=>["rec",el.dataset.id]);if(view==="bank")bindSwipe(".brow[data-tx]",el=>["tx",el.dataset.tx]);
  if(!accOk())setTimeout(accountGate,500);
+ if(view==="home")setTimeout(prMount,0);else prStop();
 }
-function go(v){if(view==="map"&&v!=="map"&&ML){try{ML.remove()}catch(e){}ML=null;mlMe=null}view=v;render();scrollTo(0,0)}
+function go(v){if(view==="map"&&v!=="map"&&ML){try{ML.remove()}catch(e){}ML=null;mlMe=null}prStop();view=v;render();scrollTo(0,0)}
 function typeTag(r,noFx){const k=kindOf(r);if(k!=="work")return `<span class="tag ${k[0]}">${t(k)}</span>`;const ty=typeOf(r);return `<span class="tag ${ty}">${t(ty)}</span>${r.end&&!noFx&&isFixedRec(r)?`<span class="tag fx">📌 ${t("fixTag")}</span>`:""}`}
 function locLine(r,which){const l=r[which];
  if(r.locating===(which==="sLoc"?"s":"e"))return `<div class="pl">📍 <div class="m">${t("locating")}</div></div>`;
@@ -3538,7 +3718,7 @@ function vHome(){
  else if(homeTab==="tools")body=` <div class="card"><h2>📶 NFC</h2>${nfcBox()}</div><div class="card"><h2>🧮 ${t("qcalc")}</h2><div class="g2"><div class="f"><label>${t("calcFrom")}</label>${tField("qF",D.s.qF||"08:00")}</div><div class="f"><label>${t("calcTo")}</label>${tField("qT",D.s.qT||"16:00")}</div></div>
  <div class="f"><label>☕ ${t("brkMin")}</label><input id="qB" type="number" min="0" step="5" inputmode="numeric" value="0"></div><div class="qres" id="qR"></div></div>`;
  else{const it=feedItems();body=`${wizCard()}${tplBar()}${planCard()}${weekCard()}${it.length?it.slice(0,feedN).map(postHTML).join("")+(it.length>feedN?`<button class="btn sec w" onclick="feedN+=25;render()">${t("feedMore")}</button>`:""):`<div class="card empty">${t("feedEmpty")}</div>`}`}
- $("#main").innerHTML=`${homeAlerts()}${profHead()}${goalCard()}${status}<div class="htabs ${isSimple()?"hid":""}">${[["feed","news","hFeed"],["stats","chart","hStats"],["tools","tools","hTools"]].map(([k,i,l])=>`<button class="${homeTab===k?"on":""}" onclick="homeTab='${k}';render()">${IC(i,homeTab===k?"act":"")} ${t(l)}</button>`).join("")}</div>${body}`;
+ $("#main").innerHTML=`${promoBlock()}${homeAlerts()}${profHead()}${goalCard()}${status}<div class="htabs ${isSimple()?"hid":""}">${[["feed","news","hFeed"],["stats","chart","hStats"],["tools","tools","hTools"]].map(([k,i,l])=>`<button class="${homeTab===k?"on":""}" onclick="homeTab='${k}';render()">${IC(i,homeTab===k?"act":"")} ${t(l)}</button>`).join("")}</div>${body}`;
  if(homeTab==="tools")bindQ();setTimeout(badgeCheck,700);
 }
 function bindQ(){const run=()=>{const f=$("#qF").value,to=$("#qT").value,br=Math.max(0,+$("#qB").value||0);if(!f||!to){$("#qR").innerHTML="—";return}
