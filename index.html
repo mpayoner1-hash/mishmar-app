@@ -920,6 +920,12 @@ html.simple .hls,html.simple .pacts .btn.ib:not(:first-child),.htabs.hid{display
 .pxr b{white-space:nowrap}.pxr.ex{color:#8a5600;background:#fff8ec}.pxr.tot{background:var(--gl);color:var(--g2);font-weight:800;font-size:16px}
 .pxm{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:14px}
 html.dark .pxr.ex{background:#2a2112;color:#f0c27a}
+/* v61 daily shifts apart */
+.pfx{display:block;font-style:normal;font-size:11px;font-weight:800;color:#8a5600;white-space:nowrap}
+.tot .pfx{color:#ffe3b0;font-size:11.5px}
+.wks .fxc{background:#fff3df;color:#8a5600}
+.rec.sl .h b.dly{color:#8a5600;font-size:14px}
+html.dark .pfx{color:#f0c27a}html.dark .wks .fxc{background:#2a2112;color:#f0c27a}html.dark .rec.sl .h b.dly{color:#f0c27a}
 </style>
 </head>
 <body>
@@ -976,6 +982,9 @@ Object.assign(T.ar,{siteL:"موقع التطبيق"});Object.assign(T.he,{siteL:
 Object.assign(T.ar,{"pxT": "من وين إجا المبلغ", "pxRound": "تقريب", "pxFlat": "وضع «بدون תלוש»: كل ساعة بنفس السعر بدون زيادات.", "pxLegal": "وضع «قانوني»: بعد 8 ساعات (7 بالليل) بنفس اليوم الساعات بتنحسب {a}%، وبعد ساعتين كمان {b}%، والجمعة والسبت والأعياد بزيادة حسب الإعدادات.", "pxMode": "طريقة الحساب", "pxChange": "غيّر"});
 Object.assign(T.he,{"pxT": "מאיפה הגיע הסכום", "pxRound": "עיגול", "pxFlat": "מצב «בלי תלוש»: כל שעה באותו תעריף בלי תוספות.", "pxLegal": "מצב «חוקי»: אחרי 8 שעות (7 בלילה) באותו יום השעות ב־{a}%, ואחרי עוד שעתיים {b}%, ושישי, שבת וחגים בתוספת לפי ההגדרות.", "pxMode": "שיטת חישוב", "pxChange": "שינוי"});
 Object.assign(T.en,{"pxT": "Where the amount comes from", "pxRound": "Rounding", "pxFlat": "«No payslip» mode: every hour at the same rate, no extras.", "pxLegal": "«Legal» mode: after 8 hours (7 at night) in a day hours count at {a}%, after two more at {b}%, and Friday, Saturday and holidays get the extra set in settings.", "pxMode": "Pay method", "pxChange": "Change"});
+Object.assign(T.ar,{"dlyW": "يومية", "dlyOne": "يومية", "dlyShifts": "ورديات يومية (أجر ثابت)", "hrHours": "ساعات بالساعة"});
+Object.assign(T.he,{"dlyW": "יומיות", "dlyOne": "יומית", "dlyShifts": "משמרות יומיות (שכר קבוע)", "hrHours": "שעות לפי שעה"});
+Object.assign(T.en,{"dlyW": "daily", "dlyOne": "daily", "dlyShifts": "Daily-wage shifts", "hrHours": "Hourly hours"});
 const KEY="mishmar_worker_clock_v1";
 const DEF_RIGHTS={mode:"legal",reg:8,nightReg:7,ot1h:2,ot1:125,ot2:150,fri:100,sat:150,hol:150,holOn:true,brk:0,dayRate:350};
 let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.recs)return d}catch(e){}return{recs:[],places:[],s:{}}})();
@@ -2092,7 +2101,7 @@ function profHead(){const a=active(),m=ym(new Date()),[f,to]=monthRange(m),c=cal
  <div class="pname">${esc(D.s.name)} ${a?`<span class="plive">● ${t("onShift")}</span>`:""}</div>
  <div class="prole">${roleIconSVG(ri.ic,16)} ${esc(ri.lbl)}${D.s.employer?` · ${esc(D.s.employer)}`:""}</div>
  ${D.s.bio?`<div class="pbio">${esc(D.s.bio)}</div>`:""}
- <div class="pstats"><div onclick="go('records')"><b>${sh}</b><small>${t("pShifts")}</small></div><div onclick="go('records')"><b class="ltr">${fH(c.tot)}</b><small>${t("pHours")}</small></div><div onclick="${hasPay()?"payExplain()":"go('statement')"}"><b class="ltr">${hasPay()?money(c.pay).replace(/\.\d\d$/,""):c.days}</b><small>${hasPay()?t("pEarn"):t("totalDays")}</small></div><div onclick="go('records')"><b>${new Set(recsBetween(f,to).filter(r=>kindOf(r)==="work").map(r=>ymd(new Date(r.start)))).size}</b><small>${t("pDays")}</small></div></div>
+ <div class="pstats"><div onclick="go('records')"><b>${sh}</b><small>${t("pShifts")}</small></div><div onclick="go('records')"><b class="ltr">${fH(hrTiers(c).tot)}</b><small>${t("pHours")}${fixN(c)?`<em class="pfx">+ ${fixN(c)} ${t("dlyW")}</em>`:""}</small></div><div onclick="${hasPay()?"payExplain()":"go('statement')"}"><b class="ltr">${hasPay()?money(c.pay).replace(/\.\d\d$/,""):c.days}</b><small>${hasPay()?t("pEarn"):t("totalDays")}</small></div><div onclick="go('records')"><b>${new Set(recsBetween(f,to).filter(r=>kindOf(r)==="work").map(r=>ymd(new Date(r.start)))).size}</b><small>${t("pDays")}</small></div></div>
  <div class="hls">${[["search",t("srT"),"go('search')"],["wallet",t("finT"),"go('fin')"],["doc",t("statement"),"go('statement')"],["cal",t("hlPlan"),"planForm()"],["pin",t("map"),"go('map')"],["clap",t("wrapHl"),"wrapOpen()"],["medal",t("bT"),"badgesSheet()"],["clock",t("logT"),"go('log')"]].map(([i,l,f],n)=>`<button onclick="${f}" style="--n:${n}"><i>${IC(i,"in loop")}</i><span>${esc(l)}</span></button>`).join("")}</div></div>`}
 async function profForm(){const r=await sheetForm("✏️ "+t("pEdit"),`<div style="text-align:center;margin-bottom:8px" onclick="sheetDone('ph')">${avHTML("lg")}<div class="hint" style="margin:4px 0 0">📷 ${t("pPhotoNew")}</div></div>
  <div class="f"><label>${t("name")}</label><input id="pfN" value="${esc(D.s.name)}"></div><div class="f"><label>${t("pBio")}</label><textarea id="pfB" rows="2" maxlength="160" placeholder="${t("pBioH")}">${esc(D.s.bio||"")}</textarea></div>
@@ -2432,7 +2441,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="60";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="61";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -3069,6 +3078,10 @@ function payExplain(m){m=m||ym(new Date());const [f,to]=monthRange(m),c=calc(rec
  <div class="hint">${c.flat?t("pxFlat"):t("pxLegal").replace("{a}",R.ot1).replace("{b}",R.ot2)}</div>
  <div class="pxm"><span>${t("pxMode")}: <b>${D.r.mode==="flat"?t("flat"):D.r.mode==="daily"?t("daily"):t("legal")}</b></span><button class="btn sec sm" onclick="closeM();sxOpen=new Set(['pay']);go('settings')">⚙ ${t("pxChange")}</button></div>
  <button class="btn w" style="margin-top:10px" onclick="closeM()">${t("close")}</button>`)}
+/* ================== v61: daily-wage shifts kept apart from hourly hours ================== */
+/* hours paid by the hour (fixed-wage shifts left out), split by rate tier */
+function hrTiers(c){const q={r:0,o1:0,o2:0,f:0,s:0,h:0,tot:0};Object.keys(c.tq||{}).forEach(id=>{if(c.rfix&&c.rfix[id])return;const x=c.tq[id];for(const k in x)q[k]+=x[k]||0;q.tot+=c.net[id]||0});return q}
+const fixN=c=>(c.fix&&c.fix.n)||0;
 /* ================== AUDIT LOG ================== */
 function audSnap(r){if(!r)return null;const o={s:r.start,e:r.end||null,k:kindOf(r),b:kindOf(r)==="work"?Math.round(brMs(r,r.end||r.start)/60000):0,n:r.note||""};if(r.place)o.p=r.place;if(r.dayPay!=null)o.w=r.dayPay;return o}
 function audLog(act,id,b,a){D.audit=D.audit||[];D.audit.push({ts:Date.now(),act,id,b,a});if(D.audit.length>500)D.audit=D.audit.slice(-500)}
@@ -3274,19 +3287,19 @@ function vRecords(){
  const wkOf=ms=>{const d=new Date(ms);return ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay()))};
  const weeks=[];rs.forEach(r=>{const w=wkOf(r.start),k=ymd(new Date(r.start));let W=weeks[weeks.length-1];if(!W||W.ws!==w)weeks.push(W={ws:w,days:[]});let Dd=W.days[W.days.length-1];if(!Dd||Dd.k!==k)W.days.push(Dd={k,list:[]});Dd.list.push(r)});
  let run=0,runM=0,html="";
- weeks.forEach(W=>{let wp=0,wm=0,wn=0,wd=0;
-  const dayH=W.days.map(Dd=>{const work=Dd.list.filter(r=>kindOf(r)==="work"),dm=work.reduce((a,r)=>a+netOf(r,o),0),dp=o.dayPay[Dd.k]||0,d=new Date(Dd.k+"T12:00");
-   if(work.length){wd++;wn+=work.length}wp+=dp;wm+=dm;run+=dp;runM+=dm;const we=d.getDay()>=5,today=Dd.k===ymd(new Date());
+ weeks.forEach(W=>{let wp=0,wm=0,wn=0,wd=0,wf=0;
+  const dayH=W.days.map(Dd=>{const work=Dd.list.filter(r=>kindOf(r)==="work"),dm=work.filter(r=>!(o.rfix&&o.rfix[r.id])).reduce((a,r)=>a+netOf(r,o),0),dfx=work.filter(r=>o.rfix&&o.rfix[r.id]).length,dp=o.dayPay[Dd.k]||0,d=new Date(Dd.k+"T12:00");
+   if(work.length){wd++;wn+=work.length}wp+=dp;wm+=dm;wf+=dfx;run+=dp;runM+=dm;const we=d.getDay()>=5,today=Dd.k===ymd(new Date());
    return `<div class="dg ${work.length>1?"multi":""}"><div class="dgd ${today?"td":we?"we":""}"><b>${pad(d.getDate())}</b><small>${t("ds")[d.getDay()]}</small></div>
    <div class="dgl">${Dd.list.map(r=>shiftLine(r,o)).join("")}
-   ${work.length>1?`<div class="dgt"><span>∑ ${t("rDay")} · ${work.length} ${t("rSh")}</span><b class="ltr">${fH(dm)}${o.hp?` · ${money(dp)}`:""}</b></div>`:""}
+   ${work.length>1?`<div class="dgt"><span>∑ ${t("rDay")} · ${work.length} ${t("rSh")}</span><b class="ltr">${dm?fH(dm):""}${dm&&dfx?" + ":""}${dfx?`📌 ${dfx} ${t("dlyW")}`:""}${o.hp?` · ${money(dp)}`:""}</b></div>`:""}
    ${o.hp&&dp?`<div class="dgr"><span>${t("rRun")}</span><b class="ltr">${money(run)}</b></div>`:""}</div></div>`}).join("");
   const we_=addDays(W.ws,6);
   html+=`<div class="card wkc"><div class="wkt"><b>${t("weekOf")} <span class="ltr">${W.ws.slice(8)}/${W.ws.slice(5,7)} – ${we_.slice(8)}/${we_.slice(5,7)}</span></b>
-   <div class="wks"><span>📅 ${wd} ${t("rDays")}</span><span>⏱ ${wn} ${t("rSh")}</span><span class="ltr">${fH(wm)}</span>${o.hp?`<span class="pay ltr">${money(wp)}</span>`:""}</div></div>${dayH}
+   <div class="wks"><span>📅 ${wd} ${t("rDays")}</span><span>⏱ ${wn} ${t("rSh")}</span><span class="ltr">⏱ ${fH(wm)}</span>${wf?`<span class="fxc">📌 ${wf} ${t("dlyW")}</span>`:""}${o.hp?`<span class="pay ltr">${money(wp)}</span>`:""}</div></div>${dayH}
    <div class="wkf"><span>${t("rMonthSoFar")}</span><b class="ltr">${fH(runM)}${o.hp?` · ${money(run)}`:""}</b></div></div>`});
  $("#main").innerHTML=`${monthSw()}${dayStripHTML()}
- <div class="tot ${o.hp?"":"two"}"><div><span>${t("totalDays")}</span><b>${o.days}</b></div><div><span>${t("totalHours")}</span><b>${fH(o.tot)}</b></div>${o.hp?`<div><span>${t("totalPay")}</span><b style="font-size:16px">${money(o.pay)}</b></div>`:""}</div>
+ <div class="tot ${o.hp?"":"two"}"><div><span>${t("totalDays")}</span><b>${o.days}</b></div><div><span>${t("hrHours")}</span><b>${fH(hrTiers(o).tot)}</b>${fixN(o)?`<em class="pfx">+ ${fixN(o)} ${t("dlyW")}</em>`:""}</div>${o.hp?`<div><span>${t("totalPay")}</span><b style="font-size:16px">${money(o.pay)}</b></div>`:""}</div>
  ${rs.length?html:`<div class="card"><div class="empty">${t("noRecords")}</div></div>`}
  <div class="card"><div class="acts2"><button class="btn" onclick="recForm()">➕ ${t("addDay")}</button><button class="btn sec" onclick="bulkForm()">📅 ${t("bulk")}</button></div>
  <button class="btn sec w" style="margin-top:8px" onclick="go('log')">🕓 ${t("logT")}${(D.trash||[]).length?` · 🗑 ${D.trash.length}`:""}</button></div>
@@ -3299,7 +3312,7 @@ function shiftLine(r,o){const k=kindOf(r),on=!r.end&&k==="work",pl=k==="work"?(p
  return `<div class="rec sl" data-day="${ymd(new Date(r.start))}" data-id="${r.id}" onclick="recForm('${r.id}')">
  <div class="m">${k==="work"?`<span class="tt">${fT(r.start)} → ${on?"…":fT(r.end)}</span>`:`<b>${t(k)}</b>`}
   <div class="sub">${k==="work"?typeTag(r,true):typeTag(r)}${holTag(r)}${on?`<span class="tag live">${t("inProgress")}</span>`:""}${r.mgrOk?`<span class="tag ok2">✓ ${esc(r.mgrOk.by)}</span>`:r.edited?`<span class="edt" title="${t("edited")}">✎</span>`:""}${br?`<span class="mu">☕ ${br}′</span>`:""}${pl?`<span class="mu pln">📍 ${esc(pl)}</span>`:""}${r.note?`<span class="mu pln">📝 ${esc(r.note)}</span>`:""}</div></div>
- <div class="h">${k==="work"?`<b>${fH(netOf(r,o))}</b>`:""}${k==="work"&&r.end&&o&&o.rpay&&o.rpay[r.id]!=null&&o.hp?`<small class="rp${x&&x.k==="d"?" fx":""}">${money(o.rpay[r.id])}</small>${rate?`<small class="rr">${rate}</small>`:""}`:""}</div></div>`}
+ <div class="h">${k==="work"?(o&&o.rfix&&o.rfix[r.id]&&r.end?`<b class="dly">📌 ${t("dlyOne")}</b><small class="rr">${fH(netOf(r,o))}</small>`:`<b>${fH(netOf(r,o))}</b>`):""}${k==="work"&&r.end&&o&&o.rpay&&o.rpay[r.id]!=null&&o.hp?`<small class="rp${x&&x.k==="d"?" fx":""}">${money(o.rpay[r.id])}</small>${rate?`<small class="rr">${rate}</small>`:""}`:""}</div></div>`}
 function vWelcome(){
  $("#main").innerHTML=`<div class="card" style="margin-top:16px;text-align:center"><img src="${LOGO}" style="width:110px;border-radius:14px"><div class="langs" style="margin-top:14px">${[["ar","عربي"],["he","עברית"],["en","English"]].map(([k,v])=>`<button class="btn sec ${k===L?"on":""}" onclick="setLang('${k}')">${v}</button>`).join("")}</div>
  <h2 style="font-size:22px;justify-content:center">${t("welcome")}</h2><p class="muted">${t("welcomeSub")}</p>
@@ -3637,9 +3650,9 @@ function payLines(c,R,cur){const L2=[],flat=R.mode==="flat";
  L2.push([c.brk?t("brkDed"):t("noBrk"),c.brk?fH(c.brk):"","note"]);return L2}
 function statementHTML(S,shared){const c=S.c,R=S.R,cur=S.cur,code=codeOf(S),flat=R.mode==="flat",wt=c.types.m+c.types.e+c.types.n;
  const tile=(k,v,cls)=>`<div class="tile ${cls||""}"><span>${k}</span><b>${v}</b></div>`;
- let tiles=flat?tile(t("workHours"),fH(c.tot))+tile(t("totalDays"),c.days)+(c.fri||c.sat?tile(t("weekendInfo"),fH(c.fri)+" / "+fH(c.sat),"wide hl"):"")
-  :tile(t("regular"),fH(c.reg))+tile(t("totalHours"),fH(c.tot))+tile(`${t("otL")} ${R.ot1}%`,fH(c.o1))+tile(`${t("otL")} ${R.ot2}%`,fH(c.o2))
-   +tile(`${t("friH")} · ${R.fri}%`,fH(c.fri),c.fri?"hl":"")+tile(`${t("satH")} · ${R.sat}%`,fH(c.sat),c.sat?"hl":"")+(c.hol?tile(`🕎 ${t("holH")} · ${R.hol!=null?R.hol:150}%`,fH(c.hol),"hl"):"");
+ let tiles=flat?tile(t("hrHours"),fH(hrTiers(c).tot))+(fixN(c)?tile("📌 "+t("dlyShifts"),fixN(c)+" · "+fH(c.fix.min)):"")+tile(t("totalDays"),c.days)+(c.fri||c.sat?tile(t("weekendInfo"),fH(c.fri)+" / "+fH(c.sat),"wide hl"):"")
+  :(()=>{const q=hrTiers(c);return tile(t("regular"),fH(q.r))+tile(t("hrHours"),fH(q.tot))+tile(`${t("otL")} ${R.ot1}%`,fH(q.o1))+tile(`${t("otL")} ${R.ot2}%`,fH(q.o2))
+   +tile(`${t("friH")} · ${R.fri}%`,fH(q.f),q.f?"hl":"")+tile(`${t("satH")} · ${R.sat}%`,fH(q.s),q.s?"hl":"")+(q.h?tile(`🕎 ${t("holH")} · ${R.hol!=null?R.hol:150}%`,fH(q.h),"hl"):"")+(fixN(c)?tile("📌 "+t("dlyShifts"),fixN(c)+" · "+fH(c.fix.min),"wide"):"")})();
  tiles+=`<div class="tile wide"><span>${t("shifts")} (${wt})</span><div class="sc"><span class="tag m">☀️ ${t("m")} · ${c.types.m}</span><span class="tag e">🌆 ${t("e")} · ${c.types.e}</span><span class="tag n">🌙 ${t("n")} · ${c.types.n}</span></div></div>`;
  if(c.vac||c.sick)tiles+=`<div class="tile wide"><span>${t("leaveDays")}</span><div class="sc"><span class="tag v">${t("vac")} · ${c.vac}</span><span class="tag s">${t("sick")} · ${c.sick}</span></div></div>`;
  if(c.hp)tiles+=`<div class="tile wide paysum">${payLines(c,R,cur).map(([k,v,cls])=>`<div class="psr ${cls||""}"><i>${k}</i><b>${v}</b></div>`).join("")}</div>`;
