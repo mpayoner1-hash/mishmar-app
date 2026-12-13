@@ -926,6 +926,35 @@ html.dark .pxr.ex{background:#2a2112;color:#f0c27a}
 .wks .fxc{background:#fff3df;color:#8a5600}
 .rec.sl .h b.dly{color:#8a5600;font-size:14px}
 html.dark .pfx{color:#f0c27a}html.dark .wks .fxc{background:#2a2112;color:#f0c27a}html.dark .rec.sl .h b.dly{color:#f0c27a}
+/* ===== v62 map ===== */
+.mapw{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--bd);margin-bottom:10px}
+.map.ml{height:min(64vh,560px);border-radius:0;margin:0}
+.mtop{position:absolute;top:10px;left:10px;right:10px;z-index:3}
+.msearch{display:flex;align-items:center;gap:6px;background:var(--cd);border-radius:16px;padding:2px 10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.msearch input{border:0!important;background:none!important;box-shadow:none!important;min-height:44px;padding:4px;font-size:15px;flex:1}.msearch button{border:0;background:none;color:var(--mu);font-size:15px;cursor:pointer}
+.mres{margin-top:6px;background:var(--cd);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.2)}.mres:empty{display:none}
+.mri{padding:11px 14px;border-bottom:1px solid var(--bd);font-size:14px;cursor:pointer}.mri:last-child{border:0}.mri:active{background:var(--gl)}.mri.mu{color:var(--mu);cursor:default}
+.mctl{position:absolute;inset-inline-end:10px;top:70px;z-index:3;display:flex;flex-direction:column;gap:8px}
+.mctl button{width:44px;height:44px;border-radius:14px;border:0;background:var(--cd);color:var(--ink);font-size:19px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
+.mctl button.on{background:var(--g);color:#fff}.mctl #m3d{font-size:13px}
+.mleg{position:absolute;bottom:30px;inset-inline-end:10px;z-index:3;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--cd) 88%,transparent);padding:6px 10px;border-radius:12px;font-size:11.5px;font-weight:700}
+.mleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}.mleg .lg1{background:#1d7a3e}.mleg .lg2{background:#e08a00}
+.mhint{font-size:12.5px;color:var(--mu);text-align:center;margin:0 0 12px}
+.mpin{display:flex;flex-direction:column;align-items:center;cursor:pointer;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}
+.mpin b{background:#145a2d;color:#fff;font-size:12px;padding:4px 9px;border-radius:10px;white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis;order:1}
+.mpin i{order:2;width:14px;height:14px;background:#145a2d;border:3px solid #fff;border-radius:50%;margin-top:-2px}
+.mpin.tmp b,.mpin.tmp i{background:#2563eb}
+.mme{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 0 rgba(37,99,235,.5);animation:mePulse 2s infinite}
+@keyframes mePulse{70%{box-shadow:0 0 0 14px rgba(37,99,235,0)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
+.mpop .maplibregl-popup-content{border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-family:inherit;color:#111}
+.mpop button{margin-top:6px;border:0;background:#1d7a3e;color:#fff;border-radius:10px;padding:6px;font:inherit;font-weight:700;cursor:pointer}
+.plc2{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--bd);cursor:pointer}.plc2:last-child{border:0}.plc2 i{font-style:normal;font-size:20px}.plc2 .m{flex:1;min-width:0}.plc2 .m b{display:block}.plc2 .m small{color:var(--mu)}.plc2 .chev{color:var(--mu);font-size:20px}
+.mps .mpsh{display:flex;gap:12px;align-items:center}.mps .mpsh i{font-style:normal;font-size:30px}.mps .mpsh b{display:block;font-size:18px}.mps .mpsh small{color:var(--mu)}
+.mpsg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.mpsg>div{background:var(--bg);border-radius:14px;padding:10px;text-align:center}.mpsg b{display:block;font-size:18px}.mpsg small{font-size:11.5px;color:var(--mu)}
+.navb .btn{font-size:14px}
+html.dark .map.ml canvas{filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.95)}
+html.dark .mpop .maplibregl-popup-content{background:#1a221e;color:#e4ece7}
+.maplibregl-ctrl-top-left{top:62px}
 </style>
 </head>
 <body>
@@ -985,6 +1014,9 @@ Object.assign(T.en,{"pxT": "Where the amount comes from", "pxRound": "Rounding",
 Object.assign(T.ar,{"dlyW": "يومية", "dlyOne": "يومية", "dlyShifts": "ورديات يومية (أجر ثابت)", "hrHours": "ساعات بالساعة"});
 Object.assign(T.he,{"dlyW": "יומיות", "dlyOne": "יומית", "dlyShifts": "משמרות יומיות (שכר קבוע)", "hrHours": "שעות לפי שעה"});
 Object.assign(T.en,{"dlyW": "daily", "dlyOne": "daily", "dlyShifts": "Daily-wage shifts", "hrHours": "Hourly hours"});
+Object.assign(T.ar,{"mSearch": "ابحث عن عنوان أو مكان…", "mFit": "بيّن كل الأماكن", "mAdd": "أضف مكان عمل هون", "mLong": "اضغط مطوّل على الخريطة لتضيف مكان عمل · حرّك بإصبعين لتلف وتميل"});
+Object.assign(T.he,{"mSearch": "חיפוש כתובת או מקום…", "mFit": "הצג את כל המקומות", "mAdd": "הוספת מקום עבודה כאן", "mLong": "לחיצה ארוכה על המפה מוסיפה מקום עבודה · שתי אצבעות לסיבוב והטיה"});
+Object.assign(T.en,{"mSearch": "Search an address or place…", "mFit": "Show all places", "mAdd": "Add a workplace here", "mLong": "Long-press the map to add a workplace · two fingers to rotate and tilt"});
 const KEY="mishmar_worker_clock_v1";
 const DEF_RIGHTS={mode:"legal",reg:8,nightReg:7,ot1h:2,ot1:125,ot2:150,fri:100,sat:150,hol:150,holOn:true,brk:0,dayRate:350};
 let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.recs)return d}catch(e){}return{recs:[],places:[],s:{}}})();
@@ -2441,7 +2473,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="61";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="62";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -3082,6 +3114,92 @@ function payExplain(m){m=m||ym(new Date());const [f,to]=monthRange(m),c=calc(rec
 /* hours paid by the hour (fixed-wage shifts left out), split by rate tier */
 function hrTiers(c){const q={r:0,o1:0,o2:0,f:0,s:0,h:0,tot:0};Object.keys(c.tq||{}).forEach(id=>{if(c.rfix&&c.rfix[id])return;const x=c.tq[id];for(const k in x)q[k]+=x[k]||0;q.tot+=c.net[id]||0});return q}
 const fixN=c=>(c.fix&&c.fix.n)||0;
+/* ================== v62: modern map (MapLibre vector map, 3D buildings, local-language labels) ================== */
+const MAP_STYLE=()=>window.MAP_STYLE||"https://tiles.openfreemap.org/styles/liberty";
+let ML=null,mlTried=0,mlPend=null,mlMe=null,ml3d=false;
+function loadCSS(h){return new Promise((res,rej)=>{if(document.querySelector(`link[href="${h}"]`))return res();const l=document.createElement("link");l.rel="stylesheet";l.href=h;l.onload=res;l.onerror=rej;document.head.appendChild(l)})}
+function glOk(){try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}}
+async function mlLib(){if(window.maplibregl)return true;if(mlTried===2||!glOk())return false;mlTried=1;
+ try{await loadCSS("vendor-map/maplibre-gl.css");await loadJS("vendor-map/maplibre-gl.js");try{maplibregl.setRTLTextPlugin("vendor-map/mapbox-gl-rtl-text.js",true)}catch(e){}return true}catch(e){mlTried=2;return false}}
+/* circle of a workplace as a polygon (radius in metres) */
+function circPoly(lat,lng,r){const pts=[],R0=6378137;for(let i=0;i<=64;i++){const a=i/64*2*Math.PI,dx=r*Math.cos(a),dy=r*Math.sin(a);pts.push([lng+dx/(R0*Math.cos(lat*Math.PI/180))*180/Math.PI,lat+dy/R0*180/Math.PI])}return pts}
+function placeStats(p){const [f,to]=monthRange(recMonth),rs=recsBetween(f,to).filter(r=>kindOf(r)==="work"&&r.end&&((r.sLoc&&r.sLoc.placeId===p.id)||placeOf(r)===p.name));return{n:rs.length,m:rs.reduce((a,r)=>a+dur(r),0)}}
+function navLinks(lat,lng){return `<div class="row2 navb"><button class="btn sec" onclick="openExt('https://waze.com/ul?ll=${lat},${lng}&navigate=yes')">🚗 Waze</button><button class="btn sec" onclick="openExt('https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}')">🗺 Google Maps</button></div>`}
+async function vMap(){
+ const [f,to]=monthRange(recMonth),rs=recsBetween(f,to).filter(r=>r.sLoc&&r.sLoc.lat!=null);
+ $("#main").innerHTML=`<div class="mapw"><div id="mapEl" class="map ml"></div>
+ <div class="mtop"><div class="msearch"><span>🔎</span><input id="mQ" placeholder="${t("mSearch")}" autocomplete="off"><button id="mQx" aria-label="clear">✕</button></div><div class="mres" id="mRes"></div></div>
+ <div class="mctl"><button id="mMe" title="${t("myLoc")}">◎</button><button id="mFit" title="${t("mFit")}">⤢</button><button id="m3d">3D</button><button id="mAdd" title="${t("mAdd")}">＋</button></div>
+ <div class="mleg"><span><i class="lg1"></i>${t("places")}</span><span><i class="lg2"></i>${t("records")} · ${monthLabel(recMonth)}</span></div></div>
+ <div class="mhint">👆 ${t("mLong")}</div>
+ <div class="card"><h2>📍 ${t("places")}<span class="muted" style="font-size:13px">${D.places.length}</span></h2>${D.places.length?D.places.map(p=>{const st=placeStats(p);return `<div class="plc2" onclick="mapGo(${p.lat},${p.lng},16.5,'${p.id}')"><i>📍</i><div class="m"><b>${esc(p.name)}</b><small>${p.r||200}m · ${st.n} ${t("rSh")} · <span class="ltr">${fH(st.m)}</span></small></div><span class="chev">›</span></div>`}).join(""):`<div class="hint">${t("noPlaces")}</div>`}</div>`;
+ if(!await mlLib())return mapFallback(rs);
+ const el=$("#mapEl");if(!el)return;try{if(ML){ML.remove();ML=null}}catch(e){}
+ const c0=mapFocus||(active()&&active().sLoc)||D.places[0]||(rs.length&&rs[rs.length-1].sLoc)||{lat:31.7683,lng:35.2137};const z0=mapFocus?16.5:D.places.length||rs.length?14:11;mapFocus=null;
+ let map;try{map=new maplibregl.Map({container:el,style:MAP_STYLE(),center:[c0.lng,c0.lat],zoom:z0,attributionControl:{compact:true},pitch:ml3d?55:0,maxPitch:70,dragRotate:true,cooperativeGestures:false})}catch(e){return mapFallback(rs)}
+ ML=map;map.addControl(new maplibregl.NavigationControl({showZoom:false,visualizePitch:true}),"top-left");map.addControl(new maplibregl.ScaleControl({unit:"metric"}),"bottom-left");
+ let errs=0;map.on("error",()=>{if(++errs===3)toast(t("mapNet"),4000)});
+ map.on("load",()=>{if(ML!==map)return;mlLang(map);mlData(map,rs);if(c0===D.places[0]&&D.places.length>1)mlFit(true)});
+ map.on("styledata",()=>{try{mlLang(map)}catch(e){}});
+ /* long press to add a workplace */
+ let lp=null;const startLP=e=>{clearTimeout(lp);const ll=e.lngLat;lp=setTimeout(()=>{vib(30);mlAddAt(ll.lat,ll.lng)},650)},stopLP=()=>clearTimeout(lp);
+ map.on("touchstart",e=>{if(e.originalEvent.touches.length===1)startLP(e)});map.on("touchend",stopLP);map.on("touchmove",stopLP);map.on("dragstart",stopLP);map.on("contextmenu",e=>mlAddAt(e.lngLat.lat,e.lngLat.lng));
+ $("#mMe").onclick=mlMeGo;$("#mFit").onclick=()=>mlFit();$("#mAdd").onclick=()=>{const c=map.getCenter();mlAddAt(c.lat,c.lng)};
+ const b3=$("#m3d");b3.classList.toggle("on",ml3d);b3.onclick=()=>{ml3d=!ml3d;b3.classList.toggle("on",ml3d);map.easeTo({pitch:ml3d?58:0,bearing:ml3d?-18:0,zoom:ml3d?Math.max(map.getZoom(),16):map.getZoom(),duration:900})};
+ const q=$("#mQ");let qt=null;q.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>mlSearch(q.value),450)};$("#mQx").onclick=()=>{q.value="";$("#mRes").innerHTML=""};
+ if(mlPend){const p0=mlPend;mlPend=null;setTimeout(()=>mlPlace(p0),600)}}
+/* street names in the app's language where the map has them */
+function mlLang(map){const st=map.getStyle();if(!st||!st.layers)return;const want=["coalesce",["get","name:"+L],["get","name:he"],["get","name"]];
+ st.layers.forEach(l=>{if(l.type!=="symbol")return;const tf=map.getLayoutProperty(l.id,"text-field");if(!tf)return;const s2=JSON.stringify(tf);if(s2.includes('"name')&&!s2.includes('"name:'+L+'"'))try{map.setLayoutProperty(l.id,"text-field",want)}catch(e){}})}
+function mlData(map,rs){const places={type:"FeatureCollection",features:D.places.map(p=>({type:"Feature",properties:{id:p.id,name:p.name},geometry:{type:"Polygon",coordinates:[circPoly(p.lat,p.lng,p.r||200)]}}))};
+ const recs={type:"FeatureCollection",features:rs.map(r=>({type:"Feature",properties:{id:r.id,ty:typeOf(r)},geometry:{type:"Point",coordinates:[r.sLoc.lng,r.sLoc.lat]}}))};
+ const add=(id,src)=>{if(map.getSource(id))map.getSource(id).setData(src.data);else map.addSource(id,src)};
+ add("pl",{type:"geojson",data:places});add("rc",{type:"geojson",data:recs,cluster:true,clusterRadius:38,clusterMaxZoom:16});
+ const L0=(o)=>{try{if(!map.getLayer(o.id))map.addLayer(o)}catch(e){}};
+ L0({id:"pl-fill",type:"fill",source:"pl",paint:{"fill-color":"#1d7a3e","fill-opacity":.14}});
+ L0({id:"pl-line",type:"line",source:"pl",paint:{"line-color":"#1d7a3e","line-width":2.2,"line-dasharray":[2,1.4]}});
+ L0({id:"rc-cl",type:"circle",source:"rc",filter:["has","point_count"],paint:{"circle-color":"#e08a00","circle-opacity":.9,"circle-radius":["step",["get","point_count"],15,5,19,15,24],"circle-stroke-width":3,"circle-stroke-color":"#fff"}});
+ L0({id:"rc-cn",type:"symbol",source:"rc",filter:["has","point_count"],layout:{"text-field":["get","point_count_abbreviated"],"text-size":13,"text-font":["Noto Sans Bold"]},paint:{"text-color":"#fff"}});
+ L0({id:"rc-pt",type:"circle",source:"rc",filter:["!",["has","point_count"]],paint:{"circle-radius":7,"circle-color":["match",["get","ty"],"n","#4f46e5","e","#ea580c","#f59e0b"],"circle-stroke-width":2.5,"circle-stroke-color":"#fff"}});
+ map.on("click","rc-cl",e=>{const f=e.features[0];map.getSource("rc").getClusterExpansionZoom(f.properties.cluster_id).then(z=>map.easeTo({center:f.geometry.coordinates,zoom:z+.3}))});
+ map.on("click","rc-pt",e=>{const id=e.features[0].properties.id,r=D.recs.find(x=>x.id===id);if(!r)return;new maplibregl.Popup({closeButton:false,offset:12,className:"mpop"}).setLngLat(e.features[0].geometry.coordinates).setHTML(`<b>${fmtD(ymd(new Date(r.start)))}</b><span class="ltr">${hm(r.start)}–${r.end?hm(r.end):"…"} · ${fH(dur(r))}</span><button onclick="recForm('${r.id}')">${t("open")||"›"}</button>`).addTo(map)});
+ ["rc-cl","rc-pt"].forEach(l=>{map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",l,()=>map.getCanvas().style.cursor="")});
+ (map._pm||[]).forEach(m=>m.remove());map._pm=D.places.map(p=>{const e=document.createElement("div");e.className="mpin";e.innerHTML=`<i></i><b>${esc(p.name)}</b>`;e.onclick=ev=>{ev.stopPropagation();mlPlace(p)};return new maplibregl.Marker({element:e,anchor:"bottom"}).setLngLat([p.lng,p.lat]).addTo(map)})}
+function mapGo(lat,lng,z,pid){scrollTo({top:0,behavior:"smooth"});if(ML)ML.flyTo({center:[lng,lat],zoom:z||16,speed:1.4,essential:true});else if(mapObj)mapObj.set(lat,lng,17);if(pid){const p=D.places.find(x=>x.id===pid);if(p)setTimeout(()=>mlPlace(p),900)}}
+function mlFit(quiet){if(!ML)return;const pts=D.places.map(p=>[p.lng,p.lat]);const [f,to]=monthRange(recMonth);recsBetween(f,to).forEach(r=>{if(r.sLoc&&r.sLoc.lat!=null)pts.push([r.sLoc.lng,r.sLoc.lat])});if(!pts.length)return quiet||toast(t("noPlaces"));
+ const b=pts.reduce((bb,p)=>bb.extend(p),new maplibregl.LngLatBounds(pts[0],pts[0]));ML.fitBounds(b,{padding:60,maxZoom:16,duration:quiet?0:900})}
+function mlMeGo(){if(!navigator.geolocation)return toast(t("noGps"));toast("📍 …",1200);navigator.geolocation.getCurrentPosition(p=>{if(!ML)return;const ll=[p.coords.longitude,p.coords.latitude],acc=Math.min(500,p.coords.accuracy||30);
+  if(!mlMe){const e=document.createElement("div");e.className="mme";mlMe=new maplibregl.Marker({element:e}).setLngLat(ll).addTo(ML)}else mlMe.setLngLat(ll);
+  const d={type:"Feature",geometry:{type:"Polygon",coordinates:[circPoly(ll[1],ll[0],acc)]}};if(ML.getSource("me"))ML.getSource("me").setData(d);else{ML.addSource("me",{type:"geojson",data:d});ML.addLayer({id:"me-acc",type:"fill",source:"me",paint:{"fill-color":"#2563eb","fill-opacity":.12}})}
+  ML.flyTo({center:ll,zoom:Math.max(ML.getZoom(),16),speed:1.4})},()=>toast(t("noGps"),3500),{enableHighAccuracy:true,timeout:15000,maximumAge:10000})}
+/* a workplace: stats, navigation, radius, delete */
+function mlPlace(p){const st=placeStats(p);
+ modal(`<div class="mps"><div class="mpsh"><i>📍</i><div><b>${esc(p.name)}</b><small>${esc(placeMeta(p.name).replace(/<[^>]+>/g,"")||"")}</small></div></div>
+ <div class="mpsg"><div><b>${st.n}</b><small>${t("rSh")} · ${monthLabel(recMonth)}</small></div><div><b class="ltr">${fH(st.m)}</b><small>${t("hours")}</small></div><div><b class="ltr">${p.r||200}m</b><small>${t("radius")}</small></div></div>
+ ${navLinks(p.lat,p.lng)}<div class="row2" style="margin-top:8px"><button class="btn sec" onclick="closeM();placeForm(${JSON.stringify(p.name).replace(/"/g,"&quot;")})">✏️ ${t("edit")||t("pEdit")}</button><button class="btn red" onclick="closeM();delPlace('${p.id}')">🗑 ${t("del")}</button></div>
+ <button class="btn sec w" style="margin-top:8px" onclick="closeM()">${t("close")}</button></div>`)}
+/* add a workplace on the map with a live radius */
+async function mlAddAt(lat,lng){if(!await requireAdmin())return;let r=150;const prev=()=>{if(!ML)return;const d={type:"Feature",geometry:{type:"Polygon",coordinates:[circPoly(lat,lng,r)]}};if(ML.getSource("nw"))ML.getSource("nw").setData(d);else{ML.addSource("nw",{type:"geojson",data:d});ML.addLayer({id:"nw-f",type:"fill",source:"nw",paint:{"fill-color":"#2563eb","fill-opacity":.18}});ML.addLayer({id:"nw-l",type:"line",source:"nw",paint:{"line-color":"#2563eb","line-width":2}})}};
+ prev();if(ML)ML.easeTo({center:[lng,lat],zoom:Math.max(ML.getZoom(),16)});const addr=await (async()=>{try{return await revGeo({lat,lng})}catch(e){return ""}})();
+ const clear=()=>{try{if(ML&&ML.getLayer("nw-f")){ML.removeLayer("nw-f");ML.removeLayer("nw-l");ML.removeSource("nw")}}catch(e){}};
+ const n=await askText(t("placeName"),addr?addr.split("،")[0]:"",`<div class="f" style="margin-top:10px"><label>${t("radius")}: <b id="mRv">${r}</b>m</label><input id="mR" type="range" min="50" max="600" step="10" value="${r}" style="min-height:0;padding:0"></div><div class="hint ltr">${lat.toFixed(5)}, ${lng.toFixed(5)}</div>`);
+ clear();if(!n)return;const rr=+(window._mR||r);addPlace(n,lat,lng,rr);mapFocus={lat,lng}}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="mR"){const v=+e.target.value;window._mR=v;const o=$("#mRv");if(o)o.textContent=v;if(ML&&ML.getSource("nw")){const c=ML.getSource("nw")._data;}
+ try{const ll=ML.getCenter();ML.getSource("nw").setData({type:"Feature",geometry:{type:"Polygon",coordinates:[circPoly(ll.lat,ll.lng,v)]}})}catch(x){}}});
+/* address search (OpenStreetMap) */
+async function mlSearch(q){const box=$("#mRes");if(!box)return;q=(q||"").trim();if(q.length<3){box.innerHTML="";return}
+ box.innerHTML=`<div class="mri mu">…</div>`;try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=il,ps&accept-language=${L}&q=${encodeURIComponent(q)}`,{signal:c.signal});const j=await r.json();
+  const loc=D.places.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())).map(p=>({display_name:p.name,lat:p.lat,lon:p.lng,mine:1}));
+  const all=loc.concat(j||[]);box.innerHTML=all.length?all.map(x=>`<div class="mri" onclick="mlPick(${+x.lat},${+x.lon},${JSON.stringify(String(x.display_name).split(",").slice(0,3).join("،")).replace(/"/g,"&quot;")})">${x.mine?"📍":"🔎"} ${esc(String(x.display_name).split(",").slice(0,3).join("، "))}</div>`).join(""):`<div class="mri mu">${t("noMatch")}</div>`}catch(e){box.innerHTML=`<div class="mri mu">${t("mapNet")}</div>`}}
+let mlTmp=null;
+function mlPick(lat,lng,name){$("#mRes").innerHTML="";$("#mQ").blur();if(!ML)return;ML.flyTo({center:[lng,lat],zoom:16.5,speed:1.5});if(mlTmp)mlTmp.remove();
+ const e=document.createElement("div");e.className="mpin tmp";e.innerHTML=`<i></i><b>${esc(name)}</b>`;mlTmp=new maplibregl.Marker({element:e,anchor:"bottom"}).setLngLat([lng,lat]).addTo(ML);
+ e.onclick=ev=>{ev.stopPropagation();modal(`<h2>🔎 ${esc(name)}</h2>${navLinks(lat,lng)}<button class="btn w" style="margin-top:8px" onclick="closeM();mlAddAt(${lat},${lng})">＋ ${t("mAdd")}</button><button class="btn sec w" style="margin-top:8px" onclick="closeM()">${t("close")}</button>`)}}
+/* the old drawn map when the phone can't run the modern one */
+function mapFallback(rs){const el=$("#mapEl");if(!el)return;const c=(active()&&active().sLoc)||D.places[0]||(rs.length&&rs[rs.length-1].sLoc)||{lat:31.7683,lng:35.2137};
+ mapObj=makeMap(el,c.lat,c.lng,D.places.length||rs.length?15:12);D.places.forEach(p=>mapObj.items.push({k:"circ",lat:p.lat,lng:p.lng,r:p.r||200}));rs.forEach(r=>mapObj.items.push({k:"dot",lat:r.sLoc.lat,lng:r.sLoc.lng,rec:r}));
+ D.places.forEach(p=>mapObj.items.push({k:"pin",lat:p.lat,lng:p.lng,label:p.name,place:p}));mapObj.onTap=it=>{if(it.place)mlPlace(it.place);else if(it.rec)recForm(it.rec.id)};mapObj.draw();
+ const m3=$("#m3d");if(m3)m3.style.display="none";const ad=$("#mAdd");if(ad)ad.onclick=()=>{const c2=mapObj.center();mlAddAt(c2.lat,c2.lng)};const fi=$("#mFit");if(fi)fi.onclick=()=>{const p=D.places[0];if(p)mapObj.set(p.lat,p.lng,15)}}
 /* ================== AUDIT LOG ================== */
 function audSnap(r){if(!r)return null;const o={s:r.start,e:r.end||null,k:kindOf(r),b:kindOf(r)==="work"?Math.round(brMs(r,r.end||r.start)/60000):0,n:r.note||""};if(r.place)o.p=r.place;if(r.dayPay!=null)o.w=r.dayPay;return o}
 function audLog(act,id,b,a){D.audit=D.audit||[];D.audit.push({ts:Date.now(),act,id,b,a});if(D.audit.length>500)D.audit=D.audit.slice(-500)}
@@ -3237,7 +3355,7 @@ function render(){
  if(view==="records")bindSwipe(".rec[data-id]",el=>["rec",el.dataset.id]);if(view==="bank")bindSwipe(".brow[data-tx]",el=>["tx",el.dataset.tx]);
  if(!accOk())setTimeout(accountGate,500);
 }
-function go(v){view=v;render();scrollTo(0,0)}
+function go(v){if(view==="map"&&v!=="map"&&ML){try{ML.remove()}catch(e){}ML=null;mlMe=null}view=v;render();scrollTo(0,0)}
 function typeTag(r,noFx){const k=kindOf(r);if(k!=="work")return `<span class="tag ${k[0]}">${t(k)}</span>`;const ty=typeOf(r);return `<span class="tag ${ty}">${t(ty)}</span>${r.end&&!noFx&&isFixedRec(r)?`<span class="tag fx">📌 ${t("fixTag")}</span>`:""}`}
 function locLine(r,which){const l=r[which];
  if(r.locating===(which==="sLoc"?"s":"e"))return `<div class="pl">📍 <div class="m">${t("locating")}</div></div>`;
@@ -3616,20 +3734,6 @@ function makeMap(el,lat,lng,z){
  return M}
 let mapFocus=null,picking=false;
 function showOnMap(lat,lng){mapFocus={lat,lng};go("map")}
-function vMap(){
- const [f,to]=monthRange(recMonth),rs=recsBetween(f,to).filter(r=>r.sLoc&&r.sLoc.lat!=null);
- let c=mapFocus||(active()&&active().sLoc)||(D.places[0])||(rs.length&&rs[rs.length-1].sLoc)||{lat:31.7683,lng:35.2137};
- $("#main").innerHTML=`<div class="map ${picking?"pick":""}" id="mapEl"></div>
- ${picking?`<div class="banner" style="margin-top:10px">${t("pickHint")}</div><div class="act"><button class="btn sec" onclick="picking=false;render()">${t("cancel")}</button><button class="btn" onclick="pickSave()">${t("save")}</button></div>`
- :`<button class="btn w" style="margin-top:10px" onclick="picking=true;mapFocus=mapObj?mapObj.center():null;render()">${t("saveCenter")}</button>`}
- <div class="card" style="margin-top:12px"><h2>📍 ${t("places")}</h2>${D.places.length?D.places.map(p=>`<div class="plc" onclick="mapObj.set(${p.lat},${p.lng},17)"><div class="m"><b>${esc(p.name)}</b><small>${p.r||200}m</small></div><a class="btn sec sm" href="${mapU(p)}" target="_blank" onclick="event.stopPropagation()">${t("openMap")}</a></div>`).join(""):`<div class="hint">${t("noPlaces")}</div>`}
- <div class="hint">🟢 ${t("places")} · 🟠 ${t("records")} (${monthRange(recMonth)[0].slice(0,7)}) · 🔵 ${t("myLoc")}<br>${t("mapNet")}</div></div>`;
- const z=mapFocus?17:D.places.length||rs.length?15:12;mapFocus=null;
- requestAnimationFrame(()=>{if(!$("#mapEl"))return;mapObj=makeMap($("#mapEl"),c.lat,c.lng,z);
-  D.places.forEach(p=>mapObj.items.push({k:"circ",lat:p.lat,lng:p.lng,r:p.r||200}));
-  rs.forEach(r=>mapObj.items.push({k:"dot",lat:r.sLoc.lat,lng:r.sLoc.lng,rec:r}));
-  D.places.forEach(p=>mapObj.items.push({k:"pin",lat:p.lat,lng:p.lng,label:p.name,place:p}));
-  mapObj.onTap=it=>{if(it.place)placeSheet(it.place);else if(it.rec)recForm(it.rec.id)};mapObj.draw()})}
 async function pickSave(){if(!await requireAdmin())return;const c=mapObj.center();const n=await askText(t("placeName"),"",`<div class="f" style="margin-top:10px"><label>${t("radius")}</label><input id="aR" type="number" value="200" inputmode="numeric"></div>`);
  const rad=Math.max(50,+(document.getElementById("aR")||{}).value||200);
  if(!n)return;picking=false;mapFocus=c;addPlace(n,c.lat,c.lng,rad)}

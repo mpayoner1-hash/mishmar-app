@@ -26,7 +26,7 @@ jobs:
       - name: Copy web app into the Android project
         run: |
           mkdir -p android/app/src/main/assets/www
-          cp index.html admin.js admin.html manifest.json icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png android/app/src/main/assets/www/; [ -f bit-logo.png ] && cp bit-logo.png android/app/src/main/assets/www/ || true
+          cp index.html admin.js admin.html manifest.json icon-192.png icon-512.png icon-maskable-192.png icon-maskable-512.png android/app/src/main/assets/www/; cp -r vendor-map android/app/src/main/assets/www/; [ -f bit-logo.png ] && cp bit-logo.png android/app/src/main/assets/www/ || true
 
       - name: Bundle OCR and face engines (offline door check)
         run: bash tools/fetch-vendor.sh android/app/src/main/assets/www/vendor
