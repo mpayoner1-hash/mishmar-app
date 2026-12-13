@@ -45,7 +45,7 @@ public class ShiftWidget extends AppWidgetProvider {
             JSONObject o = new JSONObject(raw);
             boolean on = o.optBoolean("on", false);
             long start = o.optLong("start", 0);
-            v.setTextViewText(R.id.w_title, o.optString("title", "משמר הבטחון"));
+            v.setTextViewText(R.id.w_title, o.optString("title", "יומי · يومي"));
             v.setTextViewText(R.id.w_status, o.optString("status", ""));
             v.setTextViewText(R.id.w_btn, o.optString(on ? "lblEnd" : "lblStart", on ? "■" : "▶"));
             v.setTextViewText(R.id.w_sub, o.optString("sub", ""));

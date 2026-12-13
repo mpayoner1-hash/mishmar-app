@@ -33,24 +33,26 @@ jobs:
 
       - name: Build signed APK
         working-directory: android
-        run: VERSION_CODE=$(( ${{ github.run_number }} + 30 )) gradle assembleRelease --no-daemon --stacktrace
+        run: VERSION_CODE=$(( ${{ github.run_number }} + 30 )) gradle assembleRelease bundleRelease --no-daemon --stacktrace
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/release/app-release.apk mishmar-hours.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk mishmar-hours.apk && cp android/app/build/outputs/bundle/release/app-release.aab mishmar-hours.aab
 
       - uses: actions/upload-artifact@v4
         with:
           name: mishmar-hours-apk
-          path: mishmar-hours.apk
+          path: |
+            mishmar-hours.apk
+            mishmar-hours.aab
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG=v1.0.$(( ${{ github.run_number }} + 30 ))
-          printf 'משמר הבטחון – تطبيق ساعات العمل\nحمّل ملف mishmar-hours.apk وثبّته على هاتف أندرويد.\n' > notes.txt
+          printf 'يومي · יומי – تطبيق ساعات العمل\nحمّل ملف mishmar-hours.apk وثبّته على هاتف أندرويد.\nملف mishmar-hours.aab للرفع على Google Play.\n' > notes.txt
           retry(){ for i in 1 2 3 4 5; do "$@" && return 0; echo "retry $i…"; sleep $((i*10)); done; return 1; }
-          gh release view "$TAG" >/dev/null 2>&1 || retry gh release create "$TAG" --draft --title "משמר הבטחון $TAG" --notes-file notes.txt
-          retry gh release upload "$TAG" mishmar-hours.apk --clobber
+          gh release view "$TAG" >/dev/null 2>&1 || retry gh release create "$TAG" --draft --title "יומי · Yomi $TAG" --notes-file notes.txt
+          retry gh release upload "$TAG" mishmar-hours.apk mishmar-hours.aab --clobber
           retry gh release edit "$TAG" --draft=false --latest
 

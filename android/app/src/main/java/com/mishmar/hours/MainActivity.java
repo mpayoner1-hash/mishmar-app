@@ -78,6 +78,16 @@ public class MainActivity extends Activity {
         getWindow().setStatusBarColor(0xFF0B0B0B);
         web = new WebView(this);
         setContentView(web);
+        /* targetSdk 35+: Android 15+ draws apps edge-to-edge – keep the page clear of the status bar, navigation bar and keyboard */
+        getWindow().getDecorView().setBackgroundColor(0xFF0B0B0B);
+        if (Build.VERSION.SDK_INT >= 30) {
+            web.setOnApplyWindowInsetsListener((v, insets) -> {
+                android.graphics.Insets b = insets.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
+                android.graphics.Insets k = insets.getInsets(android.view.WindowInsets.Type.ime());
+                v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, k.bottom));
+                return insets;
+            });
+        }
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
