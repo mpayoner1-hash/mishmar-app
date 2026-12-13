@@ -1160,6 +1160,17 @@ summary span small{white-space:normal;overflow:visible;text-overflow:clip;displa
 .btn,.chip,button{line-height:1.25}
 label,.hint,small{overflow-wrap:anywhere}
 summary>span{min-width:0;flex:1 1 auto}summary>em{flex:0 0 auto}
+
+/* v75 company work cards */
+.ccw img{display:block;width:100%;height:auto;border-radius:4.2%/6.6%}
+.ccpv{margin:0 0 12px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.25))}.ccpv .ccw img{border-radius:14px}
+.ccl{display:block;font-weight:700;font-size:13.5px;margin:10px 0 6px}
+.cctypes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cctypes button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1.5px solid var(--bd);background:var(--cd);color:inherit;font:inherit;font-size:12.5px;cursor:pointer}.cctypes button i{font-style:normal;font-size:20px}.cctypes button.on{border-color:var(--g);background:var(--gl);color:var(--g2);font-weight:800}
+.cclogo{display:flex;align-items:center;gap:8px}.cclogo img,.cclogo>i{width:54px;height:54px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--bd);display:grid;place-items:center;font-style:normal;font-size:26px}.cclogo .btn{margin:0;width:auto}
+.cccols{display:flex;flex-wrap:wrap;gap:8px}.cccols button,.cccust{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.cccols button.on{border-color:var(--cd);box-shadow:0 0 0 2px var(--g)}
+.cccust{display:grid;place-items:center;font-size:15px;position:relative;overflow:hidden}.cccust input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ccsts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ccsts button{padding:6px;border-radius:14px;border:2px solid var(--bd);background:var(--cd);color:inherit;font:inherit;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;gap:4px}.ccsts button img{width:100%;border-radius:8px}.ccsts button.on{border-color:var(--g);font-weight:800}
+.ccsug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ccsug button{border:1.5px dashed var(--g);background:var(--gl);color:var(--g2);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 </style>
 
 </head>
@@ -1271,6 +1282,9 @@ Object.assign(T.en,{"prSubShort": "Join now", "prReady": "Ready for you", "prEnd
 Object.assign(T.ar,{"prAdmT": "الحملات"});
 Object.assign(T.he,{"prAdmT": "קמפיינים"});
 Object.assign(T.en,{"prAdmT": "Campaigns"});
+Object.assign(T.ar,{"ccNew": "بطاقة عمل لشركة / مطعم", "ccNewH": "لكل شغل بطاقة بشعاره ولونه واسمه", "ccEdit": "تعديل بطاقة العمل", "ccCo": "اسم الشركة / المطعم", "ccCoPh": "مثلاً: مطعم أبو علي", "ccType": "نوع الشغل", "ccLogo": "الشعار", "ccLogoUp": "ارفع الشعار", "ccLogoCh": "غيّر الشعار", "ccColor": "اللون (بينأخذ من الشعار لحاله)", "ccStyle": "شكل البطاقة", "ccRole": "الوظيفة", "ccNo": "رقم العامل", "ccIss": "تاريخ الإصدار", "ccExp": "ساري حتى", "ccDone": "انضافت البطاقة لمحفظتك", "ccDelQ": "تحذف بطاقة العمل هاي؟", "cct_restaurant": "مطعم", "cct_super": "سوبرماركت", "cct_security": "حراسة", "cct_cleaning": "تنظيف", "cct_build": "بناء", "cct_delivery": "توصيل", "cct_hotel": "فندق", "cct_office": "مكتب", "cct_other": "غيره", "ccs_classic": "كلاسيكي", "ccs_bold": "جريء", "ccs_split": "مقسوم", "ccs_minimal": "بسيط"});
+Object.assign(T.he,{"ccNew": "כרטיס עובד לחברה / מסעדה", "ccNewH": "לכל עבודה כרטיס עם הלוגו, הצבע והשם שלה", "ccEdit": "עריכת כרטיס עובד", "ccCo": "שם החברה / המסעדה", "ccCoPh": "למשל: מסעדת אבו עלי", "ccType": "סוג העבודה", "ccLogo": "לוגו", "ccLogoUp": "העלאת לוגו", "ccLogoCh": "החלפת לוגו", "ccColor": "צבע (נלקח מהלוגו אוטומטית)", "ccStyle": "עיצוב הכרטיס", "ccRole": "תפקיד", "ccNo": "מס׳ עובד", "ccIss": "תאריך הנפקה", "ccExp": "בתוקף עד", "ccDone": "הכרטיס נוסף לארנק", "ccDelQ": "למחוק את כרטיס העובד?", "cct_restaurant": "מסעדה", "cct_super": "סופרמרקט", "cct_security": "אבטחה", "cct_cleaning": "ניקיון", "cct_build": "בנייה", "cct_delivery": "משלוחים", "cct_hotel": "מלון", "cct_office": "משרד", "cct_other": "אחר", "ccs_classic": "קלאסי", "ccs_bold": "נועז", "ccs_split": "מפוצל", "ccs_minimal": "מינימלי"});
+Object.assign(T.en,{"ccNew": "Work card for a company / restaurant", "ccNewH": "Every job gets its own card with its logo, colour and name", "ccEdit": "Edit work card", "ccCo": "Company / restaurant name", "ccCoPh": "e.g. Abu Ali Restaurant", "ccType": "Type of work", "ccLogo": "Logo", "ccLogoUp": "Upload logo", "ccLogoCh": "Change logo", "ccColor": "Colour (taken from the logo automatically)", "ccStyle": "Card design", "ccRole": "Job title", "ccNo": "Worker no.", "ccIss": "Issued", "ccExp": "Valid until", "ccDone": "Card added to your wallet", "ccDelQ": "Delete this work card?", "cct_restaurant": "Restaurant", "cct_super": "Supermarket", "cct_security": "Security", "cct_cleaning": "Cleaning", "cct_build": "Construction", "cct_delivery": "Delivery", "cct_hotel": "Hotel", "cct_office": "Office", "cct_other": "Other", "ccs_classic": "Classic", "ccs_bold": "Bold", "ccs_split": "Split", "ccs_minimal": "Minimal"});
 const KEY="mishmar_worker_clock_v1";
 const DEF_RIGHTS={mode:"legal",reg:8,nightReg:7,ot1h:2,ot1:125,ot2:150,fri:100,sat:150,hol:150,holOn:true,brk:0,dayRate:350};
 let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.recs)return d}catch(e){}return{recs:[],places:[],s:{}}})();
@@ -1599,7 +1613,7 @@ async function processDoc(k,data,fromCam){const out=await openCropper(k,data,fro
 async function recrop(k){const raw=DOCS[k+"Raw"]||DOCS[k];if(raw)processDoc(k,raw,false)}
 /* ================== WALLET ================== */
 function walletItems(){const it=[{k:"card",tt:t("compCard"),ic:"🛡"}];SLOTS.filter(([k])=>k!=="photo").forEach(([k,ic])=>{if(DOCS[k])it.push({k,tt:t(k),ic})});
- (D.passes||[]).forEach(p=>it.push({k:"pass_"+p.id,tt:p.title,ic:(PT[p.type]||PT.other)[0],pass:p}));return it}
+ (D.ccards||[]).forEach(c=>it.splice(1,0,{k:"cc_"+c.id,tt:c.co,ic:(CCT[c.type]||CCT.other).ic,cc:c}));(D.passes||[]).forEach(p=>it.push({k:"pass_"+p.id,tt:p.title,ic:(PT[p.type]||PT.other)[0],pass:p}));return it}
 
 
 function layoutWallet(){const w=$("#wallet");if(!w)return;const pad=16,W=w.clientWidth-2*pad,H=W/1.5858,peek=46,pk=w.querySelector(".wpocket"),items=[...w.querySelectorAll(".wc")],sel=items.find(e=>e.classList.contains("sel"))||items[0];let k=0;
@@ -2402,7 +2416,7 @@ function createSheet(){const a=active();
 let wFil="all";const W2OFF=58;
 function w2Items(){let it=w2Order(walletItems());if(wFil==="docs")it=it.filter(x=>!x.pass);else if(wFil==="pass")it=it.filter(x=>x.pass);return it.slice().reverse()}
 function w2Exp(k){const v=D.dx&&D.dx[k];if(!v)return "";const [y,m,d]=v.split("-").map(Number),n=daysTo(new Date(y,m-1,d).getTime());return `<span class="w2x ${n<0?"bad":n<=30?"wr":""}">${n<0?t("expOn"):n<=30?t("expIn").replace("{n}",n):"📅 "+pad(d)+"/"+pad(m)+"/"+y}</span>`}
-function w2Face(x){if(x.k==="card")return idCardHTML(true);if(x.pass)return passHTML(x.pass);
+function w2Face(x){if(x.k==="card")return idCardHTML(true);if(x.cc)return ccHTML(x.cc);if(x.pass)return passHTML(x.pass);
  return `<div class="w2doc"><div class="w2dbg" style="background-image:url(${DOCS[x.k]})"></div><img alt="" src="${DOCS[x.k]}"><div class="w2lbl"><b>${x.ic} ${esc(x.tt)}</b>${w2Exp(x.k)}</div></div>`}
 function vId(){ensureCard();const all=walletItems(),np=D.passes.length;if(!np)wFil="all";const it=w2Items(),miss=SLOTS.filter(([k])=>!DOCS[k]).length,cs=cardState();
  $("#main").innerHTML=`<div class="w2">
@@ -2419,8 +2433,12 @@ function bindW2(){const s=$("#w2s");if(!s)return;w2Lay();if(!window._w2r){window
  s.addEventListener("click",e=>{const c=e.target.closest(".w2c");if(!c)return;e.stopPropagation();e.preventDefault();vib(10);openW2(c)},true)}
 function w2Btn(ic,l,a){return `<button data-f="${a}"><i>${ic}</i><span>${esc(l)}</span></button>`}
 function openW2(src){const k=src.dataset.k,isCard=k==="card",isPass=k.startsWith("pass_"),pid=isPass?k.slice(5):null,p=isPass?D.passes.find(x=>x.id===pid):null;if(isPass&&!p)return;
+ const isCC=k.startsWith("cc_"),cc=isCC?ccList().find(x=>x.id===k.slice(3)):null;if(isCC&&!cc)return;
  let extra="",bar="",hint="";
- if(isCard){const cs=cardState();hint=t("tapFlip");
+ if(isCC){const left=cc.expires?daysTo(new Date(cc.expires+"T12:00").getTime()):-1,st=left<0?"bad":left<=30?"wr":"ok";
+  extra=`<div class="w2pills"><span>${(CCT[cc.type]||CCT.other).ic} ${t("cct_"+cc.type)}</span><span class="vchip ${st}">${left<0?t("expired"):t("valid")}${left>=0?" · "+left+" "+t("daysLeft"):""}</span>${cc.no?`<span class="ltr"># ${esc(cc.no)}</span>`:""}</div>`;
+  bar=w2Btn("⬇",t("w2Img"),`ccPng('${cc.id}')`)+w2Btn("✏️",t("edit"),`document.querySelectorAll('.w2o').forEach(e=>e.remove());document.documentElement.classList.remove('w2lock');render();ccForm('${cc.id}')`)+w2Btn("🗑",t("del"),`ccDel('${cc.id}')`)}
+ else if(isCard){const cs=cardState();hint=t("tapFlip");
   extra=`<div class="w2pills"><span class="vchip ${cs.st}">${cs.lbl}${cs.left>=0?" · "+cs.left+" "+t("daysLeft"):""}</span>${D.p.workerNo?`<span class="ltr"># ${esc(D.p.workerNo)}</span>`:""}<span>${D.card.approved?"✓ "+t("approvedL"):"! "+t("sampleL")}</span></div>`;
   bar=w2Btn("⛶",t("w2Full"),"showIdFull()")+w2Btn("⬇",t("w2Img"),"downloadCard('png')")+w2Btn("📄","PDF","downloadCard('pdf')")+w2Btn("🖨","A4","downloadCard('a4')")+w2Btn("▦","QR","cardQR()")+w2Btn("✏️",t("edit"),"editId()")+w2Btn("ℹ️",t("w2Info"),"w2Details()")}
  else if(isPass&&p.type==="bank"){hint=t("ccHint");extra=`<div class="pnote">🔒 ${t("ccSafe")}</div>${p.note?`<div class="pnote">📝 ${esc(p.note)}</div>`:""}`;
@@ -2455,7 +2473,10 @@ function openW2(src){const k=src.dataset.k,isCard=k==="card",isPass=k.startsWith
  window._w2close=close}
 async function w2DelPass(id){if(!await ask(t("passDel"),t("del"),true))return;softDel("pass",id)}
 function w2Add(){const tiles=SLOTS.map(([k,ic])=>`<button class="${DOCS[k]?"has":""}" onclick="w2Pick('${k}')">${DOCS[k]?`<img src="${DOCS[k]}" alt="">`:`<i>${ic}</i>`}<span>${t(k)}</span>${DOCS[k]?"<em>✓</em>":""}</button>`).join("");
- modal(`<h2>＋ ${t("w2AddT")}</h2><button class="w2pass cc" onclick="closeM();setTimeout(()=>cardForm(),60)"><i>💳</i><span><b>${t("ccAdd")}</b><small>${t("ccAddH")}</small></span><em>${L==="en"?"›":"‹"}</em></button>
+ const _sg=[...new Set((D.wallets||[]).map(w=>(w.emp||"").trim()).filter(e=>e&&!ccList().some(c=>c.co.trim()===e)))].slice(0,4);
+ modal(`<h2>＋ ${t("w2AddT")}</h2><button class="w2pass cc ccadd" onclick="closeM();setTimeout(()=>ccForm(),60)"><i>🏢</i><span><b>${t("ccNew")}</b><small>${t("ccNewH")}</small></span><em>${L==="en"?"›":"‹"}</em></button>
+ ${_sg.length?`<div class="ccsug">${_sg.map(e=>`<button onclick="closeM();setTimeout(()=>ccForm(null,${esc(JSON.stringify(e))}),60)">＋ ${esc(e)}</button>`).join("")}</div>`:""}
+ <button class="w2pass cc" style="margin-top:8px" onclick="closeM();setTimeout(()=>cardForm(),60)"><i>💳</i><span><b>${t("ccAdd")}</b><small>${t("ccAddH")}</small></span><em>${L==="en"?"›":"‹"}</em></button>
  <button class="w2pass" style="margin-top:8px" onclick="closeM();setTimeout(()=>passForm(),60)"><i>🎫</i><span><b>${t("cTicket")}</b><small>${t("w2PassH")}</small></span><em>${L==="en"?"›":"‹"}</em></button>
  <div class="w2lbl2">📂 ${t("docs")} · ${SLOTS.filter(([k])=>DOCS[k]).length}/${SLOTS.length}</div><div class="w2grid">${tiles}</div><button class="btn sec w" style="margin-top:12px" onclick="closeM()">${t("cancel")}</button>`)}
 function w2Pick(k){modal(`<h2>${SLOTS.find(s=>s[0]===k)[1]} ${t(k)}</h2>${DOCS[k]?`<img src="${DOCS[k]}" style="width:100%;border-radius:14px;margin-bottom:10px" alt="">`:""}
@@ -2734,7 +2755,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="74";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="75";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -3620,6 +3641,104 @@ function prOpen(i){const S=prSlides();const x=S[i==null?_prI:i]||S[0];if(!x)retu
  h.onclick=()=>p.classList.toggle("full")}
 function prSub(id){try{localStorage.setItem("yPromoSrc",id)}catch(e){}prStat(id,"s");bsClose();setTimeout(paywall,330)}
 setTimeout(()=>promoFetch(),1500);
+/* ================== v75: company work cards – one card per employer (restaurant, supermarket, security…) with its own logo, colour, name and layout ================== */
+const CCT={restaurant:{ic:"🍽",c:"#b23a1e",st:"bold",p:"M7 2v8a2 2 0 0 0 2 2v10M5 2v6M9 2v6M17 2c-2 0-3.5 3-3.5 7H17v13"},
+ super:{ic:"🛒",c:"#d9480f",st:"split",p:"M3 4h2l2.4 11h10.2L20 7H6.3M9 20.5h.01M17 20.5h.01"},
+ security:{ic:"🛡",c:"#0f3d63",st:"classic",p:"M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"},
+ cleaning:{ic:"✨",c:"#0e7490",st:"minimal",p:"M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"},
+ build:{ic:"⛑",c:"#b7791f",st:"classic",p:"M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3"},
+ delivery:{ic:"📦",c:"#6d28d9",st:"bold",p:"M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"},
+ hotel:{ic:"🏨",c:"#7a1f3d",st:"minimal",p:"M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5h.01"},
+ office:{ic:"💼",c:"#1f2937",st:"minimal",p:"M4 8h16v11H4zM9 8V5h6v3M4 13h16"},
+ other:{ic:"🏢",c:"#0f5a44",st:"classic",p:"M5 21V5l7-2 7 2v16M9 9h2M13 9h2M9 13h2M13 13h2M10 21v-4h4v4"}};
+const CCS=["classic","bold","split","minimal"];
+function ccList(){return D.ccards||(D.ccards=[])}
+function ccFg(c){const h=c.replace("#",""),n=parseInt(h.length===3?h.split("").map(x=>x+x).join(""):h,16),l=(.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255;return l>.62?"#111111":"#ffffff"}
+const ccE=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+function ccFmt(d){return d?d.split("-").reverse().join("."):"—"}
+function ccSVG(cc,px){const ty=CCT[cc.type]||CCT.other,c=cc.color||ty.c,fg=ccFg(c),dk=mixHex(c,"#000000",.38),lt=mixHex(c,"#ffffff",.9),st=cc.style||ty.st,
+ logo=DOCS["clogo_"+cc.id]||"",ph=DOCS.photo||"",nm=ccE(D.s.name||""),co=ccE(cc.co||""),role=ccE(cc.role||roleInfo().he||""),no=ccE(cc.no||""),u="k"+cc.id.replace(/\W/g,"");
+ const W=856,H=540,sz=px?`width="${px.w}" height="${px.h}"`:"";
+ const emb=(x,y,s,col,o)=>`<g transform="translate(${x} ${y}) scale(${s/24})" fill="none" stroke="${col}" stroke-width="${1.8}" stroke-linecap="round" stroke-linejoin="round" opacity="${o||1}"><path d="${ty.p}"/></g>`;
+ const logoBox=(x,y,s,bg)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s*.22}" fill="${bg||"#fff"}"/>`+(logo?`<image href="${logo}" x="${x+s*.1}" y="${y+s*.1}" width="${s*.8}" height="${s*.8}" preserveAspectRatio="xMidYMid meet"/>`:emb(x+s*.18,y+s*.18,s*.64,c));
+ const photo=(x,y,w,h,r,ring)=>`<clipPath id="${u}p"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath>`+(ring?`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" rx="${r+6}" fill="${ring}"/>`:"")+
+  (ph?`<image href="${ph}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${u}p)"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${lt}"/><text x="${x+w/2}" y="${y+h/2+w*.13}" text-anchor="middle" font-size="${Math.round(w*.36)}" font-weight="800" fill="${c}">${ccE((D.s.name||"?").trim().split(/\s+/).map(s=>s[0]).slice(0,2).join(""))}</text>`);
+ const lbl=(x,y,a,b,col,anchor)=>`<text x="${x}" y="${y}" text-anchor="${anchor||"end"}" font-size="17" fill="${col}" opacity=".75">${a}</text><text x="${x}" y="${y+34}" text-anchor="${anchor||"end"}" font-size="27" font-weight="800" fill="${col}">${b}</text>`;
+ const foot=(y,col,txt)=>`<text x="${W/2}" y="${y}" text-anchor="middle" font-size="15" fill="${txt}" opacity=".85">כרטיס עובד פנימי – אינו מסמך רשמי</text>`;
+ let body="";
+ if(st==="classic"){body=`<rect width="${W}" height="${H}" rx="34" fill="#f7f6f2"/><path d="M0 34a34 34 0 0 1 34-34h788a34 34 0 0 1 34 34v122H0z" fill="${c}"/>
+  <path d="M0 156h${W}v6H0z" fill="${dk}"/>${logoBox(W-150,30,98)}
+  <text x="${W-170}" y="92" text-anchor="end" font-size="44" font-weight="900" fill="${fg}">${co}</text>
+  <text x="${W-170}" y="128" text-anchor="end" font-size="17" fill="${fg}" opacity=".8" letter-spacing="1">כרטיס עובד | EMPLOYEE CARD</text>
+  ${photo(W-236,196,180,232,18,"#fff")}
+  <text x="${W-270}" y="236" text-anchor="end" font-size="44" font-weight="900" fill="#14201a">${nm}</text>
+  ${lbl(W-270,290,"תפקיד · الوظيفة",role,"#14201a")}${lbl(W-520,290,"מס׳ עובד · رقم العامل",no||"—","#14201a")}
+  ${lbl(W-270,375,"תאריך הנפקה",ccFmt(cc.issued),"#14201a")}${lbl(W-520,375,"בתוקף עד",ccFmt(cc.expires),"#14201a")}
+  ${emb(40,196,70,c,.18)}<path d="M0 470h${W}v36a34 34 0 0 1-34 34H34a34 34 0 0 1-34-34z" fill="${c}"/>${foot(512,c,fg)}`}
+ else if(st==="bold"){body=`<defs><linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mixHex(c,"#ffffff",.12)}"/><stop offset="1" stop-color="${dk}"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" rx="34" fill="url(#${u}g)"/>${[0,1,2,3,4,5].map(i=>emb(30+i*150,i%2?300:330,110,fg,.07)).join("")}
+  ${logoBox(44,40,92,"rgba(255,255,255,.95)")}
+  <text x="${W-48}" y="86" text-anchor="end" font-size="46" font-weight="900" fill="${fg}">${co}</text>
+  <text x="${W-48}" y="120" text-anchor="end" font-size="16" fill="${fg}" opacity=".75" letter-spacing="2">EMPLOYEE CARD · כרטיס עובד</text>
+  <clipPath id="${u}c"><circle cx="${W-150}" cy="290" r="92"/></clipPath><circle cx="${W-150}" cy="290" r="100" fill="${fg}" opacity=".9"/>
+  ${ph?`<image href="${ph}" x="${W-242}" y="198" width="184" height="184" preserveAspectRatio="xMidYMid slice" clip-path="url(#${u}c)"/>`:`<circle cx="${W-150}" cy="290" r="92" fill="${lt}"/><text x="${W-150}" y="314" text-anchor="middle" font-size="66" font-weight="800" fill="${c}">${ccE((D.s.name||"?").trim().split(/\s+/).map(s=>s[0]).slice(0,2).join(""))}</text>`}
+  <text x="${W-280}" y="262" text-anchor="end" font-size="46" font-weight="900" fill="${fg}">${nm}</text>
+  <text x="${W-280}" y="304" text-anchor="end" font-size="26" fill="${fg}" opacity=".9">${role}</text>
+  <rect x="${W-560}" y="330" width="280" height="56" rx="28" fill="${fg}" opacity=".14"/><text x="${W-420}" y="367" text-anchor="middle" font-size="24" font-weight="800" fill="${fg}" letter-spacing="2">${no?"#"+no:"—"}</text>
+  ${lbl(W-48,440,"בתוקף עד · ساري حتى",ccFmt(cc.expires),fg)}${lbl(260,440,"הנפקה",ccFmt(cc.issued),fg,"start")}${foot(516,c,fg)}`}
+ else if(st==="split"){body=`<rect width="${W}" height="${H}" rx="34" fill="#fbfaf7"/><path d="M${W-300} 0h266a34 34 0 0 1 34 34v472a34 34 0 0 1-34 34H${W-300}z" fill="${c}"/>
+  ${[0,1,2,3].map(i=>emb(W-280+i*70,440,46,fg,.12)).join("")}${logoBox(W-220,48,140,"#fff")}
+  <text x="${W-150}" y="240" text-anchor="middle" font-size="36" font-weight="900" fill="${fg}">${co}</text>
+  <text x="${W-150}" y="272" text-anchor="middle" font-size="15" fill="${fg}" opacity=".8" letter-spacing="1.5">EMPLOYEE CARD</text>
+  ${photo(W-280,300,90,116,12,"#fff")}<text x="${W-176}" y="352" text-anchor="start" font-size="15" fill="${fg}" opacity=".8">מס׳ עובד</text><text x="${W-176}" y="384" text-anchor="start" font-size="26" font-weight="800" fill="${fg}">${no?"#"+no:"—"}</text>
+  <text x="${W-340}" y="110" text-anchor="end" font-size="48" font-weight="900" fill="#1b1b1b">${nm}</text>
+  <rect x="${W-340-Math.min(300,role.length*16+40)}" y="134" width="${Math.min(300,role.length*16+40)}" height="44" rx="22" fill="${lt}"/><text x="${W-360}" y="164" text-anchor="end" font-size="22" font-weight="800" fill="${dk}">${role}</text>
+  ${lbl(W-340,250,"תאריך הנפקה · تاريخ الإصدار",ccFmt(cc.issued),"#1b1b1b")}${lbl(W-340,340,"בתוקף עד · ساري حتى",ccFmt(cc.expires),"#1b1b1b")}
+  <path d="M40 440h${W-380}" stroke="${c}" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>${`<text x="${(W-300)/2}" y="490" text-anchor="middle" font-size="15" fill="#555">כרטיס עובד פנימי – אינו מסמך רשמי</text>`}`}
+ else{body=`<rect width="${W}" height="${H}" rx="34" fill="#ffffff"/><path d="M34 0h788a34 34 0 0 1 34 34v6H0v-6A34 34 0 0 1 34 0z" fill="${c}"/>
+  ${logoBox(44,62,84,lt)}<text x="${W-48}" y="104" text-anchor="end" font-size="38" font-weight="900" fill="${c}">${co}</text>
+  <text x="${W-48}" y="134" text-anchor="end" font-size="15" fill="#777" letter-spacing="2">EMPLOYEE CARD · כרטיס עובד</text>
+  ${photo(48,180,170,220,26,null)}<circle cx="218" cy="400" r="20" fill="${c}"/>${emb(206,388,24,fg)}
+  <text x="${W-48}" y="226" text-anchor="end" font-size="46" font-weight="900" fill="#151515">${nm}</text>
+  <text x="${W-48}" y="266" text-anchor="end" font-size="24" fill="${c}" font-weight="800">${role}</text>
+  ${lbl(W-48,330,"מס׳ עובד · رقم العامل",no||"—","#151515")}${lbl(W-300,330,"בתוקף עד",ccFmt(cc.expires),"#151515")}
+  <path d="M260 450h${W-308}" stroke="#ececec" stroke-width="2"/>${`<text x="${W-48}" y="490" text-anchor="end" font-size="15" fill="#888">כרטיס עובד פנימי – אינו מסמך רשמי</text>`}
+  <rect x="${W-48-130}" y="500" width="130" height="8" rx="4" fill="${c}"/>`}
+ return `<svg xmlns="http://www.w3.org/2000/svg" ${sz} viewBox="0 0 ${W} ${H}" font-family="Heebo,'Segoe UI',Arial,sans-serif"><clipPath id="${u}r"><rect width="${W}" height="${H}" rx="34"/></clipPath><g clip-path="url(#${u}r)">${body}</g></svg>`}
+function ccHTML(cc){const u="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ccSVG(cc,{w:856,h:540}));
+ return `<div class="gcw ccw"><img alt="${ccE(cc.co)}" src="${u}"><div class="sweep"></div></div>`}
+/* most frequent saturated colour of the logo */
+function ccLogoColor(src){return new Promise(res=>{const im=new Image();im.onload=()=>{const cv=document.createElement("canvas");cv.width=cv.height=40;const x=cv.getContext("2d");x.drawImage(im,0,0,40,40);
+ const d=x.getImageData(0,0,40,40).data,B={};for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<40||mx<50||mn>225)continue;const k=(r>>5)+","+(g>>5)+","+(b>>5);(B[k]=B[k]||{n:0,r:0,g:0,b:0}).n++;B[k].r+=r;B[k].g+=g;B[k].b+=b}
+ const t=Object.values(B).sort((a,z)=>z.n-a.n)[0];res(t?"#"+[t.r,t.g,t.b].map(v=>Math.round(v/t.n).toString(16).padStart(2,"0")).join(""):null)};im.onerror=()=>res(null);im.src=src})}
+function ccLogoFit(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,320/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL("image/png"))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+let _cc=null;
+function ccNo(){return String(Math.floor(100000+Math.random()*900000))}
+function ccForm(id,preCo){const ex=id&&ccList().find(x=>x.id===id),tod=today0(),y1=_dS(_dU(tod)+365*864e5);
+ _cc=ex?JSON.parse(JSON.stringify(ex)):{id:uid(),co:preCo||"",type:"restaurant",color:"",style:"",role:roleInfo().he||"",no:ccNo(),issued:tod,expires:y1,_logo:null};
+ if(ex)_cc._logo=DOCS["clogo_"+ex.id]||null;ccDraw()}
+function ccPrev(){const o=Object.assign({},_cc),k="clogo_"+o.id,had=DOCS[k];if(_cc._logo)DOCS[k]=_cc._logo;else delete DOCS[k];const h=ccHTML(o);if(had)DOCS[k]=had;else if(!ccList().some(x=>x.id===o.id))delete DOCS[k];return h}
+function ccDraw(){const ty=CCT[_cc.type]||CCT.other,col=_cc.color||ty.c,st=_cc.style||ty.st;
+ const cols=[...new Set([ty.c,"#0f5a44","#0f3d63","#1e3a8a","#6d28d9","#be123c","#b23a1e","#d9480f","#b7791f","#0e7490","#111827"])];
+ modal(`<h2>🏢 ${t(_cc.id&&ccList().some(x=>x.id===_cc.id)?"ccEdit":"ccNew")}</h2>
+ <div class="ccpv" id="ccPv">${ccPrev()}</div>
+ <div class="f"><label>${t("ccCo")}</label><input id="ccCo" value="${ccE(_cc.co)}" placeholder="${t("ccCoPh")}" oninput="_cc.co=this.value;ccRe()"></div>
+ <label class="ccl">${t("ccType")}</label><div class="cctypes">${Object.entries(CCT).map(([k,v])=>`<button class="${_cc.type===k?"on":""}" onclick="_cc.type='${k}';ccDraw()"><i>${v.ic}</i><span>${t("cct_"+k)}</span></button>`).join("")}</div>
+ <label class="ccl">${t("ccLogo")}</label><div class="cclogo">${_cc._logo?`<img src="${_cc._logo}" alt="">`:`<i>${ty.ic}</i>`}<label class="btn sec">📷 ${t(_cc._logo?"ccLogoCh":"ccLogoUp")}<input type="file" accept="image/*" hidden onchange="ccLogo(this)"></label>${_cc._logo?`<button class="btn sec" onclick="_cc._logo=null;ccDraw()">🗑</button>`:""}</div>
+ <label class="ccl">${t("ccColor")}</label><div class="cccols">${cols.map(x=>`<button class="${col===x?"on":""}" style="background:${x}" onclick="_cc.color='${x}';ccDraw()" aria-label="${x}"></button>`).join("")}<label class="cccust" style="background:${col}">🎨<input type="color" value="${col}" onchange="_cc.color=this.value;ccDraw()"></label></div>
+ <label class="ccl">${t("ccStyle")}</label><div class="ccsts">${CCS.map(s=>{const o=Object.assign({},_cc,{style:s});return `<button class="${st===s?"on":""}" onclick="_cc.style='${s}';ccDraw()"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(ccSVG(o,{w:214,h:135}))}" alt=""><span>${t("ccs_"+s)}</span></button>`}).join("")}</div>
+ <div class="g2"><div class="f"><label>${t("ccRole")}</label><input value="${ccE(_cc.role)}" oninput="_cc.role=this.value;ccRe()"></div><div class="f"><label>${t("ccNo")}</label><input dir="ltr" value="${ccE(_cc.no)}" oninput="_cc.no=this.value.replace(/[^\\w-]/g,'').slice(0,12);ccRe()"></div></div>
+ <div class="g2"><div class="f"><label>${t("ccIss")}</label><input type="date" value="${_cc.issued}" onchange="_cc.issued=this.value;ccRe()"></div><div class="f"><label>${t("ccExp")}</label><input type="date" value="${_cc.expires}" onchange="_cc.expires=this.value;ccRe()"></div></div>
+ <div class="act"><button class="btn" onclick="ccSave()">✓ ${t("save")}</button><button class="btn sec" onclick="closeM()">${t("cancel")}</button></div>`)}
+function ccRe(){const p=document.getElementById("ccPv");if(p)p.innerHTML=ccPrev()}
+async function ccLogo(inp){const f=inp.files&&inp.files[0];if(!f)return;try{_cc._logo=await ccLogoFit(f);const c=await ccLogoColor(_cc._logo);if(c&&!_cc.color)_cc.color=c;else if(c)_cc.color=c;ccDraw()}catch(e){toast("⚠")}}
+function ccSave(){_cc.co=(_cc.co||"").trim();if(!_cc.co)return toast("⚠ "+t("ccCo"),2500);const L0=ccList(),i=L0.findIndex(x=>x.id===_cc.id),o=Object.assign({},_cc);delete o._logo;
+ if(!o.color)o.color=(CCT[o.type]||CCT.other).c;if(!o.style)o.style=(CCT[o.type]||CCT.other).st;
+ if(_cc._logo)DOCS["clogo_"+o.id]=_cc._logo;else delete DOCS["clogo_"+o.id];if(!saveDocs())return;
+ if(i>=0)L0[i]=o;else L0.push(o);save();closeM();go("idTab");vib([20,30,20]);toast("✓ "+t("ccDone"))}
+async function ccDel(id){if(!await ask(t("ccDelQ"),t("del"),true))return;D.ccards=ccList().filter(x=>x.id!==id);delete DOCS["clogo_"+id];saveDocs();save();document.querySelectorAll(".w2o").forEach(e=>e.remove());document.documentElement.classList.remove("w2lock");render()}
+async function ccPng(id){const cc=ccList().find(x=>x.id===id);if(!cc)return;const im=new Image();im.onload=async()=>{const cv=document.createElement("canvas");cv.width=1712;cv.height=1080;cv.getContext("2d").drawImage(im,0,0,1712,1080);
+ cv.toBlob(async b=>{const nm=(cc.co||"card").replace(/[\\/:*?"<>|]+/g,"")+"_card.png";if(!(await nativeShare(b,nm,"image/png","")))dlBlob(b,nm)},"image/png")};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ccSVG(cc,{w:1712,h:1080}))}
 /* ================== AUDIT LOG ================== */
 function audSnap(r){if(!r)return null;const o={s:r.start,e:r.end||null,k:kindOf(r),b:kindOf(r)==="work"?Math.round(brMs(r,r.end||r.start)/60000):0,n:r.note||""};if(r.place)o.p=r.place;if(r.dayPay!=null)o.w=r.dayPay;return o}
 function audLog(act,id,b,a){D.audit=D.audit||[];D.audit.push({ts:Date.now(),act,id,b,a});if(D.audit.length>500)D.audit=D.audit.slice(-500)}
