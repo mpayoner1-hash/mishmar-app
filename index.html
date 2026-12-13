@@ -1071,6 +1071,16 @@ html.dark .promo .prglow{opacity:.34}
 .pagr{cursor:grab;color:var(--mu);font-weight:900}.pasf{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12.5px;min-width:0}.pasf select{padding:2px 4px;width:auto}.pasf input[type=color]{width:28px;height:22px;padding:0;border:0;background:none;vertical-align:middle}
 .pabt{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pabt .btn{margin:0;padding:6px 8px;min-width:0}
 .sw{position:relative;display:inline-block;width:42px;height:24px;vertical-align:middle;margin-inline-start:auto}.sw input{display:none}.sw span{position:absolute;inset:0;border-radius:20px;background:var(--bd);transition:.2s}.sw span:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+span{background:var(--g)}.sw input:checked+span:after{inset-inline-start:21px}
+
+/* v72: slider sits under the profile card, same rhythm as the cards, dots inside the banner */
+.promo{margin:0 0 var(--sp,12px)}
+.promo .prv{border-radius:18px}
+.promo .prglow{inset:14% 10% -4%;filter:blur(24px);opacity:.3}
+html.dark .promo .prglow{opacity:.24}
+.prdots{position:absolute;left:0;right:0;bottom:8px;margin:0;z-index:2;pointer-events:none}
+.prdots button{pointer-events:auto;background:rgba(255,255,255,.4);width:6px;height:6px}
+.prdots button.on{width:22px;background:rgba(255,255,255,.28)}
+.promo .prtx{padding-bottom:12px}
 </style>
 
 </head>
@@ -2645,7 +2655,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="71";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="72";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -3464,8 +3474,8 @@ function promoBlock(d,preview){if(!preview&&(ADMIN_MODE||SHARED||!D.s.name))retu
   <div class="prshade"></div>
   <div class="prtx">${prOverlay(x)}</div>
   ${S.length>1?`<button class="prpp" onclick="event.stopPropagation();prToggle()" aria-label="${t("prPause")}">${_prPause?"▶":"❚❚"}</button>`:""}
- </div>
  ${S.length>1?`<div class="prdots">${S.map((y,i)=>`<button class="${i===_prI?"on":""}" onclick="prGo(${i})" aria-label="${i+1}"><i style="animation-duration:${(+y.s.dur||5)}s"></i></button>`).join("")}</div>`:""}
+ </div>
  </section>`}
 function prEl(){return document.getElementById("promo")||document.getElementById("promoPv")}
 function prGo(i,dir){const el=prEl();if(!el)return;const S=prSlides(el.id==="promoPv"?window._prDraft:null);if(!S.length)return;_prI=(i+S.length)%S.length;const x=S[_prI];
@@ -3481,7 +3491,7 @@ function prMount(){const el=prEl();if(!el)return prStop();const v=el.querySelect
  v.onpointermove=e=>{if(x0===null)return;const dx=e.clientX-x0;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-y0))mv=true;if(mv)v.style.setProperty("--dx",dx+"px")};
  v.onpointerup=v.onpointercancel=e=>{if(x0===null)return;const dx=e.clientX-x0;v.style.removeProperty("--dx");x0=null;
   if(mv&&Math.abs(dx)>40){const rtl=document.documentElement.dir==="rtl";prGo(_prI+((dx<0)!==rtl?1:-1),dx<0?1:-1);return}
-  if(!mv&&!e.target.closest(".prpp")&&e.type==="pointerup")prOpen()};
+  if(!mv&&!e.target.closest(".prpp,.prdots")&&e.type==="pointerup")prOpen()};
  if(_prIO)_prIO.disconnect();if(window.IntersectionObserver){_prIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)prPlay();else prStop()})},{threshold:.3});_prIO.observe(el)}
  prPlay()}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)prStop();else if(prEl())prPlay()});
@@ -3718,7 +3728,7 @@ function vHome(){
  else if(homeTab==="tools")body=` <div class="card"><h2>📶 NFC</h2>${nfcBox()}</div><div class="card"><h2>🧮 ${t("qcalc")}</h2><div class="g2"><div class="f"><label>${t("calcFrom")}</label>${tField("qF",D.s.qF||"08:00")}</div><div class="f"><label>${t("calcTo")}</label>${tField("qT",D.s.qT||"16:00")}</div></div>
  <div class="f"><label>☕ ${t("brkMin")}</label><input id="qB" type="number" min="0" step="5" inputmode="numeric" value="0"></div><div class="qres" id="qR"></div></div>`;
  else{const it=feedItems();body=`${wizCard()}${tplBar()}${planCard()}${weekCard()}${it.length?it.slice(0,feedN).map(postHTML).join("")+(it.length>feedN?`<button class="btn sec w" onclick="feedN+=25;render()">${t("feedMore")}</button>`:""):`<div class="card empty">${t("feedEmpty")}</div>`}`}
- $("#main").innerHTML=`${promoBlock()}${homeAlerts()}${profHead()}${goalCard()}${status}<div class="htabs ${isSimple()?"hid":""}">${[["feed","news","hFeed"],["stats","chart","hStats"],["tools","tools","hTools"]].map(([k,i,l])=>`<button class="${homeTab===k?"on":""}" onclick="homeTab='${k}';render()">${IC(i,homeTab===k?"act":"")} ${t(l)}</button>`).join("")}</div>${body}`;
+ $("#main").innerHTML=`${homeAlerts()}${profHead()}${promoBlock()}${goalCard()}${status}<div class="htabs ${isSimple()?"hid":""}">${[["feed","news","hFeed"],["stats","chart","hStats"],["tools","tools","hTools"]].map(([k,i,l])=>`<button class="${homeTab===k?"on":""}" onclick="homeTab='${k}';render()">${IC(i,homeTab===k?"act":"")} ${t(l)}</button>`).join("")}</div>${body}`;
  if(homeTab==="tools")bindQ();setTimeout(badgeCheck,700);
 }
 function bindQ(){const run=()=>{const f=$("#qF").value,to=$("#qT").value,br=Math.max(0,+$("#qB").value||0);if(!f||!to){$("#qR").innerHTML="—";return}
