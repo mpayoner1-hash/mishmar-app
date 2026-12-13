@@ -77,16 +77,23 @@ public class MainActivity extends Activity {
         takeIntent(getIntent());
         getWindow().setStatusBarColor(0xFF0B0B0B);
         web = new WebView(this);
-        setContentView(web);
-        /* targetSdk 35+: Android 15+ draws apps edge-to-edge – keep the page clear of the status bar, navigation bar and keyboard */
+        /* Android 15+ (targetSdk 35+) draws apps edge-to-edge. The WebView sits inside a frame that takes the
+           status bar, navigation bar, display cutout and keyboard as padding, so the page never goes under them. */
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+        root.setBackgroundColor(0xFF0B0B0B);
+        root.addView(web, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        setContentView(root);
         getWindow().getDecorView().setBackgroundColor(0xFF0B0B0B);
         if (Build.VERSION.SDK_INT >= 30) {
-            web.setOnApplyWindowInsetsListener((v, insets) -> {
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
                 android.graphics.Insets b = insets.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
                 android.graphics.Insets k = insets.getInsets(android.view.WindowInsets.Type.ime());
                 v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, k.bottom));
-                return insets;
+                return android.view.WindowInsets.CONSUMED;
             });
+            root.requestApplyInsets();
+        } else {
+            root.setFitsSystemWindows(true);
         }
 
         WebSettings s = web.getSettings();
