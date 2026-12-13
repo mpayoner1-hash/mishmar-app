@@ -25,7 +25,7 @@
     </queries>
 
     <application
-        android:label="משמר הבטחון"
+        android:label="يومي"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
@@ -55,7 +55,7 @@
                 <data android:scheme="mishmar" />
             </intent-filter>
         </activity>
-        <receiver android:name=".ShiftWidget" android:exported="true" android:label="משמר הבטחון">
+        <receiver android:name=".ShiftWidget" android:exported="true" android:label="يومي">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
