@@ -955,6 +955,14 @@ html.dark .pfx{color:#f0c27a}html.dark .wks .fxc{background:#2a2112;color:#f0c27
 html.dark .map.ml canvas{filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.95)}
 html.dark .mpop .maplibregl-popup-content{background:#1a221e;color:#e4ece7}
 .maplibregl-ctrl-top-left{top:62px}
+.rwc{border:1.5px solid var(--g);border-radius:16px;padding:12px;margin:8px 0;background:linear-gradient(135deg,var(--gl),transparent 70%)}
+.rwh{display:flex;gap:10px;align-items:center}.rwh small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}.rwi{font-size:26px;line-height:1}
+.rwbar{height:10px;border-radius:6px;background:var(--bg);overflow:hidden;margin:10px 0 6px}.rwbar i{display:block;height:100%;background:var(--g);border-radius:6px;transition:width .6s}
+.rwn{font-size:13px;color:var(--mu)}.rwok{font-weight:800;color:var(--g2);margin:10px 0 4px}
+.rwc .lnk,.lnk{background:none;border:0;color:var(--g2);font:inherit;font-size:12.5px;text-decoration:underline;padding:6px 0 0;cursor:pointer}
+.rwp{background:#111;color:#fff;border-radius:12px;padding:10px 12px;font-weight:700;font-size:13.5px;margin-bottom:8px;cursor:pointer}
+.pnag.rwg{background:#111;color:#fff}.rwt{padding-inline-start:20px;font-size:13.5px;line-height:1.6}.rwt li{margin-bottom:6px}
+.rwpl{display:flex;gap:6px;margin:8px 0}.rwpl button{flex:1;padding:11px;border-radius:12px;border:1.5px solid var(--bd,#dde3df);background:var(--card,#fff);font:inherit;font-weight:700;color:inherit}.rwpl button.on{border-color:var(--g);background:var(--gl);color:var(--g2)}
 </style>
 </head>
 <body>
@@ -1017,6 +1025,9 @@ Object.assign(T.en,{"dlyW": "daily", "dlyOne": "daily", "dlyShifts": "Daily-wage
 Object.assign(T.ar,{"mSearch": "ابحث عن عنوان أو مكان…", "mFit": "بيّن كل الأماكن", "mAdd": "أضف مكان عمل هون", "mLong": "اضغط مطوّل على الخريطة لتضيف مكان عمل · حرّك بإصبعين لتلف وتميل"});
 Object.assign(T.he,{"mSearch": "חיפוש כתובת או מקום…", "mFit": "הצג את כל המקומות", "mAdd": "הוספת מקום עבודה כאן", "mLong": "לחיצה ארוכה על המפה מוסיפה מקום עבודה · שתי אצבעות לסיבוב והטיה"});
 Object.assign(T.en,{"mSearch": "Search an address or place…", "mFit": "Show all places", "mAdd": "Add a workplace here", "mLong": "Long-press the map to add a workplace · two fingers to rotate and tilt"});
+Object.assign(T.ar,{"rwT": "هدية سنة الاشتراك", "rwSub": "كمّل سنة اشتراك مدفوع وخذ لعبة GTA VI هدية – مضمونة لكل مشترك، مش قرعة", "rwDays": "يوم اشتراك", "rwWon": "كمّلت سنة! لعبة GTA VI إلك", "rwGet": "اطلب هديتك", "rwSentN": "طلبت {n} هدية", "rwPromo": "اشترك سنة كاملة وخذ GTA VI هدية مضمونة · الشروط", "rwRules": "شروط الهدية", "rwPick": "على أي جهاز بدك اللعبة؟", "rwHow": "رح يفتح واتساب مع رسالة فيها أكواد اشتراكك للتحقق. بنبعتلك كود اللعبة الرقمي خلال 14 يوم عمل.", "rwSend": "ابعت الطلب", "rwMsg": "🎁 طلب هدية سنة الاشتراك", "rwDone": "انبعت الطلب – بنرد عليك قريب", "rwR1": "الهدية لكل مشترك – شخصي أو عن طريق شركة/مطعم – بيكمّل 365 يوم اشتراك مدفوع. مش قرعة ومش حظ: كل واحد بيكمّل بياخد.", "rwR2": "بتنحسب بس الأيام اللي مرّت فعلاً تحت كود تفعيل مدفوع وموقّع. فترة التجربة المجانية ما بتنحسب.", "rwR3": "الأيام ما لازم تكون ورا بعض. لو توقفت ورجعت، الأيام بتنجمع.", "rwR4": "الهدية: كود رقمي للعبة GTA VI لجهاز PS5 أو Xbox Series X|S حسب اختيارك. ما في بديل نقدي.", "rwR5": "هدية وحدة عن كل 365 يوم اشتراك. بعد ما تطلبها العدّاد بيبدأ من جديد.", "rwR6": "المشترك عن طريق شركة لازم يكون من ضمن عمال الشركة المسجلين بالاشتراك. منتحقق قبل ما نبعت.", "rwR7": "ممكن نغيّر أو نوقف البرنامج مع إعلان مسبق، بس الأيام اللي جمعتها لحد هداك اليوم بتضل محفوظة.", "rwOrg": "المنظّم: Nashash Global LTD. لعبة GTA VI علامة تجارية لأصحابها، وما في علاقة بينهم وبين التطبيق."});
+Object.assign(T.he,{"rwT": "מתנת שנת מנוי", "rwSub": "משלימים שנת מנוי בתשלום ומקבלים את GTA VI במתנה – מובטח לכל מנוי, לא הגרלה", "rwDays": "ימי מנוי", "rwWon": "השלמת שנה! GTA VI שלך", "rwGet": "לקבלת המתנה", "rwSentN": "ביקשת {n} מתנות", "rwPromo": "מנוי לשנה שלמה = GTA VI במתנה מובטחת · תנאים", "rwRules": "תנאי המתנה", "rwPick": "לאיזו קונסולה?", "rwHow": "ייפתח וואטסאפ עם הודעה שכוללת את קודי המנוי שלך לאימות. קוד המשחק הדיגיטלי יישלח תוך 14 ימי עסקים.", "rwSend": "שליחת הבקשה", "rwMsg": "🎁 בקשת מתנת שנת מנוי", "rwDone": "הבקשה נשלחה – נחזור אליך בקרוב", "rwR1": "המתנה ניתנת לכל מנוי – פרטי או דרך חברה/מסעדה – שמשלים 365 ימי מנוי בתשלום. אין הגרלה ואין מזל: כל מי שמשלים מקבל.", "rwR2": "נספרים רק ימים שעברו בפועל תחת קוד הפעלה חתום בתשלום. תקופת הניסיון לא נספרת.", "rwR3": "הימים לא חייבים להיות רצופים. הפסקת וחזרת – הימים מצטברים.", "rwR4": "המתנה: קוד דיגיטלי למשחק GTA VI ל‑PS5 או Xbox Series X|S לבחירתך. אין חלופה כספית.", "rwR5": "מתנה אחת לכל 365 ימי מנוי. אחרי הבקשה המונה מתחיל מחדש.", "rwR6": "מנוי דרך חברה חייב להיות בין העובדים הרשומים במנוי החברה. נבדוק לפני השליחה.", "rwR7": "ניתן לשנות או להפסיק את התוכנית בהודעה מראש, אך הימים שנצברו עד אז נשמרים.", "rwOrg": "המארגנת: Nashash Global LTD. GTA VI הוא סימן מסחרי של בעליו, ואין קשר בינם לבין האפליקציה."});
+Object.assign(T.en,{"rwT": "Subscription-year gift", "rwSub": "Complete a paid year and get GTA VI as a gift – guaranteed for every subscriber, not a draw", "rwDays": "subscribed days", "rwWon": "You completed a year! GTA VI is yours", "rwGet": "Claim your gift", "rwSentN": "{n} gift(s) claimed", "rwPromo": "Subscribe a full year and get GTA VI, guaranteed · terms", "rwRules": "Gift terms", "rwPick": "Which console?", "rwHow": "WhatsApp will open with a message containing your subscription codes for verification. The digital game code is sent within 14 business days.", "rwSend": "Send request", "rwMsg": "🎁 Subscription-year gift request", "rwDone": "Request sent – we'll get back to you soon", "rwR1": "Every subscriber – personal or through a company/restaurant – who completes 365 paid subscription days gets the gift. No draw, no luck: everyone who completes it receives it.", "rwR2": "Only days that actually passed under a signed paid activation code count. The free trial doesn't.", "rwR3": "Days don't have to be in a row. Pause and come back – they add up.", "rwR4": "The gift: a digital GTA VI code for PS5 or Xbox Series X|S, your choice. No cash alternative.", "rwR5": "One gift per 365 subscribed days. After claiming, the counter starts again.", "rwR6": "Company subscribers must be among the workers registered in the company plan. We check before sending.", "rwR7": "We may change or end the program with advance notice, but the days you collected until then are kept.", "rwOrg": "Organizer: Nashash Global LTD. GTA VI is a trademark of its owners, who are not connected to this app."});
 const KEY="mishmar_worker_clock_v1";
 const DEF_RIGHTS={mode:"legal",reg:8,nightReg:7,ot1h:2,ot1:125,ot2:150,fri:100,sat:150,hol:150,holOn:true,brk:0,dayRate:350};
 let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.recs)return d}catch(e){}return{recs:[],places:[],s:{}}})();
@@ -2473,7 +2484,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="62";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="63";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -2849,7 +2860,7 @@ const LIC_PUB={"kty": "EC", "crv": "P-256", "x": "02ELDUKnbL46MKxbDr5KY9Sh4d9S8J
 let _licV=null;/* null = not checked yet, true/false after the signature check */
 function licParse(code){const m=String(code||"").replace(/\s+/g,"").match(/MH1\.([\w-]+)\.([\w-]+)/);if(!m)return null;
  try{const raw=new TextDecoder().decode(unb64u(m[1])),f=raw.split("|");
-  const o=f[0]==="p"?{t:"p",a:f[1],e:f[2],i:f[3]}:f[0]==="c"?{t:"c",c:f[1],n:+f[2]||0,e:f[3],i:f[4]}:null;if(!o||!/^\d{4}-\d\d-\d\d$/.test(o.e))return null;
+  const o=f[0]==="p"?{t:"p",a:f[1],e:f[2],i:f[3],s:f[4]}:f[0]==="c"?{t:"c",c:f[1],n:+f[2]||0,e:f[3],i:f[4],s:f[5]}:null;if(!o||!/^\d{4}-\d\d-\d\d$/.test(o.e))return null;
   o.code="MH1."+m[1]+"."+m[2];o.msg=m[1];o.sig=m[2];return o}catch(e){return null}}
 async function licVerify(o){try{if(!o||!crypto.subtle)return false;const k=await crypto.subtle.importKey("jwk",LIC_PUB,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
  return await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,unb64u(o.sig),new TextEncoder().encode(o.msg))}catch(e){return false}}
@@ -2865,7 +2876,7 @@ async function licActivate(code){const o=licParse(code);if(!o)return toast("⛔ 
  if(!await licVerify(o))return toast("⛔ "+t("licBad"),3500);
  if(o.e<today0())return toast("⛔ "+t("licOld"),3500);
  if(o.t==="p"&&(!D.acc||o.a!==D.acc.id))return toast("⛔ "+t("licOther"),4500);
- D.lic={code:o.code,at:Date.now()};_licP=null;_licV=true;save();closeM();vib([60,40,60]);render();
+ D.lic={code:o.code,at:Date.now()};_licP=null;_licV=true;_rwV[o.code]=true;licHist();save();closeM();vib([60,40,60]);render();
  modal(`<div class="gate"><div class="gic">⭐</div><h2>${t("licOk")}</h2><p class="muted">${o.t==="c"?t("licCo").replace("{c}",esc(o.c)):t("licMe")}<br>${t("licUntil")} <b class="ltr">${fmtD(o.e)}</b></p><button class="btn w" onclick="closeM()">${t("close")}</button></div>`)}
 function licCodeForm(){modal(`<h2>🔑 ${t("licEnter")}</h2><div class="hint" style="margin-top:0">${t("licEnterH")}</div><textarea id="licC" rows="3" dir="ltr" style="width:100%;font-family:monospace;font-size:13px" placeholder="MH1.xxxx.xxxx"></textarea>
  <div class="act"><button class="btn sec" onclick="closeM()">${t("cancel")}</button><button class="btn" onclick="licActivate($('#licC').value)">✓ ${t("licAct")}</button></div>`);
@@ -2890,8 +2901,8 @@ function planStatus(){const P=plan();
  if(P.k==="c")return `<div class="pst on">🏢 ${t("stCo").replace("{c}",esc(P.co))} · ${t("licUntil")} <b class="ltr">${fmtD(P.until)}</b></div>`;
  if(P.k==="trial")return `<div class="pst tr">🎁 ${t("stTrial").replace("{n}",P.left)}</div>`;
  return `<div class="pst fr">${t("stFree")}</div>`}
-function planBox(){return planStatus()+(plan().k==="p"||plan().k==="c"?`<button class="btn sec w sm" onclick="licCodeForm()">🔑 ${t("licEnter")}</button>`:plansHTML())}
-function paywall(){modal(`<h2>⭐ ${t("pwT")}</h2><div class="hint" style="margin-top:0">${t("pwH")}</div>${planStatus()}${plansHTML()}<button class="btn sec w" style="margin-top:8px" onclick="closeM()">${t("close")}</button>`)}
+function planBox(){return planStatus()+rwCard()+(plan().k==="p"||plan().k==="c"?`<button class="btn sec w sm" onclick="licCodeForm()">🔑 ${t("licEnter")}</button>`:plansHTML())}
+function paywall(){modal(`<h2>⭐ ${t("pwT")}</h2><div class="hint" style="margin-top:0">${t("pwH")}</div>${planStatus()}${rwPromo()}${plansHTML()}<button class="btn sec w" style="margin-top:8px" onclick="closeM()">${t("close")}</button>`)}
 function planNag(){const P=plan(),l=D.lic;if(ADMIN_MODE||SHARED||!D.s.name||(l&&_licV===null))return "";
  if(P.k==="trial"&&P.left<=3)return `<div class="pnag" onclick="paywall()">🎁 ${t("stTrial").replace("{n}",P.left)} · <b>${t("plSee")}</b></div>`;
  if(P.k==="free"&&(l||D.s.trial0))return `<div class="pnag fr" onclick="paywall()">⭐ ${t(l?"nagOld":"nagFree")} · <b>${t("plSee")}</b></div>`;
@@ -3200,6 +3211,41 @@ function mapFallback(rs){const el=$("#mapEl");if(!el)return;const c=(active()&&a
  mapObj=makeMap(el,c.lat,c.lng,D.places.length||rs.length?15:12);D.places.forEach(p=>mapObj.items.push({k:"circ",lat:p.lat,lng:p.lng,r:p.r||200}));rs.forEach(r=>mapObj.items.push({k:"dot",lat:r.sLoc.lat,lng:r.sLoc.lng,rec:r}));
  D.places.forEach(p=>mapObj.items.push({k:"pin",lat:p.lat,lng:p.lng,label:p.name,place:p}));mapObj.onTap=it=>{if(it.place)mlPlace(it.place);else if(it.rec)recForm(it.rec.id)};mapObj.draw();
  const m3=$("#m3d");if(m3)m3.style.display="none";const ad=$("#mAdd");if(ad)ad.onclick=()=>{const c2=mapObj.center();mlAddAt(c2.lat,c2.lng)};const fi=$("#mFit");if(fi)fi.onclick=()=>{const p=D.places[0];if(p)mapObj.set(p.lat,p.lng,15)}}
+
+/* ================== v63: loyalty reward – a full year of paid subscription = GTA VI, guaranteed for everyone (no draw, no luck) ================== */
+const RW_DAYS=365,RW_PLAT=["PS5","Xbox Series X|S"];
+let _rwV={};/* code -> signature ok */
+function licHist(){const h=D.lics||(D.lics=[]);const c=D.lic&&D.lic.code;if(c&&!h.includes(c)){h.push(c);save()}return h}
+async function rwCheck(){let ch=0;for(const c of licHist())if(_rwV[c]===undefined){_rwV[c]=await licVerify(licParse(c));ch=1}if(ch)try{render()}catch(e){}}
+const _dd=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5)+1;
+/* days actually covered by signed paid codes (personal for this account, or the company code the worker entered), overlaps counted once, only up to today */
+function rwDays(){const t0=today0(),iv=[];
+ for(const c of licHist()){const o=licParse(c);if(!o||_rwV[c]!==true)continue;if(o.t==="p"&&D.acc&&o.a!==D.acc.id)continue;
+  const st=/^\d{4}-\d\d-\d\d$/.test(o.s||"")?o.s:o.i,en=o.e<t0?o.e:t0;if(st&&st<=en)iv.push([st,en])}
+ iv.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);let n=0,cs=null,ce=null;
+ for(const[a,b]of iv){if(cs===null){cs=a;ce=b}else if(a<=ce){if(b>ce)ce=b}else{n+=_dd(cs,ce);cs=a;ce=b}}
+ if(cs!==null)n+=_dd(cs,ce);return n}
+function rwState(){const d=rwDays(),earned=Math.floor(d/RW_DAYS),sent=Math.min(D.s.rwSent||0,earned);return{d,earned,avail:earned-sent,cur:d-earned*RW_DAYS}}
+function rwCard(){if(SHARED)return "";const R=rwState(),pct=Math.round(R.cur/RW_DAYS*100);
+ return `<div class="rwc"><div class="rwh"><span class="rwi">🎮</span><div><b>${t("rwT")}</b><small>${t("rwSub")}</small></div></div>
+ ${R.avail>0?`<div class="rwok">🎉 ${t("rwWon")}</div><button class="btn w" onclick="rwClaim()">🎁 ${t("rwGet")}</button>`
+ :`<div class="rwbar"><i style="width:${pct}%"></i></div><div class="rwn"><b class="ltr">${R.cur}/${RW_DAYS}</b> ${t("rwDays")}${(D.s.rwSent||0)>0?` · ✓ ${t("rwSentN").replace("{n}",D.s.rwSent)}`:""}</div>`}
+ <button class="lnk" onclick="rwTerms()">${t("rwRules")}</button></div>`}
+function rwPromo(){return `<div class="rwp" onclick="rwTerms()">🎮 ${t("rwPromo")}</div>`}
+function rwNag(){if(ADMIN_MODE||SHARED||!D.s.name)return "";const R=rwState();if(R.avail<1)return "";
+ return `<div class="pnag rwg" onclick="rwClaim()">🎮 ${t("rwWon")} · <b>${t("rwGet")}</b></div>`}
+function rwClaim(){const R=rwState();if(R.avail<1)return rwTerms();
+ modal(`<div class="gate"><div class="gic">🎮</div><h2>${t("rwWon")}</h2><p class="muted">${t("rwPick")}</p>
+ <div class="seg rwpl">${RW_PLAT.map((p,i)=>`<button class="${i?"":"on"}" onclick="document.querySelectorAll('.rwpl button').forEach(b=>b.classList.toggle('on',b===this))">${p}</button>`).join("")}</div>
+ <p class="muted" style="font-size:12.5px">${t("rwHow")}</p>
+ <button class="btn w" onclick="rwSend()">💬 ${t("rwSend")}</button><button class="btn sec w" onclick="closeM()">${t("cancel")}</button></div>`)}
+function rwSend(){const R=rwState(),a=D.acc||{},pl=($(".rwpl button.on")||{}).textContent||RW_PLAT[0];
+ const codes=licHist().filter(c=>_rwV[c]===true);
+ const msg=`${t("rwMsg")}\n🎮 GTA VI · ${pl}\n${t("accId")}: ${a.id||""}\n${D.s.name||""} ${a.phone?phoneLocal(a.phone):""}\n${t("rwDays")}: ${R.d}\n\n${codes.join("\n")}`;
+ D.s.rwSent=R.earned;save();closeM();render();openExt("https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(msg));toast("✓ "+t("rwDone"),4500)}
+function rwTerms(){modal(`<h2>🎮 ${t("rwT")}</h2><ol class="rwt">${[1,2,3,4,5,6,7].map(i=>`<li>${t("rwR"+i)}</li>`).join("")}</ol>
+ <div class="hint">${t("rwOrg")}</div><button class="btn w" onclick="closeM()">${t("close")}</button>`)}
+setTimeout(rwCheck,900);
 /* ================== AUDIT LOG ================== */
 function audSnap(r){if(!r)return null;const o={s:r.start,e:r.end||null,k:kindOf(r),b:kindOf(r)==="work"?Math.round(brMs(r,r.end||r.start)/60000):0,n:r.note||""};if(r.place)o.p=r.place;if(r.dayPay!=null)o.w=r.dayPay;return o}
 function audLog(act,id,b,a){D.audit=D.audit||[];D.audit.push({ts:Date.now(),act,id,b,a});if(D.audit.length>500)D.audit=D.audit.slice(-500)}
@@ -3241,7 +3287,7 @@ function agTick(l){if(l.acc>250)return;const a=active(),np=nearPlace(l),day=ymd(
 function agDismiss(){if(!agSug)return;const a=active();if(agSug.k==="in")agSeen["in"+agSug.p.id]=ymd(new Date());else if(a)agSeen["out"+a.id]=1;agSug=null;render()}
 function agAct(){const k=agSug&&agSug.k;agDismiss();if(k==="in")doStart();else if(k==="out")doEnd()}
 document.addEventListener("visibilitychange",()=>setTimeout(agStart,300));
-function homeAlerts(){setTimeout(nearCheck,600);let h=seasonBanner()+planNag()+minWageCard();setTimeout(agStart,0);
+function homeAlerts(){setTimeout(nearCheck,600);let h=seasonBanner()+planNag()+rwNag()+minWageCard();setTimeout(agStart,0);
  if(agSug)h+=`<div class="alertb geo"><span>📍 <b>${agSug.k==="in"?t("agIn").replace("{p}",esc(agSug.p.name)):t("agOutT").replace("{p}",esc(agSug.p.name))}</b><br><small>${agSug.k==="in"?t("agInQ"):t("agOutQ")}</small></span>
   <div class="fbtn"><button class="btn sm${agSug.k==="out"?" red":""}" onclick="agAct()">${agSug.k==="in"?"▶ "+t("start"):"■ "+t("end")}</button><button class="btn sec sm" onclick="agDismiss()">${t("agNo")}</button></div></div>`;const ao=active(),lim=(D.s.remEnd!=null?+D.s.remEnd:12)||12;
  if(ao&&!ao.longOk&&Date.now()-ao.start>lim*36e5){const te=ao.start+typicalMin(ao)*6e4;const hh=Math.floor((Date.now()-ao.start)/36e5);h+=`<div class="alertb bad forgot"><span>⏰ <b>${t("forgotT").replace("{h}",hh)}</b><br><small>${t("forgotS")} ${fT(ao.start)} · ${dmy(ao.start)}</small></span>
