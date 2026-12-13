@@ -963,6 +963,14 @@ html.dark .mpop .maplibregl-popup-content{background:#1a221e;color:#e4ece7}
 .rwp{background:#111;color:#fff;border-radius:12px;padding:10px 12px;font-weight:700;font-size:13.5px;margin-bottom:8px;cursor:pointer}
 .pnag.rwg{background:#111;color:#fff}.rwt{padding-inline-start:20px;font-size:13.5px;line-height:1.6}.rwt li{margin-bottom:6px}
 .rwpl{display:flex;gap:6px;margin:8px 0}.rwpl button{flex:1;padding:11px;border-radius:12px;border:1.5px solid var(--bd,#dde3df);background:var(--card,#fff);font:inherit;font-weight:700;color:inherit}.rwpl button.on{border-color:var(--g);background:var(--gl);color:var(--g2)}
+.ptn{text-align:center;min-width:56px}.ptn b{display:block;font-size:22px;color:var(--g2);line-height:1.1}.ptn small{font-size:11px;color:var(--mu)}
+.ptbar{position:relative;height:10px;border-radius:6px;background:var(--bg);margin:16px 6px 8px}.ptbar i{display:block;height:100%;background:var(--g);border-radius:6px;transition:width .6s}
+.ptbar b{position:absolute;top:50%;transform:translate(50%,-50%);font-size:15px;filter:grayscale(1);opacity:.55;line-height:1}[dir=ltr] .ptbar b{transform:translate(-50%,-50%)}.ptbar b.ok{filter:none;opacity:1}
+.ptbig{font-size:46px;font-weight:900;text-align:center;color:var(--g2);line-height:1.1;margin:4px 0}
+.ptcat{display:flex;flex-direction:column;gap:8px;margin:12px 0}.ptr{display:flex;gap:10px;align-items:center;border:1.5px solid var(--bd,#dde3df);border-radius:14px;padding:10px}.ptr.on{border-color:var(--g);background:var(--gl)}
+.ptr small{display:block;color:var(--mu);font-size:12px;margin-top:2px}.ptic{font-size:24px}.ptr .btn{width:auto;min-width:70px;margin:0}
+.pth{font-size:15px;margin:14px 0 6px}.pte{display:flex;gap:8px;font-size:13.5px;margin-bottom:6px;align-items:flex-start}
+.rwc{cursor:pointer}
 </style>
 </head>
 <body>
@@ -1025,9 +1033,9 @@ Object.assign(T.en,{"dlyW": "daily", "dlyOne": "daily", "dlyShifts": "Daily-wage
 Object.assign(T.ar,{"mSearch": "ابحث عن عنوان أو مكان…", "mFit": "بيّن كل الأماكن", "mAdd": "أضف مكان عمل هون", "mLong": "اضغط مطوّل على الخريطة لتضيف مكان عمل · حرّك بإصبعين لتلف وتميل"});
 Object.assign(T.he,{"mSearch": "חיפוש כתובת או מקום…", "mFit": "הצג את כל המקומות", "mAdd": "הוספת מקום עבודה כאן", "mLong": "לחיצה ארוכה על המפה מוסיפה מקום עבודה · שתי אצבעות לסיבוב והטיה"});
 Object.assign(T.en,{"mSearch": "Search an address or place…", "mFit": "Show all places", "mAdd": "Add a workplace here", "mLong": "Long-press the map to add a workplace · two fingers to rotate and tilt"});
-Object.assign(T.ar,{"rwT": "هدية سنة الاشتراك", "rwSub": "كمّل سنة اشتراك مدفوع وخذ لعبة GTA VI هدية – مضمونة لكل مشترك، مش قرعة", "rwDays": "يوم اشتراك", "rwWon": "كمّلت سنة! لعبة GTA VI إلك", "rwGet": "اطلب هديتك", "rwSentN": "طلبت {n} هدية", "rwPromo": "اشترك سنة كاملة وخذ GTA VI هدية مضمونة · الشروط", "rwRules": "شروط الهدية", "rwPick": "على أي جهاز بدك اللعبة؟", "rwHow": "رح يفتح واتساب مع رسالة فيها أكواد اشتراكك للتحقق. بنبعتلك كود اللعبة الرقمي خلال 14 يوم عمل.", "rwSend": "ابعت الطلب", "rwMsg": "🎁 طلب هدية سنة الاشتراك", "rwDone": "انبعت الطلب – بنرد عليك قريب", "rwR1": "الهدية لكل مشترك – شخصي أو عن طريق شركة/مطعم – بيكمّل 365 يوم اشتراك مدفوع. مش قرعة ومش حظ: كل واحد بيكمّل بياخد.", "rwR2": "بتنحسب بس الأيام اللي مرّت فعلاً تحت كود تفعيل مدفوع وموقّع. فترة التجربة المجانية ما بتنحسب.", "rwR3": "الأيام ما لازم تكون ورا بعض. لو توقفت ورجعت، الأيام بتنجمع.", "rwR4": "الهدية: كود رقمي للعبة GTA VI لجهاز PS5 أو Xbox Series X|S حسب اختيارك. ما في بديل نقدي.", "rwR5": "هدية وحدة عن كل 365 يوم اشتراك. بعد ما تطلبها العدّاد بيبدأ من جديد.", "rwR6": "المشترك عن طريق شركة لازم يكون من ضمن عمال الشركة المسجلين بالاشتراك. منتحقق قبل ما نبعت.", "rwR7": "ممكن نغيّر أو نوقف البرنامج مع إعلان مسبق، بس الأيام اللي جمعتها لحد هداك اليوم بتضل محفوظة.", "rwOrg": "المنظّم: Nashash Global LTD. لعبة GTA VI علامة تجارية لأصحابها، وما في علاقة بينهم وبين التطبيق."});
-Object.assign(T.he,{"rwT": "מתנת שנת מנוי", "rwSub": "משלימים שנת מנוי בתשלום ומקבלים את GTA VI במתנה – מובטח לכל מנוי, לא הגרלה", "rwDays": "ימי מנוי", "rwWon": "השלמת שנה! GTA VI שלך", "rwGet": "לקבלת המתנה", "rwSentN": "ביקשת {n} מתנות", "rwPromo": "מנוי לשנה שלמה = GTA VI במתנה מובטחת · תנאים", "rwRules": "תנאי המתנה", "rwPick": "לאיזו קונסולה?", "rwHow": "ייפתח וואטסאפ עם הודעה שכוללת את קודי המנוי שלך לאימות. קוד המשחק הדיגיטלי יישלח תוך 14 ימי עסקים.", "rwSend": "שליחת הבקשה", "rwMsg": "🎁 בקשת מתנת שנת מנוי", "rwDone": "הבקשה נשלחה – נחזור אליך בקרוב", "rwR1": "המתנה ניתנת לכל מנוי – פרטי או דרך חברה/מסעדה – שמשלים 365 ימי מנוי בתשלום. אין הגרלה ואין מזל: כל מי שמשלים מקבל.", "rwR2": "נספרים רק ימים שעברו בפועל תחת קוד הפעלה חתום בתשלום. תקופת הניסיון לא נספרת.", "rwR3": "הימים לא חייבים להיות רצופים. הפסקת וחזרת – הימים מצטברים.", "rwR4": "המתנה: קוד דיגיטלי למשחק GTA VI ל‑PS5 או Xbox Series X|S לבחירתך. אין חלופה כספית.", "rwR5": "מתנה אחת לכל 365 ימי מנוי. אחרי הבקשה המונה מתחיל מחדש.", "rwR6": "מנוי דרך חברה חייב להיות בין העובדים הרשומים במנוי החברה. נבדוק לפני השליחה.", "rwR7": "ניתן לשנות או להפסיק את התוכנית בהודעה מראש, אך הימים שנצברו עד אז נשמרים.", "rwOrg": "המארגנת: Nashash Global LTD. GTA VI הוא סימן מסחרי של בעליו, ואין קשר בינם לבין האפליקציה."});
-Object.assign(T.en,{"rwT": "Subscription-year gift", "rwSub": "Complete a paid year and get GTA VI as a gift – guaranteed for every subscriber, not a draw", "rwDays": "subscribed days", "rwWon": "You completed a year! GTA VI is yours", "rwGet": "Claim your gift", "rwSentN": "{n} gift(s) claimed", "rwPromo": "Subscribe a full year and get GTA VI, guaranteed · terms", "rwRules": "Gift terms", "rwPick": "Which console?", "rwHow": "WhatsApp will open with a message containing your subscription codes for verification. The digital game code is sent within 14 business days.", "rwSend": "Send request", "rwMsg": "🎁 Subscription-year gift request", "rwDone": "Request sent – we'll get back to you soon", "rwR1": "Every subscriber – personal or through a company/restaurant – who completes 365 paid subscription days gets the gift. No draw, no luck: everyone who completes it receives it.", "rwR2": "Only days that actually passed under a signed paid activation code count. The free trial doesn't.", "rwR3": "Days don't have to be in a row. Pause and come back – they add up.", "rwR4": "The gift: a digital GTA VI code for PS5 or Xbox Series X|S, your choice. No cash alternative.", "rwR5": "One gift per 365 subscribed days. After claiming, the counter starts again.", "rwR6": "Company subscribers must be among the workers registered in the company plan. We check before sending.", "rwR7": "We may change or end the program with advance notice, but the days you collected until then are kept.", "rwOrg": "Organizer: Nashash Global LTD. GTA VI is a trademark of its owners, who are not connected to this app."});
+Object.assign(T.ar,{"ptT": "نقاط مشمار", "ptSub": "كل يوم اشتراك = نقطة · بدّلها بهدايا", "ptPts": "نقطة", "ptNext": "ضايلك {n} نقطة لأول هدية", "ptCan": "عندك نقاط كافية لهدية!", "ptLapsed": "وقّفت الاشتراك أكثر من 60 يوم فراحت النقاط. جدّد وبتبلّش تجمع من جديد.", "ptPromo": "كل يوم اشتراك = نقطة · بدّلها بشهر ببلاش، كوبون، أو GTA VI", "ptNeedSub": "لازم يكون اشتراكك فعّال عشان تبدّل النقاط.", "ptHow": "كيف بتجمع نقاط؟", "ptE1": "كل يوم اشتراك شخصي مدفوع = نقطة", "ptE2": "كل يوم اشتراك عن طريق شركة = نص نقطة", "ptE3": "كل صاحب بتدعيه وبيدفع 3 شهور أو سنة = {n} نقطة", "ptInv": "ادعُ صاحب واكسب 250 نقطة", "ptCost": "رح ينخصم {p} نقطة ويضلّك {b}.", "ptSendH": "رح يفتح واتساب مع رسالة فيها أكواد اشتراكك ونقاطك عشان نتحقق. بنبعتلك الهدية خلال 14 يوم عمل.", "ptMsg": "🏆 طلب تبديل نقاط", "ptBal": "الرصيد", "ptGot": "انضافت النقاط على رصيدك – شكراً إنك جبت صاحب!", "ptSee": "شوف الهدايا", "ptUsed": "هاد الكود انضاف قبل", "rw_m": "شهر اشتراك ببلاش", "rwd_m": "بتمدّد اشتراكك شهر", "rw_c": "كوبون شراء ₪50", "rwd_c": "لمتجر بنختاره سوا", "rw_g": "لعبة GTA VI", "rwd_g": "كود رقمي لـ PS5 أو Xbox", "rwRules": "الشروط", "rwPick": "على أي جهاز بدك اللعبة؟", "rwSend": "ابعت الطلب", "rwDone": "انبعت الطلب – بنرد عليك قريب", "ptR1": "كل يوم اشتراك شخصي مدفوع بيعطيك نقطة، وكل يوم اشتراك عن طريق شركة أو مطعم بيعطيك نص نقطة. بتنحسب بس الأيام اللي مرّت فعلاً تحت كود مدفوع وموقّع. فترة التجربة ما بتنحسب.", "ptR2": "كل صاحب بيدخل كود الدعوة تبعك وبيدفع اشتراك 3 شهور أو سنة بيعطيك {n} نقطة. النقاط بتوصلك ككود بعد ما يندفع الاشتراك.", "ptR3": "الهدايا: شهر اشتراك ببلاش (250 نقطة)، كوبون شراء ₪50 (400 نقطة)، لعبة GTA VI لـ PS5 أو Xbox Series X|S (1500 نقطة).", "ptR4": "مش قرعة ومش حظ: كل واحد بيوصل للنقاط المطلوبة بياخد الهدية.", "ptR5": "بتقدر تبدّل النقاط بس لما يكون اشتراكك فعّال.", "ptR6": "إذا وقّفت الاشتراك أكثر من {g} يوم، النقاط اللي جمعتها بتروح.", "ptR7": "النقاط ما إلها قيمة نقدية وما بتتحوّل لمصاري ولا بتنتقل لحساب ثاني. منتحقق من كل طلب قبل ما نبعت الهدية.", "ptR8": "ممكن نغيّر الهدايا أو عدد النقاط أو نوقف البرنامج مع إعلان مسبق قبل 30 يوم، والنقاط اللي معك بتقدر تبدّلها خلالها.", "rwOrg": "المنظّم: Nashash Global LTD. لعبة GTA VI علامة تجارية لأصحابها، وما في علاقة بينهم وبين التطبيق."});
+Object.assign(T.he,{"ptT": "נקודות משמר", "ptSub": "כל יום מנוי = נקודה · מחליפים במתנות", "ptPts": "נקודות", "ptNext": "עוד {n} נקודות למתנה הראשונה", "ptCan": "יש לך מספיק נקודות למתנה!", "ptLapsed": "המנוי הופסק יותר מ‑60 יום והנקודות נמחקו. חדשו ותתחילו לצבור מחדש.", "ptPromo": "כל יום מנוי = נקודה · מחליפים בחודש חינם, שובר או GTA VI", "ptNeedSub": "כדי להחליף נקודות המנוי צריך להיות פעיל.", "ptHow": "איך צוברים נקודות?", "ptE1": "כל יום מנוי פרטי בתשלום = נקודה", "ptE2": "כל יום מנוי דרך חברה = חצי נקודה", "ptE3": "כל חבר שהזמנת ושילם 3 חודשים או שנה = {n} נקודות", "ptInv": "הזמינו חבר וקבלו 250 נקודות", "ptCost": "ירדו {p} נקודות וישארו {b}.", "ptSendH": "ייפתח וואטסאפ עם הודעה שכוללת את קודי המנוי והנקודות לאימות. המתנה תישלח תוך 14 ימי עסקים.", "ptMsg": "🏆 בקשת מימוש נקודות", "ptBal": "יתרה", "ptGot": "הנקודות נוספו ליתרה – תודה שהבאת חבר!", "ptSee": "למתנות", "ptUsed": "הקוד הזה כבר נוסף", "rw_m": "חודש מנוי חינם", "rwd_m": "מאריך את המנוי בחודש", "rw_c": "שובר קנייה ₪50", "rwd_c": "לחנות שנבחר יחד", "rw_g": "המשחק GTA VI", "rwd_g": "קוד דיגיטלי ל‑PS5 או Xbox", "rwRules": "תנאים", "rwPick": "לאיזו קונסולה?", "rwSend": "שליחת הבקשה", "rwDone": "הבקשה נשלחה – נחזור אליך בקרוב", "ptR1": "כל יום מנוי פרטי בתשלום מזכה בנקודה, וכל יום מנוי דרך חברה או מסעדה בחצי נקודה. נספרים רק ימים שעברו בפועל תחת קוד חתום בתשלום. תקופת הניסיון לא נספרת.", "ptR2": "כל חבר שמזין את קוד ההזמנה שלך ומשלם מנוי ל‑3 חודשים או לשנה מזכה ב‑{n} נקודות. הנקודות מגיעות כקוד אחרי התשלום.", "ptR3": "המתנות: חודש מנוי חינם (250 נקודות), שובר קנייה ₪50 (400 נקודות), המשחק GTA VI ל‑PS5 או Xbox Series X|S (1500 נקודות).", "ptR4": "אין הגרלה ואין מזל: כל מי שמגיע למספר הנקודות מקבל את המתנה.", "ptR5": "אפשר לממש נקודות רק כשהמנוי פעיל.", "ptR6": "הפסקת מנוי של יותר מ‑{g} יום מוחקת את הנקודות שנצברו.", "ptR7": "לנקודות אין ערך כספי, הן לא מומרות לכסף ולא עוברות לחשבון אחר. כל בקשה נבדקת לפני שליחת המתנה.", "ptR8": "ניתן לשנות מתנות או ניקוד או להפסיק את התוכנית בהודעה מראש של 30 יום, ובמהלכם אפשר לממש את הנקודות.", "rwOrg": "המארגנת: Nashash Global LTD. GTA VI הוא סימן מסחרי של בעליו, ואין קשר בינם לבין האפליקציה."});
+Object.assign(T.en,{"ptT": "Mishmar points", "ptSub": "Every subscribed day = a point · swap them for gifts", "ptPts": "points", "ptNext": "{n} points to your first gift", "ptCan": "You have enough points for a gift!", "ptLapsed": "Your subscription was off for over 60 days, so your points expired. Renew to start collecting again.", "ptPromo": "Every subscribed day = a point · swap for a free month, a voucher or GTA VI", "ptNeedSub": "Your subscription must be active to swap points.", "ptHow": "How to earn points", "ptE1": "Every paid personal subscription day = 1 point", "ptE2": "Every day subscribed through a company = ½ point", "ptE3": "Every friend you invite who pays for 3 months or a year = {n} points", "ptInv": "Invite a friend, earn 250 points", "ptCost": "{p} points will be used, {b} left.", "ptSendH": "WhatsApp will open with your subscription codes and points for verification. The gift is sent within 14 business days.", "ptMsg": "🏆 Points redemption request", "ptBal": "Balance", "ptGot": "Points added to your balance – thanks for bringing a friend!", "ptSee": "See gifts", "ptUsed": "This code was already added", "rw_m": "A free month", "rwd_m": "Extends your subscription by a month", "rw_c": "₪50 shopping voucher", "rwd_c": "For a store we pick together", "rw_g": "GTA VI", "rwd_g": "Digital code for PS5 or Xbox", "rwRules": "Terms", "rwPick": "Which console?", "rwSend": "Send request", "rwDone": "Request sent – we'll get back to you soon", "ptR1": "Each paid personal subscription day earns 1 point; each day subscribed through a company or restaurant earns ½ point. Only days that actually passed under a signed paid code count. The free trial doesn't.", "ptR2": "Each friend who enters your invite code and pays for 3 months or a year earns you {n} points, sent as a code once the payment is made.", "ptR3": "Gifts: a free month (250 points), a ₪50 shopping voucher (400 points), GTA VI for PS5 or Xbox Series X|S (1500 points).", "ptR4": "No draw, no luck: everyone who reaches the points gets the gift.", "ptR5": "Points can only be swapped while your subscription is active.", "ptR6": "If your subscription is off for more than {g} days, the points you collected expire.", "ptR7": "Points have no cash value, can't be turned into money and can't move to another account. Every request is checked before the gift is sent.", "ptR8": "We may change gifts or points, or end the program, with 30 days' notice, during which you can still swap your points.", "rwOrg": "Organizer: Nashash Global LTD. GTA VI is a trademark of its owners, who are not connected to this app."});
 const KEY="mishmar_worker_clock_v1";
 const DEF_RIGHTS={mode:"legal",reg:8,nightReg:7,ot1h:2,ot1:125,ot2:150,fri:100,sat:150,hol:150,holOn:true,brk:0,dayRate:350};
 let D=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.recs)return d}catch(e){}return{recs:[],places:[],s:{}}})();
@@ -2484,7 +2492,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="63";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="64";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -2872,7 +2880,7 @@ function licCur(){const l=D.lic;if(!l||!l.code)return null;if(!_licP||_licP.code
 function licLive(){const l=licCur();return !!(l&&_licV===true&&l.e>=today0()&&(l.t!=="p"||!D.acc||l.a===D.acc.id))}
 function plan(){if(licLive()){const l=licCur();return{k:l.t,until:l.e,co:l.c}}const tl=trialLeft();return tl>0?{k:"trial",left:tl}:{k:"free"}}
 function isPro(){if(ADMIN_MODE||SHARED)return true;return plan().k!=="free"}
-async function licActivate(code){const o=licParse(code);if(!o)return toast("⛔ "+t("licBad"),3500);
+async function licActivate(code){const bo=bonParse(code);if(bo)return bonAdd(bo);const o=licParse(code);if(!o)return toast("⛔ "+t("licBad"),3500);
  if(!await licVerify(o))return toast("⛔ "+t("licBad"),3500);
  if(o.e<today0())return toast("⛔ "+t("licOld"),3500);
  if(o.t==="p"&&(!D.acc||o.a!==D.acc.id))return toast("⛔ "+t("licOther"),4500);
@@ -3212,38 +3220,60 @@ function mapFallback(rs){const el=$("#mapEl");if(!el)return;const c=(active()&&a
  D.places.forEach(p=>mapObj.items.push({k:"pin",lat:p.lat,lng:p.lng,label:p.name,place:p}));mapObj.onTap=it=>{if(it.place)mlPlace(it.place);else if(it.rec)recForm(it.rec.id)};mapObj.draw();
  const m3=$("#m3d");if(m3)m3.style.display="none";const ad=$("#mAdd");if(ad)ad.onclick=()=>{const c2=mapObj.center();mlAddAt(c2.lat,c2.lng)};const fi=$("#mFit");if(fi)fi.onclick=()=>{const p=D.places[0];if(p)mapObj.set(p.lat,p.lng,15)}}
 
-/* ================== v63: loyalty reward – a full year of paid subscription = GTA VI, guaranteed for everyone (no draw, no luck) ================== */
-const RW_DAYS=365,RW_PLAT=["PS5","Xbox Series X|S"];
+/* ================== v64: «نقاط مشمار» points – 1 point per paid day (½ via a company), +250 per paying friend (signed bonus codes from the owner), rewards catalog; no draw, no luck ================== */
+const RWD=[{k:"m",p:250,ic:"⭐"},{k:"c",p:400,ic:"🛍"},{k:"g",p:1500,ic:"🎮"}],PT_GAP=60,PT_REF=250,RW_PLAT=["PS5","Xbox Series X|S"];
 let _rwV={};/* code -> signature ok */
 function licHist(){const h=D.lics||(D.lics=[]);const c=D.lic&&D.lic.code;if(c&&!h.includes(c)){h.push(c);save()}return h}
-async function rwCheck(){let ch=0;for(const c of licHist())if(_rwV[c]===undefined){_rwV[c]=await licVerify(licParse(c));ch=1}if(ch)try{render()}catch(e){}}
-const _dd=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5)+1;
-/* days actually covered by signed paid codes (personal for this account, or the company code the worker entered), overlaps counted once, only up to today */
-function rwDays(){const t0=today0(),iv=[];
- for(const c of licHist()){const o=licParse(c);if(!o||_rwV[c]!==true)continue;if(o.t==="p"&&D.acc&&o.a!==D.acc.id)continue;
-  const st=/^\d{4}-\d\d-\d\d$/.test(o.s||"")?o.s:o.i,en=o.e<t0?o.e:t0;if(st&&st<=en)iv.push([st,en])}
- iv.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);let n=0,cs=null,ce=null;
- for(const[a,b]of iv){if(cs===null){cs=a;ce=b}else if(a<=ce){if(b>ce)ce=b}else{n+=_dd(cs,ce);cs=a;ce=b}}
- if(cs!==null)n+=_dd(cs,ce);return n}
-function rwState(){const d=rwDays(),earned=Math.floor(d/RW_DAYS),sent=Math.min(D.s.rwSent||0,earned);return{d,earned,avail:earned-sent,cur:d-earned*RW_DAYS}}
-function rwCard(){if(SHARED)return "";const R=rwState(),pct=Math.round(R.cur/RW_DAYS*100);
- return `<div class="rwc"><div class="rwh"><span class="rwi">🎮</span><div><b>${t("rwT")}</b><small>${t("rwSub")}</small></div></div>
- ${R.avail>0?`<div class="rwok">🎉 ${t("rwWon")}</div><button class="btn w" onclick="rwClaim()">🎁 ${t("rwGet")}</button>`
- :`<div class="rwbar"><i style="width:${pct}%"></i></div><div class="rwn"><b class="ltr">${R.cur}/${RW_DAYS}</b> ${t("rwDays")}${(D.s.rwSent||0)>0?` · ✓ ${t("rwSentN").replace("{n}",D.s.rwSent)}`:""}</div>`}
- <button class="lnk" onclick="rwTerms()">${t("rwRules")}</button></div>`}
-function rwPromo(){return `<div class="rwp" onclick="rwTerms()">🎮 ${t("rwPromo")}</div>`}
-function rwNag(){if(ADMIN_MODE||SHARED||!D.s.name)return "";const R=rwState();if(R.avail<1)return "";
- return `<div class="pnag rwg" onclick="rwClaim()">🎮 ${t("rwWon")} · <b>${t("rwGet")}</b></div>`}
-function rwClaim(){const R=rwState();if(R.avail<1)return rwTerms();
- modal(`<div class="gate"><div class="gic">🎮</div><h2>${t("rwWon")}</h2><p class="muted">${t("rwPick")}</p>
- <div class="seg rwpl">${RW_PLAT.map((p,i)=>`<button class="${i?"":"on"}" onclick="document.querySelectorAll('.rwpl button').forEach(b=>b.classList.toggle('on',b===this))">${p}</button>`).join("")}</div>
- <p class="muted" style="font-size:12.5px">${t("rwHow")}</p>
- <button class="btn w" onclick="rwSend()">💬 ${t("rwSend")}</button><button class="btn sec w" onclick="closeM()">${t("cancel")}</button></div>`)}
-function rwSend(){const R=rwState(),a=D.acc||{},pl=($(".rwpl button.on")||{}).textContent||RW_PLAT[0];
- const codes=licHist().filter(c=>_rwV[c]===true);
- const msg=`${t("rwMsg")}\n🎮 GTA VI · ${pl}\n${t("accId")}: ${a.id||""}\n${D.s.name||""} ${a.phone?phoneLocal(a.phone):""}\n${t("rwDays")}: ${R.d}\n\n${codes.join("\n")}`;
- D.s.rwSent=R.earned;save();closeM();render();openExt("https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(msg));toast("✓ "+t("rwDone"),4500)}
-function rwTerms(){modal(`<h2>🎮 ${t("rwT")}</h2><ol class="rwt">${[1,2,3,4,5,6,7].map(i=>`<li>${t("rwR"+i)}</li>`).join("")}</ol>
+/* bonus codes: MH1.<b|ACC|points|issued|nonce>.<sig> */
+function bonParse(code){const m=String(code||"").replace(/\s+/g,"").match(/MH1\.([\w-]+)\.([\w-]+)/);if(!m)return null;
+ try{const f=new TextDecoder().decode(unb64u(m[1])).split("|");if(f[0]!=="b"||!(+f[2]>0)||!/^\d{4}-\d\d-\d\d$/.test(f[3]))return null;
+  return{t:"b",a:f[1],p:Math.round(+f[2]),i:f[3],code:"MH1."+m[1]+"."+m[2],msg:m[1],sig:m[2]}}catch(e){return null}}
+async function rwCheck(){let ch=0;for(const c of licHist().concat(D.bons||[]))if(_rwV[c]===undefined){_rwV[c]=await licVerify(licParse(c)||bonParse(c));ch=1}if(ch)try{render()}catch(e){}}
+const _dU=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)),_dS=n=>new Date(n).toISOString().slice(0,10),_gap=(a,b)=>Math.round((_dU(b)-_dU(a))/864e5);
+/* the same calculation runs in the owner's code maker to check a claim */
+function ptsCalc(L,B,acc,S,t0){const w=new Map();
+ for(const o of L){if(o.t==="p"&&acc&&o.a!==acc)continue;const st=/^\d{4}-\d\d-\d\d$/.test(o.s||"")?o.s:o.i,en=o.e<t0?o.e:t0;if(!st||st>en)continue;
+  const wt=o.t==="p"?1:.5;for(let d=_dU(st),E=_dU(en);d<=E;d+=864e5){const k=_dS(d);if((w.get(k)||0)<wt)w.set(k,wt)}}
+ let seg=null,prev=null,pts=0;for(const d of[...w.keys()].sort()){if(prev&&_gap(prev,d)>PT_GAP+1){pts=0;seg=d}if(!seg)seg=d;pts+=w.get(d);prev=d}
+ const lapsed=!!(prev&&_gap(prev,t0)>PT_GAP);if(lapsed){pts=0;seg=t0}
+ const bonus=B.filter(b=>(!acc||b.a===acc)&&(!seg||b.i>=seg)).reduce((s,b)=>s+b.p,0),spent=(S||[]).filter(x=>!seg||x.at>=seg).reduce((s,x)=>s+x.p,0);
+ return{days:Math.floor(pts),bonus,spent,bal:Math.max(0,Math.floor(pts)+bonus-spent),seg,lapsed,last:prev}}
+function ptsNow(){const acc=D.acc&&D.acc.id,L=licHist().filter(c=>_rwV[c]===true).map(licParse).filter(Boolean),B=(D.bons||[]).filter(c=>_rwV[c]===true).map(bonParse).filter(Boolean);
+ return ptsCalc(L,B,acc,D.s.rdm||[],today0())}
+async function bonAdd(o){if(!await licVerify(o))return toast("⛔ "+t("licBad"),3500);
+ if(!D.acc||o.a!==D.acc.id)return toast("⛔ "+t("licOther"),4500);
+ const B=D.bons||(D.bons=[]);if(B.includes(o.code))return toast("ℹ️ "+t("ptUsed"),3500);
+ B.push(o.code);_rwV[o.code]=true;D.s.ptNew=1;save();closeM();vib([60,40,60]);render();
+ modal(`<div class="gate"><div class="gic">🎁</div><h2>+${o.p} ${t("ptPts")}</h2><p class="muted">${t("ptGot")}</p><div class="ptbig ltr">${ptsNow().bal}</div><button class="btn w" onclick="closeM();ptsOpen()">${t("ptSee")}</button></div>`)}
+function ptsBar(bal){const g=RWD[RWD.length-1].p,pct=Math.min(100,Math.round(bal/g*100));
+ return `<div class="ptbar"><i style="width:${pct}%"></i>${RWD.map(r=>`<b class="${bal>=r.p?"ok":""}" style="inset-inline-start:${Math.round(r.p/g*100)}%">${r.ic}</b>`).join("")}</div>`}
+function rwCard(){if(SHARED)return "";const P=ptsNow();
+ return `<div class="rwc" onclick="ptsOpen()"><div class="rwh"><span class="rwi">🏆</span><div style="flex:1"><b>${t("ptT")}</b><small>${t("ptSub")}</small></div><div class="ptn"><b class="ltr">${P.bal}</b><small>${t("ptPts")}</small></div></div>${ptsBar(P.bal)}
+ <div class="rwn">${P.lapsed?"⚠ "+t("ptLapsed"):P.bal>=RWD[0].p?"🎉 "+t("ptCan"):t("ptNext").replace("{n}",RWD[0].p-P.bal)}</div></div>`}
+function rwPromo(){return `<div class="rwp" onclick="ptsTerms()">🏆 ${t("ptPromo")}</div>`}
+function rwNag(){if(ADMIN_MODE||SHARED||!D.s.name||!licLive())return "";const P=ptsNow(),top=RWD.filter(r=>P.bal>=r.p).pop();
+ if(!top||(!D.s.ptNew&&D.s.ptNag===top.k))return "";return `<div class="pnag rwg" onclick="D.s.ptNag='${top.k}';D.s.ptNew=0;save();ptsOpen()">${top.ic} ${t("ptCan")} · <b>${t("rw_"+top.k)}</b></div>`}
+function ptsOpen(){const P=ptsNow(),live=licLive();
+ modal(`<h2>🏆 ${t("ptT")}</h2><div class="ptbig ltr">${P.bal}</div><div class="muted" style="text-align:center;margin-top:-4px">${t("ptPts")}</div>${ptsBar(P.bal)}
+ ${P.lapsed?`<div class="hint">⚠ ${t("ptLapsed")}</div>`:""}
+ <div class="ptcat">${RWD.map(r=>{const ok=P.bal>=r.p&&live;return `<div class="ptr ${ok?"on":""}"><span class="ptic">${r.ic}</span><div style="flex:1"><b>${t("rw_"+r.k)}</b><small>${t("rwd_"+r.k)}</small></div>
+  <button class="btn sm ${ok?"":"sec"}" ${ok?`onclick="ptsRedeem('${r.k}')"`:"disabled"}><span class="ltr">${r.p}</span></button></div>`}).join("")}</div>
+ ${!live?`<div class="hint">${t("ptNeedSub")}</div>`:""}
+ <h3 class="pth">${t("ptHow")}</h3>
+ <div class="pte">📅 <span>${t("ptE1")}</span></div><div class="pte">🏢 <span>${t("ptE2")}</span></div><div class="pte">🤝 <span>${t("ptE3").replace("{n}",PT_REF)}</span></div>
+ <button class="btn w" onclick="inviteShare()">🤝 ${t("ptInv")}</button>
+ <div class="act"><button class="btn sec" onclick="ptsTerms()">${t("rwRules")}</button><button class="btn sec" onclick="closeM()">${t("close")}</button></div>`)}
+function ptsRedeem(k){const r=RWD.find(x=>x.k===k),P=ptsNow();if(!r||P.bal<r.p||!licLive())return ptsOpen();
+ modal(`<div class="gate"><div class="gic">${r.ic}</div><h2>${t("rw_"+k)}</h2><p class="muted">${t("ptCost").replace("{p}",r.p).replace("{b}",P.bal-r.p)}</p>
+ ${k==="g"?`<p class="muted">${t("rwPick")}</p><div class="seg rwpl">${RW_PLAT.map((p,i)=>`<button class="${i?"":"on"}" onclick="document.querySelectorAll('.rwpl button').forEach(b=>b.classList.toggle('on',b===this))">${p}</button>`).join("")}</div>`:""}
+ <p class="muted" style="font-size:12.5px">${t("ptSendH")}</p>
+ <button class="btn w" onclick="ptsSend('${k}')">💬 ${t("rwSend")}</button><button class="btn sec w" onclick="ptsOpen()">${t("cancel")}</button></div>`)}
+function ptsSend(k){const r=RWD.find(x=>x.k===k),P=ptsNow(),a=D.acc||{};if(!r||P.bal<r.p)return;
+ const pl=k==="g"?" · "+((($(".rwpl button.on")||{}).textContent)||RW_PLAT[0]):"";
+ const codes=licHist().concat(D.bons||[]).filter(c=>_rwV[c]===true);
+ const msg=`${t("ptMsg")}\n${r.ic} ${t("rw_"+k)}${pl} (${r.p})\n${t("accId")}: ${a.id||""}\n${D.s.name||""} ${a.phone?phoneLocal(a.phone):""}\n${t("ptBal")}: ${P.bal}\n\n${codes.join("\n")}`;
+ (D.s.rdm||(D.s.rdm=[])).push({k,p:r.p,at:today0()});D.s.ptNag=null;save();closeM();render();openExt("https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(msg));toast("✓ "+t("rwDone"),4500)}
+function ptsTerms(){modal(`<h2>🏆 ${t("ptT")}</h2><ol class="rwt">${[1,2,3,4,5,6,7,8].map(i=>`<li>${t("ptR"+i).replace("{n}",PT_REF).replace("{g}",PT_GAP)}</li>`).join("")}</ol>
  <div class="hint">${t("rwOrg")}</div><button class="btn w" onclick="closeM()">${t("close")}</button>`)}
 setTimeout(rwCheck,900);
 /* ================== AUDIT LOG ================== */
