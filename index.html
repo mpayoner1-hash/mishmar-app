@@ -1070,7 +1070,7 @@ html.dark .promo .prglow{opacity:.34}
 .pasl{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:14px;padding:8px;margin-bottom:8px;background:var(--cd)}.pasl.off{opacity:.5}.pasl.drag{opacity:.4}.pasl img{width:110px;aspect-ratio:5/2;object-fit:cover;border-radius:8px;flex:0 0 auto}
 .pagr{cursor:grab;color:var(--mu);font-weight:900}.pasf{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12.5px;min-width:0}.pasf select{padding:2px 4px;width:auto}.pasf input[type=color]{width:28px;height:22px;padding:0;border:0;background:none;vertical-align:middle}
 .pabt{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pabt .btn{margin:0;padding:6px 8px;min-width:0}
-.sw{position:relative;display:inline-block;width:42px;height:24px;vertical-align:middle;margin-inline-start:auto}.sw input{display:none}.sw span{position:absolute;inset:0;border-radius:20px;background:var(--bd);transition:.2s}.sw span:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+span{background:var(--g)}.sw input:checked+span:after{inset-inline-start:21px}
+.pasw{position:relative;display:inline-block;width:42px;height:24px;vertical-align:middle;margin-inline-start:auto}.pasw input{display:none}.pasw span{position:absolute;inset:0;border-radius:20px;background:var(--bd);transition:.2s}.pasw span:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.pasw input:checked+span{background:var(--g)}.pasw input:checked+span:after{inset-inline-start:21px}
 
 /* v72: slider sits under the profile card, same rhythm as the cards, dots inside the banner */
 .promo{margin:0 0 var(--sp,12px)}
@@ -1149,6 +1149,17 @@ html.dark .pxr.ex{background:#292614;color:#cab38c}
 html.dark .wks .fxc{background:#292614;color:#cab38c}
 html.dark .w2b.add{background:var(--g);color:#fff}
 html.dark .tag{background:#222b27;color:#cfd8d3}
+
+/* v74: typography and alignment pass */
+.dgt{flex-wrap:wrap;row-gap:2px}.dgt span{white-space:normal;overflow:visible;text-overflow:clip;flex:1 1 auto}.dgt b{margin-inline-start:auto}
+.card h2,.card>h2{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+.dstrip button i{font-size:11px}
+.acts2 .btn{font-size:15px;line-height:1.25;padding-inline:10px;white-space:normal}
+.ltr,b.ltr,.prpts,.ptbig,.stat b,.big{font-variant-numeric:tabular-nums}
+summary span small{white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.btn,.chip,button{line-height:1.25}
+label,.hint,small{overflow-wrap:anywhere}
+summary>span{min-width:0;flex:1 1 auto}summary>em{flex:0 0 auto}
 </style>
 
 </head>
@@ -2723,7 +2734,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="73";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="74";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);

@@ -73,7 +73,7 @@ function vPromoAdm(){const d=paDraft(),c=paCamp(),gh=paGH(),L3=["ar","he","en"],
  $("#main").innerHTML=`<div class="card"><h2>📣 إدارة البنرات والحملات الإعلانية</h2>
  <div class="hint" style="margin-top:0">التعديلات بتنحفظ كمسودة على هاد الجهاز. لما تكبس «نشر» بتنرفع على موقع التطبيق، وبتوصل للمستخدمين خلال دقائق بدون تعديل كود.</div>
  <div class="pacs">${camps}<button class="pac add" onclick="paNew()">＋ حملة جديدة</button></div></div>
- ${c?`<div class="card"><h2>⚙️ الحملة: ${esc(c.id)} <label class="sw"><input type="checkbox" ${c.on!==false?"checked":""} onchange="paCamp().on=this.checked;paSave()"><span></span></label></h2>
+ ${c?`<div class="card"><h2>⚙️ الحملة: ${esc(c.id)} <label class="pasw"><input type="checkbox" ${c.on!==false?"checked":""} onchange="paCamp().on=this.checked;paSave()"><span></span></label></h2>
  ${fld("الجائزة المرتبطة",`<select onchange="paCamp().prize=this.value;paSave()">${RWD.map(r=>`<option value="${r.k}" ${c.prize===r.k?"selected":""}>${r.ic} ${t("rw_"+r.k)} – ${r.p} نقطة</option>`).join("")}</select>`)}
  <div class="row2">${fld("بداية الحملة",`<input type="date" value="${c.from||""}" onchange="paCamp().from=this.value;paSave()">`)}${fld("نهاية الحملة (فاضي = مفتوحة)",`<input type="date" value="${c.to||""}" onchange="paCamp().to=this.value;paSave()">`)}</div>
  ${fld("مين بيشوفها",`<select onchange="paCamp().aud=this.value;paSave()">${[["all","الكل"],["free","غير المشتركين بس"],["sub","المشتركين بس"]].map(([k,l])=>`<option value="${k}" ${(c.aud||"all")===k?"selected":""}>${l}</option>`).join("")}</select>`)}
