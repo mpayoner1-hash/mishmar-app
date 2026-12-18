@@ -71,6 +71,8 @@ footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:14px;color:
 @media (prefers-reduced-motion:no-preference){.tcard{animation:drop .9s cubic-bezier(.2,.9,.3,1.15) both}.stamp{animation:stamp .5s .8s cubic-bezier(.3,1.6,.5,1) both}}
 @keyframes drop{from{transform:translateY(-30px) rotate(4deg);opacity:0}}
 @keyframes stamp{from{transform:rotate(-12deg) scale(2.4);opacity:0}}
+.invb{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff6d6;border:1.5px dashed #c99a00;color:#3a2a00;font-weight:700}
+.invb.on{display:flex}.invb code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:.08em;direction:ltr}.invb button{margin-inline-start:auto;border:0;border-radius:10px;padding:7px 12px;background:#3a2a00;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -83,6 +85,7 @@ footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:14px;color:
    <div class="kick mono" data-t="kick">כרטיס נוכחות · بطاقة دوام</div>
    <h1 data-t="h1">كرت الدوام صار <em>بجيبك</em>.</h1>
    <p class="lead" data-t="lead">كبسة لما توصل، كبسة لما تروح. الساعات والإضافي والجمعة والسبت والراتب – كله بينحسب لحاله، وبتبعث الكشف لصاحب الشغل يوقّع عليه من هاتفه.</p>
+   <div class="invb" id="invb"><span>🎁 <span data-t="invT">دعاك صاحبك · رمز الدعوة:</span></span><code id="invC"></code><button id="invCp" data-t="invCp">نسخ</button><small style="flex-basis:100%;font-weight:500" data-t="invH">نزّل التطبيق والصق الرمز بخانة «رمز دعوة» عند التسجيل.</small></div>
    <div class="cta"><a class="btn solid" id="dl" href="https://github.com/mpayoner1-hash/mishmar-app/releases/latest/download/mishmar-hours.apk"><span data-t="dl">نزّل التطبيق</span> <span class="mono">↓ APK</span></a>
     <a class="btn ghost" id="co" href="https://wa.me/972524460190" data-t="co">عرض لشركتك</a></div>
    <div class="note" data-t="note">أندرويد · عربي / עברית / English · 14 يوم مجاناً</div>
@@ -161,6 +164,7 @@ const T={he:{name:"יומי",kick:"כרטיס נוכחות · TIME CARD",h1:"כ�
  s3:"לחברה",cp:"בלי ניירת, בלי ויכוחים.",c1:"העובד שולח דוח, המנהל חותם מהטלפון",c2:"בקשות תיקון שעות באישור מנהל",c3:"קובץ מוכן למחלקת שכר",c4:"תג NFC בכניסה: נגיעה להתחלה, נגיעה לסיום",c5:"השם והלוגו שלכם בתוך האפליקציה",
  s4:"מחירים",p1:"אישי",pm:" / חודש",py:"שנה מלאה",pt:"ניסיון",pt2:"14 יום חינם",pf:"שעות ודוח באפליקציה",free:"תמיד בחינם",best:"לחברות",p2:"חברות",pw:" / עובד / חודש",pmin:"מ־",pmin2:"5 עובדים",pinv:"חשבונית",pinv2:"אחת לחברה",pbr:"השם והלוגו שלכם",
  s5:"שאלות",q1:"איפה נשמר המידע שלי?",q1a:"רק בטלפון שלך, עם גיבוי אוטומטי לחשבון Google שלך. אין שרת שרואה את השעות או השכר שלך.",q2:"מחשב לפי החוק?",q2a:"מחשב רגילות, נוספות 125%/150%, לילה, שישי, שבת וחגים לפי ההגדרות שבוחרים. זה כלי חישוב ולא תחליף לרו״ח.",q3:"מה אם שכחתי לסגור משמרת?",q3a:"תקבלו תזכורת, ואפשר לשלוח בקשת תיקון למנהל שמאשר בקישור.",q4:"יש לאייפון?",q4a:"כרגע אנדרואיד, והגרסה בדפדפן עובדת בכל טלפון.",web:"פתיחה בדפדפן",adm:"לוח מנהל"}};
+Object.assign(T.he,{invT:"חבר הזמין אותך · קוד הזמנה:",invCp:"העתקה",invH:"הורידו את האפליקציה והדביקו את הקוד בשדה «קוד הזמנה» בהרשמה."});
 const AR={};document.querySelectorAll("[data-t]").forEach(e=>AR[e.dataset.t]=e.innerHTML);
 function setL(l){document.documentElement.lang=l;document.querySelectorAll("[data-t]").forEach(e=>{const v=l==="ar"?AR[e.dataset.t]:(T[l]||{})[e.dataset.t];if(v!=null)e.innerHTML=v});
  document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
@@ -168,6 +172,10 @@ function setL(l){document.documentElement.lang=l;document.querySelectorAll("[dat
 document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>setL(b.dataset.l));
 document.getElementById("dl2").href=document.getElementById("dl").href;
 setL((navigator.language||"").startsWith("he")?"he":"ar");
+(function(){const m=location.search.match(/[?&]ref=(MH-[A-Z0-9]{4}-[A-Z0-9]{4})/i);if(!m)return;const c=m[1].toUpperCase(),b=document.getElementById("invb");document.getElementById("invC").textContent=c;b.classList.add("on");
+ const cp=()=>{try{navigator.clipboard.writeText(c)}catch(e){}};document.getElementById("invCp").onclick=()=>{cp();document.getElementById("invCp").textContent="✓"};
+ ["dl","dl2"].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener("click",cp)});
+ document.querySelectorAll('a[href="../"]').forEach(a=>a.href="../?ref="+encodeURIComponent(c))})();
 </script>
 </body>
 </html>

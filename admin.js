@@ -93,6 +93,7 @@ function vPromoAdm(){const d=paDraft(),c=paCamp(),gh=paGH(),L3=["ar","he","en"],
  <div class="hint">النسبة 5:2. الجزء اليمين من الصورة بيتغطّى بالنص، فخلي المشهد المهم على اليسار.</div>
  <h3 class="pth">📊 الإحصائيات</h3><div class="hint" style="margin-top:0">👁 ${paSt(c.id).v} مشاهدة · 👆 ${paSt(c.id).c} ضغطة · ⭐ ${paSt(c.id).s} ضغطة «اشترك» – <b>على هاد الجهاز بس</b> (ما في سيرفر يجمعها من كل الأجهزة). الاشتراكات اللي جت من الحملة بتوصلك برسالة الواتساب مكتوب فيها «📣 حملة: ${esc(c.id)}».</div>
  <div class="act"><button class="btn sec" onclick="paPreview()">👁 معاينة</button><button class="btn sec" onclick="paDelCamp()">🗑 حذف الحملة</button></div></div>`:""}
+ ${paClubAdm()}
  <div class="card"><h2>🚀 النشر</h2>
  ${fld("GitHub token (بيضل على هاد الجهاز بس)",`<input type="password" dir="ltr" value="${esc(gh.tok||"")}" placeholder="github_pat_…" onchange="paGHset('tok',this.value)">`)}
  <div class="row2">${fld("المستودع",`<input dir="ltr" value="${esc(gh.repo||"mpayoner1-hash/mishmar-app")}" onchange="paGHset('repo',this.value)">`)}${fld("الفرع",`<input dir="ltr" value="${esc(gh.br||"main")}" onchange="paGHset('br',this.value)">`)}</div>
@@ -118,7 +119,9 @@ function paPreview(){const d=paDraft();window._prSave=PR;PR=d;_prI=0;const html=
  modal(`<h2>👁 معاينة</h2>${html||`<div class="hint">ما في بنر ظاهر حسب الإعدادات (الحملة موقوفة، أو التاريخ لسا ما بلّش، أو كل الصور مخفية، أو الجمهور مش مناسب لهالجهاز).</div>`}<div class="hint">اكبس على البنر لتشوف النافذة اللي بتطلع من تحت.</div><button class="btn w" onclick="paPvClose()">إغلاق المعاينة</button>`);setTimeout(prMount,0)}
 function paPvClose(){PR=window._prSave||null;prStop();closeM();vPromoAdm()}
 function paGHset(k,v){const g=paGH();g[k]=v.trim();localStorage.setItem(GH_KEY,JSON.stringify(g))}
-function paClean(d){return{v:1,updated:today0(),campaigns:d.campaigns.map(c=>Object.assign({},c,{slides:(c.slides||[]).map(s=>{const o=Object.assign({},s);delete o._new;return o})}))}}
+function paClean(d){const st=o=>{if(!o)return o;const x=JSON.parse(JSON.stringify(o));delete x._new;delete x._open;return x};
+ return{v:1,updated:today0(),campaigns:d.campaigns.map(c=>Object.assign({},c,{slides:(c.slides||[]).map(s=>{const o=Object.assign({},s);delete o._new;return o})})),
+  partners:(d.partners||[]).map(st),grand:st(d.grand||{on:false}),draw:st(d.draw||{on:false})}}
 function paExport(){const blob=new Blob([JSON.stringify(paClean(paDraft()),null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="campaigns.json";a.click()}
 async function paLoad(){if(!await ask("تبدّل المسودة بالنسخة المنشورة؟","جيب"))return;localStorage.removeItem("yPromo");await promoFetch(true);window._prDraft=JSON.parse(JSON.stringify(promoData()));paSave();toast("✓")}
 async function paPublish(){const g=paGH(),repo=g.repo||"mpayoner1-hash/mishmar-app",br=g.br||"main";if(!g.tok)return toast("حط الـ token أول",3500);
@@ -128,6 +131,47 @@ async function paPublish(){const g=paGH(),repo=g.repo||"mpayoner1-hash/mishmar-a
  try{toast("⏳ عم ينرفع…",20000);let n=0;
   for(const c of d.campaigns)for(const s of c.slides||[])if(s._new&&/^data:/.test(s.img)){const ext=s.img.startsWith("data:image/webp")?"webp":"jpg",name="promo/"+c.id+"-"+Date.now().toString(36)+(n++)+"."+ext;
    await put(name,s.img.split(",")[1],"campaign "+c.id+": new banner");s.img=name;delete s._new}
+  const up=async(o,k,tag)=>{if(o&&o._new&&/^data:/.test(o[k]||"")){const ext=o[k].startsWith("data:image/webp")?"webp":"jpg",name="promo/"+tag+"-"+Date.now().toString(36)+(n++)+"."+ext;await put(name,o[k].split(",")[1],tag+": new image");o[k]=name;delete o._new}};
+  for(const p of d.partners||[])await up(p,"logo","partner-"+(p.id||"x"));await up(d.grand,"img","grand");await up(d.draw,"img","draw");
   const json=JSON.stringify(paClean(d),null,1);await put("promo/campaigns.json",btoa(unescape(encodeURIComponent(json))),"campaigns: update from admin panel");
   paSave(false);localStorage.setItem("yPromo",JSON.stringify({at:Date.now(),d:paClean(d)}));PR=null;toast("✓ انتشر – بيوصل للمستخدمين خلال دقائق",5000);vPromoAdm()}
  catch(e){toast("⛔ ما زبط النشر: "+e.message+" – تأكد من الـ token والصلاحيات",6000)}}
+/* ---------- v81: partners club, grand prize and permitted draw – same file (promo/campaigns.json), same publish button ---------- */
+function paSet(path,v,re){const d=paDraft(),k=path.split(".");let o=d;for(let i=0;i<k.length-1;i++){const n=k[i];if(o[n]==null||typeof o[n]!=="object")o[n]=/^\d+$/.test(k[i+1])?[]:{};o=o[n]}o[k[k.length-1]]=v;paSave(re===true)}
+function paSqWebp(file,S){S=S||256;return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const cv=document.createElement("canvas");cv.width=cv.height=S;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,S,S);
+ const r=Math.max(S/im.width,S/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(S-w)/2,(S-h)/2,w,h);URL.revokeObjectURL(u);const d=cv.toDataURL("image/webp",.85);res(d.startsWith("data:image/webp")?d:cv.toDataURL("image/jpeg",.88))};im.onerror=rej;im.src=u})}
+async function paImg(path,file,sq){if(!file)return;try{const v=sq?await paSqWebp(file):await paToWebp(file);paSet(path,v);paSet(path.replace(/\.[^.]+$/,"._new"),true,true)}catch(e){toast("⛔ الصورة ما انقرت")}}
+function paTri(path,obj,lab,ta){const LN={ar:"عربي",he:"עברית",en:"English"};obj=obj||{};
+ return `<div class="f"><label>${lab}</label>${["ar","he","en"].map(l=>{const v=esc(typeof obj==="string"?(l==="ar"?obj:""):(obj[l]||"")),dir=l==="en"?"ltr":"rtl";
+  return ta?`<textarea rows="3" dir="${dir}" placeholder="${LN[l]}" onchange="paSet('${path}.${l}',this.value)">${v}</textarea>`:`<input dir="${dir}" placeholder="${LN[l]}" value="${v}" onchange="paSet('${path}.${l}',this.value)">`}).join("")}</div>`}
+function paClubAdm(){const d=paDraft(),P=d.partners||(d.partners=[]),G=d.grand||(d.grand={on:false}),W=d.draw||(d.draw={on:false,perMonth:1,perRef:5,free:1});
+ const fld=(lab,html)=>`<div class="f"><label>${lab}</label>${html}</div>`,inp=(path,v,type,ph)=>`<input ${type?`type="${type}"`:""} dir="${type==="number"||type==="date"||type==="url"||type==="tel"?"ltr":"auto"}" value="${esc(v==null?"":String(v))}" ${ph?`placeholder="${esc(ph)}"`:""} onchange="paSet('${path}',${type==="number"?"this.value===''?'':+this.value":"this.value"})">`;
+ const canDraw=!!(String(W.permit||"").trim()&&W.from&&W.to&&W.id);
+ return `<div class="card"><h2>🤝 الشركاء (${P.length})</h2><div class="hint" style="margin-top:0">محلات ومطاعم ومحطات بتعطي أعضاء يومي خصم أو هدية. العامل بيفرجيهم «بطاقة العضو» من التطبيق. حط بس شركاء اتفقت معهم فعلاً.</div>
+ ${P.map((p,i)=>`<details class="pracc"${p._open?" open":""}><summary><span>${p.on===false?"⏸":"🏪"}</span><b>${esc(p.name||"شريك جديد")}</b><i>⌄</i></summary><div class="prbody">
+  <label class="ckrow"><input type="checkbox" ${p.on!==false?"checked":""} onchange="paSet('partners.${i}.on',this.checked)"> ظاهر بالتطبيق</label>
+  <div class="paplg">${p.logo?`<img src="${esc(prImg(p.logo))}" alt="">`:"<span>🖼</span>"}<label class="btn sec sm">رفع شعار<input type="file" accept="image/*" hidden onchange="paImg('partners.${i}.logo',this.files[0],1)"></label></div>
+  ${fld("اسم المصلحة",inp(`partners.${i}.name`,p.name))}<div class="row2">${fld("النوع (مطعم، سوبر، وقود…)",inp(`partners.${i}.cat`,p.cat))}${fld("المدينة",inp(`partners.${i}.city`,p.city))}</div>
+  ${paTri(`partners.${i}.offer`,p.offer,"العرض (مثلاً: 10% خصم على كل شي)")}${paTri(`partners.${i}.how`,p.how,"كيف بيستفيد (اختياري)")}
+  <div class="row2">${fld("هاتف",inp(`partners.${i}.phone`,p.phone,"tel"))}${fld("رابط الموقع/الخريطة",inp(`partners.${i}.map`,p.map,"url","https://maps.google.com/…"))}</div>
+  <div class="row2">${fld("لغاية (فاضي = مفتوح)",inp(`partners.${i}.until`,p.until,"date"))}${fld("لمين",`<select onchange="paSet('partners.${i}.aud',this.value)"><option value="all" ${p.aud!=="sub"?"selected":""}>الكل</option><option value="sub" ${p.aud==="sub"?"selected":""}>المشتركين بس</option></select>`)}</div>
+  <div class="act"><button class="btn sec sm" onclick="paPMove(${i},-1)">↑</button><button class="btn sec sm" onclick="paPMove(${i},1)">↓</button><button class="btn sec sm" onclick="paPDel(${i})">🗑 حذف</button></div></div></details>`).join("")}
+ <button class="btn sec w" onclick="paPAdd()">＋ شريك جديد</button></div>
+ <div class="card"><h2>👑 الجائزة الكبرى بالنقاط <label class="pasw"><input type="checkbox" ${G.on?"checked":""} onchange="paSet('grand.on',this.checked,true)"><span></span></label></h2>
+ <div class="hint" style="margin-top:0">مضمونة وبدون حظ: أي مشترك بيوصل للنقاط بيطلبها بالواتساب، وبتفحصه بمولّد الأكواد. حط سعر نقاط عالي وكمية محدودة عشان تضل رابح.</div>
+ ${paTri("grand.title",G.title,"اسم الجائزة")}${paTri("grand.sub",G.sub,"سطر توضيحي (اختياري)")}
+ <div class="row2">${fld("كم نقطة",inp("grand.pts",G.pts,"number","5000"))}${fld("الكمية (فاضي = بدون حد)",inp("grand.qty",G.qty,"number"))}</div>${fld("لغاية (فاضي = مفتوحة)",inp("grand.until",G.until,"date"))}
+ <div class="paplg wide">${G.img?`<img src="${esc(prImg(G.img))}" alt="">`:"<span>🖼</span>"}<label class="btn sec sm">صورة الجائزة<input type="file" accept="image/*" hidden onchange="paImg('grand.img',this.files[0])"></label></div></div>
+ <div class="card"><h2>🎟 القرعة <label class="pasw"><input type="checkbox" ${W.on&&canDraw?"checked":""} ${canDraw?"":"disabled"} onchange="paSet('draw.on',this.checked,true)"><span></span></label></h2>
+ <div class="warn">⚖️ قرعة على جائزة بتحتاج <b>تصريح رسمي لقرعة إعلانية</b> حسب قانون العقوبات، زي ما مكتوب بإعلان am:pm. الزر بيضل مطفي لحد ما تكتب رقم التصريح والتواريخ. خلّي محامي يراجع الشروط قبل التشغيل.</div>
+ <div class="row2">${fld("رقم التصريح *",inp("draw.permit",W.permit))}${fld("المشرف (محامي/محاسب)",inp("draw.sup",W.sup))}</div>
+ ${fld("معرّف القرعة (إنجليزي، مثلاً car2027) *",inp("draw.id",W.id))}
+ ${paTri("draw.title",W.title,"العنوان")}${paTri("draw.prize",W.prize,"الجائزة")}
+ <div class="row2">${fld("من *",inp("draw.from",W.from,"date"))}${fld("لغاية *",inp("draw.to",W.to,"date"))}</div>${fld("موعد السحب",inp("draw.at",W.at,"date"))}
+ <div class="row2">${fld("فرص لكل شهر اشتراك",inp("draw.perMonth",W.perMonth,"number"))}${fld("فرص لكل صاحب بيشترك",inp("draw.perRef",W.perRef,"number"))}</div>${fld("فرص للتسجيل المجاني",inp("draw.free",W.free,"number"))}
+ ${paTri("draw.rules",W.rules,"الشروط (من التقنون اللي راجعه المحامي)",true)}
+ <div class="paplg wide">${W.img?`<img src="${esc(prImg(W.img))}" alt="">`:"<span>🖼</span>"}<label class="btn sec sm">صورة القرعة<input type="file" accept="image/*" hidden onchange="paImg('draw.img',this.files[0])"></label></div>
+ <div class="hint">السحب نفسه بتعمله بمولّد الأكواد (تبويب 🎟 قرعة): بيحسب فرص كل حساب من الأكواد اللي طلّعتها، بيضيف التسجيلات المجانية، وبيطلّع محضر السحب.</div></div>`}
+function paPAdd(){const d=paDraft();(d.partners||(d.partners=[])).push({id:"p"+Date.now().toString(36),on:true,name:"",_open:true});paSave()}
+function paPMove(i,dd){const a=paDraft().partners,j=i+dd;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];paSave()}
+async function paPDel(i){if(!await ask("تحذف هالشريك؟","حذف",true))return;paDraft().partners.splice(i,1);paSave()}
