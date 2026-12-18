@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: the system splash becomes an empty dark stage (no white, no icon);
+         the in-app cinematic intro draws the logo instead -->
+    <style name="Theme.Yomi" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/yomi_stage</item>
+        <item name="android:colorBackground">@color/yomi_stage</item>
+        <item name="android:statusBarColor">@color/yomi_stage</item>
+        <item name="android:navigationBarColor">@color/yomi_stage</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowSplashScreenBackground">@color/yomi_stage</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/yomi_stage</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+    </style>
+</resources>

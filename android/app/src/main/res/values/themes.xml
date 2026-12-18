@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v80: dark launch window, so there is no white flash before the intro -->
+    <style name="Theme.Yomi" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/yomi_stage</item>
+        <item name="android:colorBackground">@color/yomi_stage</item>
+        <item name="android:statusBarColor">@color/yomi_stage</item>
+        <item name="android:navigationBarColor">@color/yomi_stage</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowDisablePreview">false</item>
+    </style>
+    <color name="yomi_stage">#FF070908</color>
+</resources>

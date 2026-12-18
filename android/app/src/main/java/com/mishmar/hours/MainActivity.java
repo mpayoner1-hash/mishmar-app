@@ -76,7 +76,12 @@ public class MainActivity extends Activity {
         nfc = android.nfc.NfcAdapter.getDefaultAdapter(this);
         takeIntent(getIntent());
         getWindow().setStatusBarColor(0xFF0B0B0B);
+        /* v80: no system splash animation – drop it the moment the first frame is ready; the page's own intro takes over */
+        if (Build.VERSION.SDK_INT >= 31) {
+            try { getSplashScreen().setOnExitAnimationListener(v -> v.remove()); } catch (Throwable ignored) {}
+        }
         web = new WebView(this);
+        web.setBackgroundColor(0xFF070908);
         /* Android 15+ (targetSdk 35+) draws apps edge-to-edge. The WebView sits inside a frame that takes the
            status bar, navigation bar, display cutout and keyboard as padding, so the page never goes under them. */
         android.widget.FrameLayout root = new android.widget.FrameLayout(this);
