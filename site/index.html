@@ -10,6 +10,7 @@
 :root{--paper:#f3ecdc;--paper2:#ebe2cc;--ink:#1f1e1b;--ink2:#4a4537;--mute:#7a6e52;--red:#b3261e;--green:#1d5b33;--line:rgba(120,100,60,.18)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6;
  background-image:repeating-linear-gradient(0deg,transparent 0 31px,var(--line) 31px 32px)}
 .mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
@@ -72,13 +73,15 @@ footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:14px;color:
 @keyframes drop{from{transform:translateY(-30px) rotate(4deg);opacity:0}}
 @keyframes stamp{from{transform:rotate(-12deg) scale(2.4);opacity:0}}
 .invb{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff6d6;border:1.5px dashed #c99a00;color:#3a2a00;font-weight:700}
-.invb.on{display:flex}.invb code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:.08em;direction:ltr}.invb button{margin-inline-start:auto;border:0;border-radius:10px;padding:7px 12px;background:#3a2a00;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.invb.on{display:flex}
+[dir=ltr] .tcard td:last-child{text-align:right}
+#biz{scroll-margin-top:16px}.invb code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:.08em;direction:ltr}.invb button{margin-inline-start:auto;border:0;border-radius:10px;padding:7px 12px;background:#3a2a00;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="wrap">
  <div class="strip"><div class="brand"><img src="logo.png" alt=""><span data-t="name">يومي</span></div>
-  <div class="langs"><button data-l="ar" class="on">ع</button><button data-l="he">ע</button></div></div>
+  <div class="langs"><button data-l="ar" class="on">ع</button><button data-l="he">ע</button><button data-l="en">EN</button></div></div>
 
  <div class="hero">
   <div>
@@ -88,7 +91,7 @@ footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:14px;color:
    <div class="invb" id="invb"><span>🎁 <span data-t="invT">دعاك صاحبك · رمز الدعوة:</span></span><code id="invC"></code><button id="invCp" data-t="invCp">نسخ</button><small style="flex-basis:100%;font-weight:500" data-t="invH">نزّل التطبيق والصق الرمز بخانة «رمز دعوة» عند التسجيل.</small></div>
    <div class="cta"><a class="btn solid" id="dl" href="https://github.com/mpayoner1-hash/mishmar-app/releases/latest/download/mishmar-hours.apk"><span data-t="dl">نزّل التطبيق</span> <span class="mono">↓ APK</span></a>
     <a class="btn ghost" id="co" href="https://wa.me/972524460190" data-t="co">عرض لشركتك</a></div>
-   <div class="note" data-t="note">أندرويد · عربي / עברית / English · 14 يوم مجاناً</div>
+   <div class="note" data-t="note">أندرويد · عربي / <bdi>עברית</bdi> / <bdi>English</bdi> · 14 يوم مجاناً</div>
   </div>
   <div class="tcard"><div class="holes"><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i></div>
    <div class="hd mono"><span data-t="card">WEEK 50 · שבוע</span><span>№ 0417</span></div>
@@ -122,7 +125,7 @@ footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:14px;color:
    <li><b class="mono">·</b><span data-t="w4">هدف شهري، وكل يوم بتشوف قديش ضايلك</span></li>
    <li><b class="mono">·</b><span data-t="w5">حقوقك بكلام بسيط: إجازة، مرضية، دمي هבראה</span></li>
   </ul></div>
- <div class="side"><div class="shead" style="margin-bottom:14px"><span class="n mono" style="color:#e8b4a6">03</span><h2 data-t="s3">للشركة</h2></div>
+ <div class="side" id="biz"><div class="shead" style="margin-bottom:14px"><span class="n mono" style="color:#e8b4a6">03</span><h2 data-t="s3">للشركة</h2></div>
   <p data-t="cp">بلا ورق، بلا ويش قال ويش ما قال.</p>
   <ul class="list">
    <li><b class="mono">·</b><span data-t="c1">العامل بيبعت الكشف، والمدير بيوقّع من هاتفه</span></li>
@@ -158,20 +161,29 @@ footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:14px;color:
 <div class="wrap"><footer><span>© Nashash Global LTD</span><span class="mono">052-446-0190</span><a href="../" data-t="web">افتح بالمتصفح</a><a href="../index.html?admin=1" data-t="adm">لوحة المدير</a></footer></div>
 
 <script>
-const T={he:{name:"יומי",kick:"כרטיס נוכחות · TIME CARD",h1:"כרטיס הנוכחות <em>בכיס</em>.",lead:"לחיצה כשמגיעים, לחיצה כשהולכים. שעות, נוספות, שישי ושבת ושכר – הכל מחושב לבד, ושולחים את הדוח למעסיק שחותם מהטלפון.",dl:"הורדת האפליקציה",co:"הצעה לחברה שלך",note:"אנדרואיד · עברית / عربي / English · 14 יום חינם",
+const T={he:{name:"יומי",kick:"כרטיס נוכחות · TIME CARD",h1:"כרטיס הנוכחות <em>בכיס</em>.",lead:"לחיצה כשמגיעים, לחיצה כשהולכים. שעות, נוספות, שישי ושבת ושכר – הכל מחושב לבד, ושולחים את הדוח למעסיק שחותם מהטלפון.",dl:"הורדת האפליקציה",co:"הצעה לחברה שלך",note:"אנדרואיד · עברית / <bdi>عربي</bdi> / <bdi>English</bdi> · 14 יום חינם",
  card:"WEEK 50 · שבוע",d1:"ראשון",d2:"שני",d3:"שלישי",d4:"חמישי",ok:"מאושר ✓",s1:"שלוש לחיצות, וזהו.",a1:"הגעת? לחיצה",a1p:"השעה והמקום נרשמים לבד. שכחת? תזכורת כשאת/ה ליד העבודה.",a2:"סיימת? לחיצה",a2p:"רגילות, 125%, 150%, שישי, שבת וחגים – לפי החוק, או שכר יומי קבוע.",a3:"רואים את הכסף",a3p:"כמה עבדת, כמה קיבלת וכמה נשאר אצל המעסיק – במספר אחד ברור.",
  s2:"לעובד",w1:"דוח PDF ו־Excel בוואטסאפ בלחיצה",w2:"כמה עבודות? כל חברה עם התעריף והנוספות שלה",w3:"צלמו את התלוש – תדעו אם קוזז משהו",w4:"יעד חודשי, וכל יום רואים כמה נשאר",w5:"הזכויות בשפה פשוטה: חופשה, מחלה, הבראה",
  s3:"לחברה",cp:"בלי ניירת, בלי ויכוחים.",c1:"העובד שולח דוח, המנהל חותם מהטלפון",c2:"בקשות תיקון שעות באישור מנהל",c3:"קובץ מוכן למחלקת שכר",c4:"תג NFC בכניסה: נגיעה להתחלה, נגיעה לסיום",c5:"השם והלוגו שלכם בתוך האפליקציה",
  s4:"מחירים",p1:"אישי",pm:" / חודש",py:"שנה מלאה",pt:"ניסיון",pt2:"14 יום חינם",pf:"שעות ודוח באפליקציה",free:"תמיד בחינם",best:"לחברות",p2:"חברות",pw:" / עובד / חודש",pmin:"מ־",pmin2:"5 עובדים",pinv:"חשבונית",pinv2:"אחת לחברה",pbr:"השם והלוגו שלכם",
  s5:"שאלות",q1:"איפה נשמר המידע שלי?",q1a:"רק בטלפון שלך, עם גיבוי אוטומטי לחשבון Google שלך. אין שרת שרואה את השעות או השכר שלך.",q2:"מחשב לפי החוק?",q2a:"מחשב רגילות, נוספות 125%/150%, לילה, שישי, שבת וחגים לפי ההגדרות שבוחרים. זה כלי חישוב ולא תחליף לרו״ח.",q3:"מה אם שכחתי לסגור משמרת?",q3a:"תקבלו תזכורת, ואפשר לשלוח בקשת תיקון למנהל שמאשר בקישור.",q4:"יש לאייפון?",q4a:"כרגע אנדרואיד, והגרסה בדפדפן עובדת בכל טלפון.",web:"פתיחה בדפדפן",adm:"לוח מנהל"}};
 Object.assign(T.he,{invT:"חבר הזמין אותך · קוד הזמנה:",invCp:"העתקה",invH:"הורידו את האפליקציה והדביקו את הקוד בשדה «קוד הזמנה» בהרשמה."});
+T.en={name:"Yomi",kick:"TIME CARD",h1:"Your time card, now <em>in your pocket</em>.",lead:"Tap when you arrive, tap when you leave. Hours, overtime, Friday and Saturday shifts and your pay are all worked out for you, and you send the statement to your employer, who signs it on their phone.",dl:"Download the app",co:"Offer for your company",note:"Android · English / <bdi>עברית</bdi> / <bdi>عربي</bdi> · 14 days free",
+ card:"WEEK 50",d1:"Sun",d2:"Mon",d3:"Tue",d4:"Thu",ok:"Approved ✓",s1:"Three taps, and you're done.",a1:"Arrived? Tap",a1p:"Time and place are saved by themselves. Forgot? You get a reminder when you're near work.",a2:"Done? Tap",a2p:"Regular hours, 125%, 150%, Friday, Saturday and holidays – by law, or a fixed daily rate.",a3:"See your money",a3p:"How much you worked, how much you were paid and how much your employer still owes you – in one clear number.",
+ s2:"For workers",w1:"PDF & Excel statement on WhatsApp in one tap",w2:"More than one job? Each company with its own rate and overtime",w3:"Snap your payslip – it tells you if anything was deducted",w4:"A monthly goal, and every day you see what's left",w5:"Your rights in plain words: vacation, sick days, recreation pay",
+ s3:"For companies",cp:"No paperwork, no he-said-she-said.",c1:"The worker sends the statement, the manager signs on the phone",c2:"Hour corrections approved by the manager",c3:"A file ready for payroll",c4:"NFC sticker at the entrance: tap to start, tap to finish",c5:"Your company name and logo inside the app",
+ s4:"Prices",p1:"Personal",pm:" / month",py:"Full year",pt:"Trial",pt2:"14 days free",pf:"Hours & statement in the app",free:"Always free",best:"For companies",p2:"Companies",pw:" / worker / month",pmin:"From",pmin2:"5 workers",pinv:"Invoice",pinv2:"One for the company",pbr:"Your name & logo",
+ s5:"Questions",q1:"Where is my data kept?",q1a:"Only on your phone, with an automatic backup to your own Google account. No server sees your hours or your pay.",q2:"Does it calculate by law?",q2a:"It calculates regular hours, 125%/150% overtime, night shifts, Friday, Saturday and holidays by the settings you choose. It's a calculation tool, not a replacement for an accountant.",q3:"What if I forget to end a shift?",q3a:"The app reminds you with a notification, and you can send a correction request that your manager approves by link.",q4:"Is there an iPhone version?",q4a:"Android for now, and the browser version works on any phone.",web:"Open in browser",adm:"Manager panel",
+ invT:"A friend invited you · invite code:",invCp:"Copy",invH:"Download the app and paste the code in the «Invite code» field when you sign up."};
+const TITLE={ar:document.title,he:"יומי – כרטיס הנוכחות בכיס",en:"Yomi – your time card, in your pocket"};
 const AR={};document.querySelectorAll("[data-t]").forEach(e=>AR[e.dataset.t]=e.innerHTML);
-function setL(l){document.documentElement.lang=l;document.querySelectorAll("[data-t]").forEach(e=>{const v=l==="ar"?AR[e.dataset.t]:(T[l]||{})[e.dataset.t];if(v!=null)e.innerHTML=v});
+function setL(l){document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";document.title=TITLE[l]||TITLE.ar;document.querySelectorAll("[data-t]").forEach(e=>{const v=l==="ar"?AR[e.dataset.t]:(T[l]||{})[e.dataset.t];if(v!=null)e.innerHTML=v});
  document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
- const msg=l==="he"?"שלום, אשמח להצעה לאפליקציית שעות העבודה לחברה שלנו":"مرحبا، بدي عرض لتطبيق ساعات العمل لشركتنا";["co","co2"].forEach(id=>document.getElementById(id).href="https://wa.me/972524460190?text="+encodeURIComponent(msg))}
+ const msg=l==="he"?"שלום, אשמח להצעה לאפליקציית שעות העבודה לחברה שלנו":l==="en"?"Hi, I'd like an offer for the work hours app for our company":"مرحبا، بدي عرض لتطبيق ساعات العمل لشركتنا";["co","co2"].forEach(id=>document.getElementById(id).href="https://wa.me/972524460190?text="+encodeURIComponent(msg))}
 document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>setL(b.dataset.l));
 document.getElementById("dl2").href=document.getElementById("dl").href;
-setL((navigator.language||"").startsWith("he")?"he":"ar");
+{const q=(location.search.match(/[?&]lang=(ar|he|en)\b/i)||[])[1];setL(q?q.toLowerCase():(navigator.language||"").startsWith("he")?"he":"ar");}
+if(location.hash.length>1){const h=document.getElementById(location.hash.slice(1));if(h)requestAnimationFrame(()=>window.scrollTo({left:0,top:h.getBoundingClientRect().top+scrollY-16,behavior:"instant"}))}
 (function(){const m=location.search.match(/[?&]ref=(MH-[A-Z0-9]{4}-[A-Z0-9]{4})/i);if(!m)return;const c=m[1].toUpperCase(),b=document.getElementById("invb");document.getElementById("invC").textContent=c;b.classList.add("on");
  const cp=()=>{try{navigator.clipboard.writeText(c)}catch(e){}};document.getElementById("invCp").onclick=()=>{cp();document.getElementById("invCp").textContent="✓"};
  ["dl","dl2"].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener("click",cp)});
