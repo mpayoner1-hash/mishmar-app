@@ -3241,7 +3241,7 @@ function nfcBox(){const st=nfcState();
  <div class="hint">${t("nfcTip")}</div>`}
 /* ================== v48: subscriptions – individuals and companies (per worker), signed activation codes ================== */
 /* prices shown in the app (₪). Individuals pay more, companies pay less per worker. */
-const PRICE={p:19.9,py:199,c:9.9,cmin:5},TRIAL_DAYS=14,OWNER_WA="972524460190";
+const PRICE={p:39.9,py:399,c:29.9,cmin:5},TRIAL_DAYS=14,OWNER_WA="972524460190";
 const LIC_PUB={"kty": "EC", "crv": "P-256", "x": "02ELDUKnbL46MKxbDr5KY9Sh4d9S8JvvUjTW1EpfyBY", "y": "M3g9Ik_qTP5mbaGJlTFIqUuk_KKGFd1VdFCcZ2jN_34"};
 let _licV=null;/* null = not checked yet, true/false after the signature check */
 function licParse(code){const m=String(code||"").replace(/\s+/g,"").match(/MH1\.([\w-]+)\.([\w-]+)/);if(!m)return null;
