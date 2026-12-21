@@ -1534,6 +1534,10 @@ html.dark .ami input{background:#0f1714}html.dark .rstcrop{border-color:#ffffff2
 html.dark .amhg .chip{background:#0f1714}
 
 .amnw{white-space:nowrap;unicode-bidi:isolate}
+.rstnames .chip em{font-style:normal;font-size:11.5px;font-weight:600;opacity:.8;direction:ltr;unicode-bidi:isolate}
+.rsttw{font-size:13px;line-height:1.5;color:#92400e;background:#fef3c7;border-radius:12px;padding:9px 12px;margin:8px 0 2px}.rsttw.ok{color:var(--g);background:color-mix(in srgb,var(--g) 10%,transparent)}
+[data-theme=dark] .rsttw{color:#fcd34d;background:#422006}[data-theme=dark] .rsttw.ok{color:#86efac;background:#05291a}
+.schund{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px}.schund span{flex:1;line-height:1.45}
 </style>
 
 </head>
@@ -3136,7 +3140,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="84";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="85";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -5479,6 +5483,13 @@ async function rstRead(cv,lang,prog){prog=prog||(()=>{});let G=rstGrid(cv);
  uniq.forEach(u=>{const g=groups.find(g=>rstSame(g.k,u.k));if(g){g.n+=u.n;g.c+=u.c;Object.entries(u.v).forEach(([a,n])=>g.v[a]=(g.v[a]||0)+n)}else groups.push({k:u.k,n:u.n,c:u.c,v:{...u.v}})});
  groups.forEach(g=>{g.name=Object.keys(g.v).sort((a,b)=>g.v[b]-g.v[a])[0];g.conf=g.c/g.n;g.ok=g.n>=3||g.n>=2&&g.conf>=70});
  shifts.forEach(s=>{s.g=s.name?groups.find(g=>rstSame(g.k,s.name.replace(/ /g,""))):null;s.unsure=!s.g||!s.g.ok&&s.conf<75});
+ const sp=[],okN=g=>g.n>=3||g.n>=2&&g.conf>=70;
+ groups.forEach(g=>{const S=shifts.filter(s=>s.g===g);if(S.length<2)return;const byB={};S.forEach(s=>{(byB[s.b]=byB[s.b]||[]).push(s)});const rows=Object.values(byB).sort((a,b)=>b.length-a.length);if(rows.length<2)return;
+  const T=s=>{const st=at2(s.d0,s.s);let en=at2(s.d0,s.e);if(en<=st)en=at2(fAdd(s.d0,1),s.e);return [st,en]},clash=(A,B)=>A.some(a=>B.some(b=>{if(a.d0===b.d0)return true;const [s1,e1]=T(a),[s2,e2]=T(b);return s1<e2&&s2<e1}));
+  const cl=[];rows.forEach(r=>{const c=cl.find(c=>!clash(c,r));if(c)c.push(...r);else cl.push([...r])});if(cl.length<2)return;
+  cl.forEach((c,ix)=>{const tm={};c.forEach(s=>{const k=fHM(s.s)+"–"+fHM(s.e);tm[k]=(tm[k]||0)+1});const ng=ix?{k:g.k,v:{...g.v},name:g.name}:g;
+   ng.n=c.length;ng.c=c.reduce((a,s)=>a+s.conf,0);ng.conf=ng.c/ng.n;ng.ok=okN(ng);ng.tag=Object.keys(tm).sort((a,b)=>tm[b]-tm[a])[0];c.forEach(s=>{s.g=ng;if(c.length===1)s.unsure=true});if(ix)sp.push(ng)})});
+ groups.push(...sp);
  groups.sort((a,b)=>(b.ok-a.ok)||b.n-a.n);
  prog(1);return {G,cv,dir,dates:dcols,byName,byRow,shifts,groups,hb,S:Sn,cells}}
 function rstDay(t){if(!t)return null;for(const L2 of ["he","ar","en"]){const i=RST_DAYS[L2].findIndex(d=>t===d||t.startsWith(d)||(d.length>=4&&rstLev(t,d)<=1));if(i>=0)return i}
@@ -5540,61 +5551,80 @@ function rstPlaceFix(p){p=String(p||"").replace(/\s+/g," ").trim();if(!p)return 
 /* an Arabic name as it is usually written in Hebrew rosters (علاء → עלא, محمد → מחמד) */
 function rstHeb(s){const M={"ا":"א","أ":"א","إ":"א","آ":"א","ب":"ב","ت":"ת","ث":"ת","ج":"ג","ح":"ח","خ":"ח","د":"ד","ذ":"ד","ر":"ר","ز":"ז","س":"ס","ش":"ש","ص":"צ","ض":"צ","ط":"ט","ظ":"ט","ع":"ע","غ":"ע","ف":"פ","ق":"ק","ك":"כ","ل":"ל","م":"מ","ن":"נ","ه":"ה","ة":"ה","و":"ו","ي":"י","ى":"י","ء":"","ئ":"י","ؤ":"ו"};
  const o=String(s||"").replace(/[\u064B-\u065F\u0670\u0640]/g,"").split("").map(c=>c in M?M[c]:c).join("");return /[\u05D0-\u05EA]/.test(o)?o:""}
-function rstPick(i,silent){const R=RST.R,g=RST.G[i];RST.sel=i;
- const mk=(s,on)=>({s0:s,d0:s.d0,s:s.s,e:s.e,place:s.place||"",on,uns:!!s.unsure,ed:0});
- RST.rows=R.shifts.filter(s=>s.g===g).sort((a,b)=>a.d0-b.d0||a.s-b.s).map(s=>mk(s,true));
- RST.maybe=R.shifts.filter(s=>s.unsure&&s.g!==g).sort((a,b)=>a.d0-b.d0||a.s-b.s).map(s=>mk(s,false));
+Object.assign(T.ar,{"rstTwins": "في بالجدول أكتر من حدا بهالاسم، أو وردية مزدوجة. اختار الصف تبعك حسب الساعات:", "rstWhy": "اخترت صف {t} لأنه زي ساعات شغلك العادية.", "rstSib": "نفس الاسم بصف تاني. إذا هدول كمان إلك (وردية مزدوجة)، علّمهم:", "rstAllDup": "✓ كل الورديات موجودة بجدولك من قبل ({n})", "rstPast": "مضت", "rstRec": "مسجّلة عندك", "rstClashS": "متداخلة", "rstClash": "هاي الوردية بنفس وقت وردية تانية معلّمة", "rstSkip": "ما انضافوا: {n} (مضت أو مسجّلة أو متداخلة)"});
+Object.assign(T.he,{"rstTwins": "בסידור יש יותר מאדם אחד עם השם הזה, או משמרת כפולה. יש לבחור את השורה הנכונה לפי השעות:", "rstWhy": "נבחרה השורה {t} כי היא דומה לשעות העבודה הרגילות שלך.", "rstSib": "אותו שם בשורה אחרת. אם גם אלה שלך (משמרת כפולה), יש לסמן:", "rstAllDup": "✓ כל המשמרות כבר בסידור ({n})", "rstPast": "עברה", "rstRec": "כבר רשומה", "rstClashS": "חופפת", "rstClash": "המשמרת הזו חופפת למשמרת אחרת שסומנה", "rstSkip": "לא נוספו: {n} (עברו, רשומות או חופפות)"});
+Object.assign(T.en,{"rstTwins": "More than one person in the roster has this name, or it's a double shift. Pick your row by its hours:", "rstWhy": "I picked the {t} row because it matches your usual hours.", "rstSib": "Same name in another row. If these are yours too (a double shift), tick them:", "rstAllDup": "✓ All {n} shifts were already in your schedule", "rstPast": "past", "rstRec": "already logged", "rstClashS": "overlaps", "rstClash": "This shift overlaps another ticked shift", "rstSkip": "{n} skipped (past, logged or overlapping)"});
+/* a shift's real times; one that already ended; one already in the work records */
+function rstSpan(r){const st=at2(r.d0,r.s);let en=at2(r.d0,r.e);if(en<=st)en=at2(fAdd(r.d0,1),r.e);return [st,en]}
+function rstFlag(r){const [st,en]=rstSpan(r),now=Date.now();r.past=en<=now;r.rec=D.recs.some(x=>kindOf(x)==="work"&&x.start<en&&(x.end||now)>st);if(r.past||r.rec){if(r.on){r.on=false;r.auto=1}}else if(r.auto){r.on=true;r.auto=0}return r}
+/* two ticked shifts at the same time cannot both be yours: keep the first, untick the next */
+function rstNoClash(L){const on=[];L.forEach(r=>{if(!r.on)return;const [a,b]=rstSpan(r);if(on.some(([x,y])=>a<y&&x<b)){r.on=false;r.cl=1}else on.push([a,b])})}
+function rstAll(){return (RST.rows||[]).concat(RST.sibs||[],RST.maybe||[])}
+/* the hour this worker usually starts at, from their own records */
+function rstUsual(){const W=D.recs.filter(r=>kindOf(r)==="work").sort((a,b)=>b.start-a.start).slice(0,10);if(W.length<3)return "";const c={};W.forEach(r=>{const m=Math.round((r.start-fD0(r.start))/18e5)*30;c[m]=(c[m]||0)+1});const [m,n]=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return n>=Math.max(3,W.length*.4)?fHM(+m):""}
+function rstMin(x){const m=String(x||"").match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:-1e4}
+function rstUndoGo(){const u=window.rstUndo;if(!u)return;try{D.plan=JSON.parse(u.snap)}catch(e){return}window.rstUndo=null;save();syncNative();render();toast(t("ag_undone"));vib(20)}
+function rstPick(i,silent){const R=RST.R,g=RST.G[i];RST.sel=i;RST.twins=null;RST.why=null;
+ const mk=(s,on)=>rstFlag({s0:s,d0:s.d0,s:s.s,e:s.e,place:s.place||"",on,uns:!!s.unsure,ed:0}),sib=RST.G.filter(x=>x!==g&&x.k===g.k),so=(a,b)=>a.d0-b.d0||a.s-b.s;
+ RST.rows=R.shifts.filter(s=>s.g===g).sort(so).map(s=>mk(s,true));rstNoClash(RST.rows);
+ RST.sibs=R.shifts.filter(s=>sib.includes(s.g)).sort(so).map(s=>mk(s,false));
+ RST.maybe=R.shifts.filter(s=>s.unsure&&s.g!==g&&!sib.includes(s.g)).sort(so).map(s=>mk(s,false));
  if(!silent){rstReview();vib(12)}rstLoadPlaces()}
-async function rstLoadPlaces(){const R=RST&&RST.R;if(!R||RST.plLoading)return;const list=RST.rows.concat(RST.maybe).filter(r=>!r.s0.placeRead);if(!list.length)return;RST.plLoading=1;
+async function rstLoadPlaces(){const R=RST&&RST.R;if(!R||RST.plLoading)return;const list=rstAll().filter(r=>!r.s0.placeRead);if(!list.length)return;RST.plLoading=1;
  const el=$("#rstPlS");if(el)el.style.display="";
  try{await rstPlaces(R.cv,R,RST.lang,list.map(r=>r.s0))}catch(e){}
  if(!RST||RST.R!==R)return;RST.plLoading=0;list.forEach(r=>{r.s0.placeRead=1});
- RST.rows.concat(RST.maybe).forEach(r=>{if(!r.ed){r.place=rstPlaceFix(r.s0.place||"")}});
- document.querySelectorAll("[data-pl]").forEach(inp=>{const [w,k]=[inp.dataset.pl[0],+inp.dataset.pl.slice(1)],r=(w==="m"?RST.maybe:RST.rows)[k];if(r&&!r.ed&&document.activeElement!==inp)inp.value=r.place});
+ rstAll().forEach(r=>{if(!r.ed){r.place=rstPlaceFix(r.s0.place||"")}});
+ document.querySelectorAll("[data-pl]").forEach(inp=>{const r=rstRow(inp.dataset.pl);if(r&&!r.ed&&document.activeElement!==inp)inp.value=r.place});
  const e2=$("#rstPlS");if(e2)e2.style.display="none"}
 function rstCrop(s){if(s._crop)return s._crop;const R=RST.R,G=R.G,[x0,x1]=G.cols[s.i],y0=Math.max(0,G.bands[s.b][0]-2),y1=Math.min(R.cv.height-1,G.bands[s.nb][1]+2),w=x1-x0+5,h=y1-y0+1,k=Math.max(1,Math.min(3,Math.round(150/w))),c=document.createElement("canvas");
  c.width=w*k;c.height=h*k;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(R.cv,x0-2,y0,w,h,0,0,c.width,c.height);return s._crop=c.toDataURL("image/png")}
-function rstRowH(r,k,mb){const d=new Date(r.d0),night=r.e<=r.s||r.s>=1200,id=(mb?"m":"r")+k;
+function rstRowH(r,k,mb){const d=new Date(r.d0),night=r.e<=r.s||r.s>=1200,id=["r","m","s"][mb|0]+k;
  return `<div class="rstrow ${r.on?"on":""} ${mb?"mb":""}" id="rr_${id}"><label class="rstck"><input type="checkbox" ${r.on?"checked":""} onchange="rstTog('${id}',this.checked)" aria-label="${t("dn")[d.getDay()]} ${dm2(r.d0)}"><i></i></label>
  <div class="rstd"><b>${t("ds")[d.getDay()]}</b><small>${dm2(r.d0)}</small></div>
- <div class="rstm">${mb?`<img class="rstcrop" src="${rstCrop(r.s0)}" alt="">`:""}<button class="rstt" onclick="rstEditT('${id}')"><b class="ltr">${fHM(r.s)} – ${fHM(r.e)}</b>${night?`<em title="${t("rstNight")}">🌙</em>`:""}${r.uns&&!mb?`<span class="rstq">${t("rstUns")}</span>`:""}<i aria-hidden="true">✎</i></button>
+ <div class="rstm">${mb===1?`<img class="rstcrop" src="${rstCrop(r.s0)}" alt="">`:""}<button class="rstt" onclick="rstEditT('${id}')"><b class="ltr">${fHM(r.s)} – ${fHM(r.e)}</b>${night?`<em title="${t("rstNight")}">🌙</em>`:""}${r.past?`<span class="rstq">${t("rstPast")}</span>`:r.rec?`<span class="rstq">${t("rstRec")}</span>`:r.cl?`<span class="rstq">${t("rstClashS")}</span>`:r.uns&&!mb?`<span class="rstq">${t("rstUns")}</span>`:""}<i aria-hidden="true">✎</i></button>
  <input class="rstpl" data-pl="${id}" placeholder="📍 ${t("rstPlace")}" value="${esc(r.place)}" onchange="rstSet('${id}','p',this.value)" dir="auto"></div></div>`}
 async function rstEditT(id){const r=rstRow(id);if(!r)return;const d=new Date(r.d0);
  const ok=await sheetForm("✎ "+t("dn")[d.getDay()]+" "+dm2(r.d0),`<div class="g2"><div class="f"><label>${t("startT")}</label><input id="rtS" type="time" value="${fHM(r.s)}" style="direction:ltr"></div><div class="f"><label>${t("endT")}</label><input id="rtE" type="time" value="${fHM(r.e)}" style="direction:ltr"></div></div>`);
- const a=$("#rtS"),b=$("#rtE"),sv=a&&a.value,ev=b&&b.value;closeM();if(!ok||!RST)return;rstSet(id,"s",sv);rstSet(id,"e",ev);r.on=true;
- const el=$("#rr_"+id);if(el)el.outerHTML=rstRowH(r,+id.slice(1),id[0]==="m");rstCount()}
-const rstRow=id=>(id[0]==="m"?RST.maybe:RST.rows)[+id.slice(1)];
-function rstTog(id,on){const r=rstRow(id);if(!r)return;r.on=on;const el=$("#rr_"+id);if(el)el.classList.toggle("on",on);rstCount();vib(8)}
+ const a=$("#rtS"),b=$("#rtE"),sv=a&&a.value,ev=b&&b.value;closeM();if(!ok||!RST)return;rstSet(id,"s",sv);rstSet(id,"e",ev);r.cl=0;r.auto=0;rstFlag(r);r.on=!r.rec;r.auto=0;const [q1,q2]=rstSpan(r);if(rstAll().some(x=>x!==r&&x.on&&(([x1,y1])=>q1<y1&&x1<q2)(rstSpan(x)))){r.on=false;r.cl=1;toast(t("rstClash"),2500)}
+ const el=$("#rr_"+id);if(el)el.outerHTML=rstRowH(r,+id.slice(1),{r:0,m:1,s:2}[id[0]]);rstCount()}
+const rstRow=id=>(({r:RST.rows,m:RST.maybe,s:RST.sibs})[id[0]]||[])[+id.slice(1)];
+function rstTog(id,on){const r=rstRow(id);if(!r)return;if(on){const [a,b]=rstSpan(r);if(rstAll().some(x=>x!==r&&x.on&&(([x1,y1])=>a<y1&&x1<b)(rstSpan(x)))){const c=$("#rr_"+id+" input");if(c)c.checked=false;toast(t("rstClash"),2500);vib([30,40,30]);return}}r.on=on;r.cl=0;r.auto=0;const el=$("#rr_"+id);if(el)el.classList.toggle("on",on);rstCount();vib(8)}
 function rstSet(id,k,v){const r=rstRow(id);if(!r)return;if(k==="p"){r.place=v;r.ed=1;return}const [h,m]=String(v||"").split(":").map(Number);if(isNaN(h))return;r[k]=h*60+(m||0)}
-function rstCount(){const n=(RST.rows||[]).concat(RST.maybe||[]).filter(r=>r.on).length,b=$("#rstGo");if(b){b.textContent=t("rstAdd").replace("{n}",n);b.disabled=!n}}
-function rstWk(dir){const R=RST.R,dd=dir*7;R.dates.forEach(d=>d.d0=fAdd(d.d0,dd));R.shifts.forEach(s=>s.d0=fAdd(s.d0,dd));(RST.rows||[]).concat(RST.maybe||[]).forEach(r=>r.d0=fAdd(r.d0,dd));rstReview()}
+function rstCount(){const n=rstAll().filter(r=>r.on).length,b=$("#rstGo");if(b){b.textContent=t("rstAdd").replace("{n}",n);b.disabled=!n}}
+function rstWk(dir){const R=RST.R,dd=dir*7;R.dates.forEach(d=>d.d0=fAdd(d.d0,dd));R.shifts.forEach(s=>s.d0=fAdd(s.d0,dd));rstAll().forEach(r=>{r.d0=fAdd(r.d0,dd);rstFlag(r)});rstNoClash(RST.rows||[]);rstReview()}
 function rstReview(){const R=RST.R,G=R.groups.filter(g=>g.name);RST.G=G;
  if(RST.sel==null&&!RST.asked){RST.asked=1;const nm=String(D.s.name||"").trim(),f1=nm.split(/\s+/)[0];
   const want=[D.s.rosterName,nm,f1,rstHeb(nm),rstHeb(f1)].filter(Boolean).map(x=>rstNorm(x).replace(/[ךםןףץ]/g,c=>({"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"})[c]).replace(/ /g,"")).filter(x=>x.length>=2);
   G.forEach(g=>{g.k2=g.k.replace(/[ךםןףץ]/g,c=>({"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"})[c])});
-  const i=G.findIndex(g=>g.ok&&want.some(w=>rstSame(g.k2,w)||(w.length>=3&&g.k2.length>=3&&(g.k2.startsWith(w)||w.startsWith(g.k2)))));if(i>=0)rstPick(i,1)}
+  const M=G.map((g,j)=>g.ok&&want.some(w=>rstSame(g.k2,w)||(w.length>=3&&g.k2.length>=3&&(g.k2.startsWith(w)||w.startsWith(g.k2))))?j:-1).filter(j=>j>=0);let i=M.length===1?M[0]:-1,why=null;
+  if(M.length>1){const pf=D.s.rosterTag||rstUsual(),k=pf?M.filter(j=>G[j].tag&&Math.abs(rstMin(G[j].tag)-rstMin(pf))<=60):[];if(k.length===1){i=k[0];why=G[i].tag}}
+  if(i>=0){rstPick(i,1);RST.why=why}else if(M.length>1)RST.twins=M}
  const ds=R.dates.map(d=>d.d0),a=Math.min(...ds),b=Math.max(...ds),ppl=G.filter(g=>g.ok).length||G.length;
  const show=G.map((g,i)=>[g,i]).filter(([g,i])=>g.ok||g.n>=2||i===RST.sel),hid=G.length-show.length;
- const names=(RST.all?G.map((g,i)=>[g,i]):show).map(([g,i])=>`<button class="chip ${RST.sel===i?"on":""} ${g.ok?"":"weak"}" onclick="rstPick(${i})" dir="auto">${esc(g.name)}<small>${g.n}</small></button>`).join("")+(hid&&!RST.all?`<button class="chip more" onclick="RST.all=1;rstReview()">${t("rstShow").replace("{n}",G.length)}</button>`:"");
- const sel=RST.sel!=null,rows=sel?RST.rows.map((r,k)=>rstRowH(r,k,0)).join(""):"",mb=sel&&RST.maybe.length?RST.maybe.map((r,k)=>rstRowH(r,k,1)).join(""):"";
+ const names=(RST.all?G.map((g,i)=>[g,i]):show).map(([g,i])=>`<button class="chip ${RST.sel===i?"on":""} ${g.ok?"":"weak"}" onclick="rstPick(${i})" dir="auto">${esc(g.name)}${g.tag?`<em>${g.tag}</em>`:""}<small>${g.n}</small></button>`).join("")+(hid&&!RST.all?`<button class="chip more" onclick="RST.all=1;rstReview()">${t("rstShow").replace("{n}",G.length)}</button>`:"");
+ const sel=RST.sel!=null,rows=sel?RST.rows.map((r,k)=>rstRowH(r,k,0)).join(""):"",sb=sel&&RST.sibs&&RST.sibs.length?RST.sibs.map((r,k)=>rstRowH(r,k,2)).join(""):"",mb=sel&&RST.maybe.length?RST.maybe.map((r,k)=>rstRowH(r,k,1)).join(""):"";
  const langs=[["heb","עברית"],["ara","العربية"],["eng","English"]].filter(([k])=>k!==RST.lang);
  rstOv(`${rstHead(`${t("rstFound").replace("{n}",R.shifts.length).replace("{p}",ppl)} · <span class="ltr">${dm2(a)} – ${dm2(b)}</span>`)}
  <div class="rstb">
   ${R.byName?`<div class="rstwk"><span>${t("rstWeekQ")}</span><div><button class="btn sec sm" onclick="rstWk(-1)" aria-label="previous">‹</button><b class="ltr">${dm2(a)} – ${dm2(b)}</b><button class="btn sec sm" onclick="rstWk(1)" aria-label="next">›</button></div></div>`:""}
-  <div class="rsts"><h3>${t("rstWho")}</h3><p>${t("rstWhoH")}</p><div class="rstnames">${names}</div></div>
+  <div class="rsts"><h3>${t("rstWho")}</h3><p>${t("rstWhoH")}</p>${RST.twins&&RST.sel==null?`<p class="rsttw">⚠ ${t("rstTwins")}</p>`:""}${RST.why&&RST.sel!=null?`<p class="rsttw ok">✓ ${t("rstWhy").replace("{t}",`<b dir="ltr">${RST.why}</b>`)}</p>`:""}<div class="rstnames">${names}</div></div>
   ${sel?`<div class="rsts"><h3>${t("rstMine")} <small id="rstPlS" class="rstpls" style="${RST.plLoading?"":"display:none"}"><i></i>${t("rstPlaces")}</small></h3><div class="rstlist">${rows}</div></div>
+  ${sb?`<div class="rsts"><h3 class="mbh">${t("rstSib")}</h3><div class="rstlist">${sb}</div></div>`:""}
   ${mb?`<div class="rsts"><h3 class="mbh">${t("rstMaybe")}</h3><div class="rstlist">${mb}</div></div>`:""}`:`<div class="rstpick">👆 ${t("rstPickName")}</div>`}
   <details class="rstnm"><summary>${t("rstNotMe")}</summary><p>${t("rstReadAs")}</p><div class="chips">${langs.map(([k,l])=>`<button class="chip" onclick="rstRun(RST.cv,'${k}')">${l}</button>`).join("")}</div></details>
  </div>
  <div class="rstf"><button class="btn sec" onclick="rstClose()">${t("cancel")}</button><button class="btn" id="rstGo" onclick="rstSave()"></button></div>`);rstCount()}
-function rstSave(){const all=(RST.rows||[]).concat(RST.maybe||[]).filter(r=>r.on);if(!all.length)return toast(t("rstNone"));
- let add=0,dup=0,upd=0,first=null;
- all.forEach(r=>{const st=at2(r.d0,r.s);let en=at2(r.d0,r.e);if(en<=st)en=at2(fAdd(r.d0,1),r.e);
-  if((D.plan||[]).some(p=>Math.abs(p.start-st)<6e4&&Math.abs(p.end-en)<6e4)){dup++;return}
-  const old=D.plan.filter(p=>p.src==="rst"&&p.start<en&&p.end>st);if(old.length){upd++;D.plan=D.plan.filter(p=>!old.includes(p))}
+function rstSave(){const all=rstAll().filter(r=>r.on);if(!all.length)return toast(t("rstNone"));
+ D.plan=D.plan||[];const snap=JSON.stringify(D.plan),now=Date.now(),mine=[];let add=0,dup=0,upd=0,skip=0,first=null;
+ all.map(r=>[r,...rstSpan(r)]).sort((a,b)=>a[1]-b[1]).forEach(([r,st,en])=>{
+  if(D.recs.some(x=>kindOf(x)==="work"&&x.start<en&&(x.end||now)>st)||mine.some(([a,b])=>st<b&&a<en)){skip++;return}mine.push([st,en]);
+  if(D.plan.some(p=>Math.abs(p.start-st)<6e4&&Math.abs(p.end-en)<6e4)){dup++;return}
+  const old=D.plan.filter(p=>p.start<en&&p.end>st);if(old.length){upd+=old.length;D.plan=D.plan.filter(p=>!old.includes(p))}
   D.plan.push({id:uid(),start:st,end:en,place:rstPlaceFix(r.place),note:"",src:"rst"});add++;if(first==null||st<first)first=st});
- if(RST.sel!=null&&RST.G[RST.sel])D.s.rosterName=RST.G[RST.sel].name;
- save();syncNative();const msg=t("rstAdded").replace("{n}",add)+(upd?" · "+t("rstUpd").replace("{n}",upd):"")+(dup?" · "+t("rstDup").replace("{n}",dup):"");
+ if(RST.sel!=null&&RST.G[RST.sel]){const g=RST.G[RST.sel];D.s.rosterName=g.name;if(g.tag)D.s.rosterTag=g.tag}
+ save();syncNative();const pt=[];if(add)pt.push(t("rstAdded").replace("{n}",add));if(upd)pt.push(t("rstUpd").replace("{n}",upd));if(dup)pt.push(t(add||upd?"rstDup":"rstAllDup").replace("{n}",dup));if(skip)pt.push(t("rstSkip").replace("{n}",skip));const msg=pt.join(" · ")||t("rstAdded").replace("{n}",0);
+ window.rstUndo=add||upd?{snap,at:Date.now(),msg}:null;
  const am=!!document.querySelector(".amx:not([data-gone])");rstClose(1);if(am)aminClose(1);ovBack(am?2:1);
  if(first!=null)schOff=schWeekOf(first);go("sched");toast(msg,3500);vib(40);if(add)try{confetti()}catch(e){}}
 
@@ -5614,11 +5644,12 @@ function vSched(){const S=schWeek(schOff),now=Date.now(),today=fD0(now),lbl=schL
  const acts=`<div class="scha">${[["cam",t("scImp"),"rstImport()"],["plus",t("scAdd"),"planForm()"],["cal",t("scCal"),"planICS()"],["spark",t("scShare"),"schPNG()"]].map(([i,l,f],n)=>`<button onclick="${f}" style="--n:${n}"><i>${IC(i,"in loop")}</i><span>${l}</span></button>`).join("")}</div>`;
  let body="";
  if(!S.P.length&&!S.W.length)body=`<div class="card schemp"><div class="schei">${IC("cam","in loop")}</div><b>${t("scEmptyT")}</b><p>${t("scEmptyS")}</p><button class="btn" onclick="rstImport()">📷 ${t("rstPick")}</button></div>`;
- body+=`<div class="schl">${[...Array(7)].map((_,i)=>{const d0=fAdd(S.s0,i),d=new Date(d0),isT=d0===today,past=d0<today,ps=S.P.filter(p=>fD0(p.start)===d0),ws=S.W.filter(r=>fD0(r.start)===d0);
+ body+=`<div class="schl">${[...Array(7)].map((_,i)=>{const d0=fAdd(S.s0,i),d=new Date(d0),isT=d0===today,past=d0<today,ps=S.P.filter(p=>fD0(p.start)===d0&&!S.W.some(r=>r.start<p.end&&(r.end||now)>p.start)),ws=S.W.filter(r=>fD0(r.start)===d0);
    const chips=ps.map(p=>{const n=schNight(p),mins=Math.round((p.end-p.start)/6e4);return `<button class="scs ${n?"n":""} ${p.end<now?"old":""}" onclick="schShift('${p.id}')"><b class="ltr">${hm(p.start)} – ${hm(p.end)}</b><small>${n?"🌙 ":""}${fH(mins)} ${t("scHrs")}${p.place?" · 📍 "+esc(p.place):""}</small>${p.src==="rst"?`<i title="${t("rstOrig")}">📷</i>`:""}</button>`}).join("")
-    +ws.map(r=>`<div class="scs w ${r.end?"":"live"}"><b class="ltr">${hm(r.start)} – ${r.end?hm(r.end):"…"}</b><small>${r.end?"✓ "+t("scDone"):"● "+t("onShift")} · ${fH(dur(r))}</small></div>`).join("");
+    +ws.map(r=>`<div class="scs w ${r.end?"":"live"}"><b class="ltr">${hm(r.start)} – ${r.end?hm(r.end):"…"}</b><small>${r.end?"✓ "+t("scDone"):"● "+t("onShift")} · ${fH(dur(r))}</small>${S.P.some(p=>p.src==="rst"&&r.start<p.end&&(r.end||now)>p.start)?`<i title="${t("rstOrig")}">📷</i>`:""}</div>`).join("");
    return `<div class="scd ${isT?"tdy":""} ${past?"pst":""}" style="--n:${i}"><div class="scdl"><b>${t("dn")[d.getDay()]}</b><small class="ltr">${dm2(d0)}</small>${isT?`<em>${t("scToday")}</em>`:""}</div><div class="scdr">${chips||`<span class="scoff">${t("scOff")}</span>`}</div></div>`}).join("")}</div>`;
- $("#main").innerHTML=`<div class="schv">${head}${acts}${body}</div>`}
+ const u=window.rstUndo,und=u&&Date.now()-u.at<18e4?`<div class="schund"><span>${esc(u.msg)}</span><button class="btn sec sm" onclick="rstUndoGo()">↩ ${t("ag_undo")}</button></div>`:"";
+ $("#main").innerHTML=`<div class="schv">${head}${und}${acts}${body}</div>`}
 function schGo(d){schOff=d===0?0:schOff+d;vib(8);render()}
 function schShift(id){const p=D.plan.find(x=>x.id===id);if(!p)return;const now=Date.now(),past=p.end<now,soon=p.start-now<3*3600e3,mins=Math.round((p.end-p.start)/6e4),d=new Date(p.start);
  modal(`<h2>${t("dn")[d.getDay()]} <small class="ltr" style="font-weight:600;color:var(--mu);font-size:15px">${dmy(p.start)}</small></h2><div class="scsd ${schNight(p)?"n":""}"><b class="ltr">${hm(p.start)} – ${hm(p.end)}</b><small>${schNight(p)?"🌙 "+t("scNight")+" · ":""}${fH(mins)} ${t("scHrs")}${p.place?" · 📍 "+esc(p.place):""}</small>${p.src==="rst"?`<em>📷 ${t("rstOrig")}</em>`:""}</div>
