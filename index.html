@@ -1519,6 +1519,21 @@ html.dark .amm.a,html.dark .rsts,html.dark .scd,html.dark .scha button,html.dark
 html.dark .amcd,html.dark .amsh:not(.n),html.dark .scs:not(.n):not(.w),html.dark .scsd:not(.n),html.dark .scha i,html.dark .schei,html.dark .rstfi{background:#173326;color:#cdeedb}
 html.dark .rstwk,html.dark .rstq{background:#3a2a0f;color:#ffd38a}html.dark .rsts h3.mbh{color:#ffd38a}
 html.dark .ami input{background:#0f1714}html.dark .rstcrop{border-color:#ffffff22}
+
+/* ================== v84: Amin runs the app ================== */
+.amsteps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.amsteps li{display:flex;align-items:center;gap:9px;font-size:14px}.amsteps li i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);box-sizing:border-box;position:relative}
+.amsteps li.on i{border-color:var(--g);border-top-color:transparent;animation:spin .8s linear infinite}
+.amsteps li.ok i{background:var(--g);border-color:var(--g)}.amsteps li.ok i::after{content:"";position:absolute;left:4px;top:1.5px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.amsteps li.no{opacity:.55;text-decoration:line-through}
+.amhelp{display:flex;flex-direction:column;gap:10px;margin-top:10px}.amhg>b{display:block;font-size:13.5px;margin-bottom:6px}.amhg>div{display:flex;flex-wrap:wrap;gap:6px}
+.amhg .chip{padding:6px 11px;font-size:13px;text-align:start}
+.ambar{height:9px;border-radius:9px;background:color-mix(in srgb,var(--g) 18%,transparent);overflow:hidden;margin-top:10px}.ambar i{display:block;height:100%;border-radius:9px;background:var(--g);animation:amBarX .8s cubic-bezier(.2,.9,.2,1) both}
+@keyframes amBarX{from{width:0!important}}
+.amm.a.dg{border:1.5px solid color-mix(in srgb,var(--rd) 40%,transparent)}
+html.dark .amhg .chip{background:#0f1714}
+
+.amnw{white-space:nowrap;unicode-bidi:isolate}
 </style>
 
 </head>
@@ -3121,7 +3136,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="83";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="84";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -5652,109 +5667,448 @@ async function schShareGo(){const c=window._schC;if(!c)return;closeM();const S=s
  try{const f=new File([blob],name,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:t("scImgT")});return}}catch(e){if(e&&e.name==="AbortError")return}
  dlBlob(blob,name)}
 
-/* ---------- Amin: understands short questions in Arabic, Hebrew and English, answers from the data on the phone ---------- */
+Object.assign(T.ar,{"ag_vsSame": "مقابل نفس الأيام الشهر الماضي", "ag_lastFull": "الشهر الماضي كله", "amHi": "أهلا {n} 👋 أنا أمين، بشغّل يومي عنك. احكيلي بكلامك وأنا بنفّذ: أبلّش وأسكّر الوردية، أسجّل وردية نسيتها، أضيف وألغي وأعدّل ورديات بجدولك، أسجّل سلف ودفعات ومصاريف، وأغيّر الإعدادات. قبل أي تغيير بسألك، وكل إشي بيرجع بكبسة «تراجع».", "amAddQ": "أضيف وردية {d}، من {s} لـ {e}؟", "ag_ka_adv": "سلفة", "ag_ka_ded": "خصم", "ag_ka_bonus": "بونس", "ag_ka_exp": "مصروف شغل", "ag_ords": ["الأولى", "التانية", "التالتة", "الرابعة"], "ag_otLine": "{p} عندك {o} ساعة إضافي من أصل {h}.", "ag_otNone": "{p} ما عندك ساعات إضافي، كل الـ{h} ساعة عادي.", "ag_cmpL": "لحد اليوم هالشهر اشتغلت {a} ساعة، وبنفس الأيام الشهر الماضي {b} ({d}). الشهر الماضي كله كان {c}.", "ag_whatCan": "شو بقدر أعمل؟", "ag_whatCanC": "💡 شو بتقدر تعمل؟", "ag_reg": "عادي", "ag_ot": "إضافي", "ag_fri": "جمعة", "ag_sat": "سبت", "ag_nights": "ليالي", "ag_avg": "معدل اليوم", "ag_best": "أطول يوم", "ag_vsLast": "مقارنة بالشهر الماضي", "ag_statsL": "هاي أرقامك {p}:", "ag_noGoal": "ما حطيت هدف ساعات للشهر. بدك نحط واحد؟", "ag_setGoal": "🎯 حط هدف 186 ساعة", "ag_goalEx": "حط هدفي 186 ساعة", "ag_goalLeft": "ضايلك {h} ساعة لتوصل لهدف {g} ساعة هالشهر.", "ag_goalDone": "🎉 وصلت هدف {g} ساعة هالشهر!", "ag_goalT": "هدف الشهر", "ag_perDay": "بالمعدل باليوم", "ag_rateEx": "أجري 40 بالساعة", "ag_k_adv": "سلفة", "ag_k_ded": "خصم", "ag_k_bonus": "بونس", "ag_k_exp": "مصروف شغل", "ag_owedNone": "✓ ما في إلك مصاري عند الشغل، كل الشهور مدفوعة.", "ag_owedL": "إلك عند الشغل تقريباً {v}.", "ag_owedT": "إلك عند الشغل", "ag_recsL": "ورديّاتك {p}:", "ag_spendNone": "ما في مصاريف مسجّلة {p}.", "ag_openBank": "👛 مصاريفي", "ag_spendL": "صرفت {p} {v}.", "ag_spendT": "مصاريفك", "ag_fitOff": "يومي فِت مش مفعّل. بتحب تفعّله؟", "ag_gShift": "الوردية", "ag_gRec": "السجل", "ag_gPlan": "الجدول", "ag_gMoney": "مصاري الشغل", "ag_gBudget": "مصاريفي", "ag_gRep": "تقارير", "ag_gSet": "إعدادات", "ag_gFit": "رياضة", "ag_gStats": "أرقام", "ag_x1": "ابدأ وردية", "ag_x2": "سكّر الوردية الساعة 5", "ag_x3": "خدت استراحة نص ساعة", "ag_x4": "سجّل إني اشتغلت امبارح من 8 لـ 4", "ag_x5": "حط مرضي اليوم", "ag_x6": "امسح آخر وردية", "ag_x7": "ضيف وردية بكرا من 7 لـ 3", "ag_x8": "الغي وردية الخميس", "ag_x9": "ضيف وردية كل أحد من 7 لـ 3", "ag_x10": "أخذت سلفة 500", "ag_x11": "قبضت 3000", "ag_x12": "قديش إلي عند الشغل؟", "ag_x13": "صرفت 50 على البنزين", "ag_x14": "قديش صرفت هالشهر؟", "ag_x15": "ابعت كشف الشهر الماضي", "ag_x16": "طلّع إكسل لهالشهر", "ag_x17": "شغّل الوضع الليلي", "ag_x18": "غيّر اللغة لعبري", "ag_x19": "أجري 45 بالساعة", "ag_x20": "ذكّرني أبلّش الساعة 7", "ag_x21": "سجّل تمرين ساعة بالنادي", "ag_x22": "شو تمريني اليوم؟", "ag_x23": "كم ساعة إضافي هالشهر؟", "ag_x24": "قديش ضايلي للهدف؟", "ag_x25": "قارن هالشهر بالشهر الماضي", "ag_helpH": "بقدر أشغّل التطبيق عنك. احكيلي شو بدك بكلامك، وأنا بعمله. اضغط على أي مثال لتجرّبه:", "ag_helpS": "أي إشي بغيّر بياناتك بفرجيك إياه قبل، وبتقدر ترجّعه بـ «تراجع».", "ag_startAtL": "ابدأ وردية من {t}", "ag_startAtQ": "أسجّل إنك بلّشت الوردية الساعة {t}؟", "ag_startL": "ابدأ الوردية هلّق", "ag_startFuture": "ما بقدر أبلّش وردية بوقت لسا ما إجا ({t}). بضيفها لجدولك؟", "ag_endBad": "الساعة {t} لسا ما إجت أو قبل بداية الوردية.", "ag_endAtL": "سكّر الوردية الساعة {t}", "ag_endAtQ": "أسكّر الوردية الساعة {t}؟ بتصير {h} ساعة.", "ag_ended": "✓ انسكّرت الوردية: {h} ساعة.", "ag_endL": "سكّر الوردية هلّق", "ag_brkAddL": "استراحة {m} دقيقة", "ag_brkAddQ": "أسجّل استراحة {m} دقيقة خلصت هلّق؟", "ag_brkAdded": "☕ انسجّلت استراحة {m} دقيقة.", "ag_noBrk": "إنت مش باستراحة هلّق.", "ag_askNote": "شو بدك أكتب بالملاحظة؟", "ag_noteL": "ملاحظة للوردية", "ag_noteQ": "أضيف للوردية تبعت {d} الملاحظة: «{x}»؟", "ag_noteOk": "✓ انضافت الملاحظة.", "ag_askDay": "أي يوم؟ (مثلاً: امبارح، الأحد، 20/12)", "ag_askTm": "من أي ساعة لأي ساعة؟ (مثلاً: من 8 لـ 4)", "ag_recAddL": "سجّل وردية {d} {s}–{e}", "ag_recAddQ": "أسجّل وردية {d} من {s} لـ {e}؟", "ag_withBrk": "مع استراحة {m} دقيقة.", "ag_recAdded": "✓ انسجّلت الوردية.", "ag_sickL": "يوم مرضي {d}", "ag_vacL": "إجازة {d}", "ag_sickQ": "أسجّل مرضي {d}؟", "ag_vacQ": "أسجّل إجازة {d}؟", "ag_dayTaken": "هاد اليوم فيه أصلاً شغل أو إجازة أو مرضي.", "ag_dayAdded": "✓ انسجّل ({n}).", "ag_askEdit": "شو بدك تغيّر؟ (مثلاً: تخلص 17:30، أو من 8 لـ 4)", "ag_badTimes": "الأوقات مش منطقية، جرّب مرة ثانية.", "ag_editL": "تعديل وردية {d}", "ag_editQ": "أغيّر وردية {d} من {a} لـ {b}؟", "ag_edited": "✓ اتعدّلت.", "ag_noRec": "ما لقيت وردية مسجّلة.", "ag_delL": "حذف وردية {d}", "ag_delQ": "أحذف وردية {d} ({a})؟", "ag_deleted": "🗑 انحذفت.", "ag_repL": "{n} ورديات أسبوعية", "ag_repQ": "أضيف {n} ورديات: كل {d} من {s} لـ {e}؟", "ag_planAdded": "✓ انضافوا لجدولك ({n}).", "ag_askDayP": "لأي يوم؟ (مثلاً: بكرا، الخميس، 24/12)", "ag_planL": "وردية {d} {s}–{e}", "ag_pclrL": "حذف {n} ورديات مخطّطة", "ag_pclrQ": "أحذف كل الورديات المخطّطة بهالفترة ({n})؟", "ag_pdeleted": "🗑 انحذفوا ({n}).", "ag_askWhich": "أي وردية بالزبط؟ احكيلي اليوم.", "ag_whichOne": "في أكتر من وردية، أي وحدة؟ (احكيلي: الأولى، التانية…)", "ag_pdelL": "إلغاء وردية {d}", "ag_pdelQ": "ألغي وردية {d} ({a}) من الجدول؟", "ag_noPlan": "ما لقيت وردية مخطّطة بهاليوم.", "ag_peditL": "تعديل وردية {d}", "ag_askAmt": "قديش المبلغ؟", "ag_paidL": "قبضت {v}", "ag_paidQ": "أسجّل إنك قبضت {v} عن {m}؟", "ag_paidOk": "✓ انسجّلت الدفعة. الباقي لهالشهر:", "ag_earnL": "دخل {v} · {c}", "ag_spendAddL": "مصروف {v} · {c}", "ag_earnQ": "أسجّل دخل {v} ({c}) {d}؟", "ag_spendQ": "أسجّل مصروف {v} على {c} {d}؟", "ag_txOk": "✓ انسجّل بمصاريفك.", "ag_adjL": "{k} {v}", "ag_adjQ": "أسجّل {k} {v} {d}؟", "ag_adjOk": "✓ انسجّل بمصاري الشغل.", "ag_xlsL": "إكسل {p}", "ag_reqL": "طلب دفع {p}", "ag_pdfL": "كشف PDF {p}", "ag_pdfOk": "📄 جهّزت الكشف.", "ag_fitL": "تمرين {m} دقيقة", "ag_fitQ": "أسجّل تمرين {a} {m} دقيقة {d}؟", "ag_already": "هيك هو أصلاً 🙂", "ag_langL": "تغيير اللغة", "ag_langOk": "✓ اتغيّرت اللغة.", "ag_themeL": "تغيير المظهر", "ag_themeOk_dark": "🌙 شغّلت الوضع الليلي.", "ag_themeOk_light": "☀ رجّعت الوضع النهاري.", "ag_themeOk_auto": "✓ المظهر صار حسب التلفون.", "ag_simpleL": "الوضع البسيط", "ag_simpleOn": "✓ شغّلت الوضع البسيط.", "ag_simpleOff": "✓ طفّيت الوضع البسيط.", "ag_askRate": "قديش أجرك بالساعة؟", "ag_rateL": "الأجر {v} بالساعة", "ag_rateQ": "أخلّي أجرك {v} بالساعة؟", "ag_rateOk": "✓ صار أجرك {v} بالساعة.", "ag_askGoal": "قديش هدفك من الساعات بالشهر؟", "ag_goalSetL": "هدف {g} ساعة", "ag_remOffL": "إيقاف تذكير البداية", "ag_remOff": "🔕 طفّيت تذكير بداية الوردية.", "ag_askRem": "أي ساعة أذكّرك؟", "ag_remL": "تذكير الساعة {t}", "ag_remOk": "⏰ رح أذكّرك تبلّش الساعة {t} ({d}).", "ag_geoL": "الموقع", "ag_geoOn": "📍 شغّلت تسجيل الموقع مع الوردية.", "ag_geoOff": "✓ طفّيت تسجيل الموقع.", "ag_noPin": "لحتى أقفل التطبيق لازم يكون في رمز. بتحطّه بالإعدادات ← الأمان.", "ag_lockL": "قفل التطبيق", "ag_bkL": "💾 نسخة احتياطية", "ag_bkOk": "💾 جهّزت النسخة الاحتياطية، احفظها بمكان آمن.", "ag_askName": "شو اسمك اللي بدك يطلع؟", "ag_nameL": "تغيير الاسم", "ag_nameQ": "أغيّر اسمك لـ «{x}»؟", "ag_navL": "فتح الشاشة", "ag_askQ": "عن شو أدوّر؟", "ag_searchL": "بحث", "ag_delTxL": "حذف المبلغ", "ag_delTxQ": "أحذف المبلغ {v}؟", "ag_fail": "ما زبطت هالخطوة.", "ag_noUndo": "ما في إشي أرجّعه.", "ag_undone": "↩ رجّعت زي ما كان.", "ag_undo": "تراجع", "ag_doneN": "✓ خلصت ({n}):", "ag_nothing": "ما في إشي مستني.", "ag_planN": "رح أعمل هدول الخطوات ({n}):", "ag_yesDel": "أيوه احذف", "ag_doAll": "✓ نفّذ الكل", "ag_inLong": "الوردية مفتوحة من {h} ساعة، نسيت تسكّرها؟", "ag_fixEnd": "⏹ سكّرها", "ag_endEx": "سكّر الوردية", "ag_inSoon": "ورديتك الجاية بعد {x} (الساعة {t}).", "ag_inOwed": "إلك عند الشغل تقريباً {v}.", "ag_inGoal": "ضايلك {h} ساعة لهدف {g} ساعة.", "ag_inBk": "صرلك أكتر من شهر بلا نسخة احتياطية."});
+Object.assign(T.he,{"ag_vsSame": "לעומת אותם ימים בחודש שעבר", "ag_lastFull": "כל החודש שעבר", "amHi": "שלום {n} 👋 אני אמין, ואני מפעיל את יומי בשבילך. אפשר לכתוב במילים פשוטות ואני מבצע: פתיחה וסגירה של משמרת, רישום משמרת שנשכחה, הוספה, ביטול ושינוי של משמרות בסידור, רישום מקדמות, תשלומים והוצאות, ושינוי הגדרות. לפני כל שינוי אני שואל, והכול חוזר בלחיצה על «ביטול».", "amAddQ": "להוסיף משמרת {d}, {s}–{e}?", "ag_ka_adv": "מקדמה", "ag_ka_ded": "ניכוי", "ag_ka_bonus": "בונוס", "ag_ka_exp": "הוצאת עבודה", "ag_ords": ["הראשונה", "השנייה", "השלישית", "הרביעית"], "ag_otLine": "{p}: {o} שעות נוספות מתוך {h}.", "ag_otNone": "{p} אין שעות נוספות, כל {h} השעות רגילות.", "ag_cmpL": "החודש עד היום: {a} שעות. באותם ימים בחודש שעבר: {b} ({d}). כל החודש שעבר: {c}.", "ag_whatCan": "מה אני יכול לעשות?", "ag_whatCanC": "💡 מה אפשר לבקש?", "ag_reg": "רגילות", "ag_ot": "נוספות", "ag_fri": "שישי", "ag_sat": "שבת", "ag_nights": "לילות", "ag_avg": "ממוצע ליום", "ag_best": "היום הארוך", "ag_vsLast": "לעומת החודש שעבר", "ag_statsL": "המספרים {p}:", "ag_noGoal": "אין יעד שעות חודשי. להגדיר?", "ag_setGoal": "🎯 יעד 186 שעות", "ag_goalEx": "יעד 186 שעות", "ag_goalLeft": "נשארו {h} שעות ליעד של {g} שעות החודש.", "ag_goalDone": "🎉 היעד של {g} שעות הושג החודש!", "ag_goalT": "יעד החודש", "ag_perDay": "בממוצע ליום", "ag_rateEx": "שכר לשעה 40", "ag_k_adv": "מקדמה", "ag_k_ded": "ניכוי", "ag_k_bonus": "בונוס", "ag_k_exp": "הוצאת עבודה", "ag_owedNone": "✓ אין חוב מהעבודה, כל החודשים שולמו.", "ag_owedL": "העבודה חייבת בערך {v}.", "ag_owedT": "חוב מהעבודה", "ag_recsL": "המשמרות {p}:", "ag_spendNone": "אין הוצאות רשומות {p}.", "ag_openBank": "👛 ההוצאות שלי", "ag_spendL": "הוצאות {p}: {v}.", "ag_spendT": "הוצאות", "ag_fitOff": "יומי פיט כבוי. להפעיל?", "ag_gShift": "משמרת", "ag_gRec": "רשומות", "ag_gPlan": "סידור", "ag_gMoney": "כסף מהעבודה", "ag_gBudget": "ההוצאות שלי", "ag_gRep": "דוחות", "ag_gSet": "הגדרות", "ag_gFit": "כושר", "ag_gStats": "מספרים", "ag_x1": "להתחיל משמרת", "ag_x2": "סגור את המשמרת בשעה 17", "ag_x3": "לקחתי הפסקה של חצי שעה", "ag_x4": "תרשום שעבדתי אתמול מ־8 עד 16", "ag_x5": "תרשום מחלה היום", "ag_x6": "מחק את המשמרת האחרונה", "ag_x7": "הוסף משמרת מחר 7 עד 15", "ag_x8": "בטל את המשמרת של חמישי", "ag_x9": "הוסף משמרת כל ראשון 7 עד 15", "ag_x10": "קיבלתי מקדמה 500", "ag_x11": "קיבלתי משכורת 3000", "ag_x12": "כמה העבודה חייבת לי?", "ag_x13": "הוצאתי 50 על דלק", "ag_x14": "כמה הוצאתי החודש?", "ag_x15": "שלח דוח של החודש שעבר", "ag_x16": "תפיק אקסל לחודש הזה", "ag_x17": "תפעיל מצב כהה", "ag_x18": "שנה שפה לערבית", "ag_x19": "שכר לשעה 45", "ag_x20": "תזכיר לי להתחיל ב־7", "ag_x21": "התאמנתי שעה בחדר כושר", "ag_x22": "מה האימון היום?", "ag_x23": "כמה שעות נוספות החודש?", "ag_x24": "כמה נשאר ליעד?", "ag_x25": "השווה את החודש לחודש שעבר", "ag_helpH": "אני יכול להפעיל את האפליקציה במקומך. כותבים מה צריך במילים רגילות, ואני מבצע. אפשר ללחוץ על דוגמה:", "ag_helpS": "כל שינוי בנתונים מוצג קודם, ואפשר להחזיר אותו ב«ביטול».", "ag_startAtL": "משמרת מ־{t}", "ag_startAtQ": "לרשום שהמשמרת התחילה ב־{t}?", "ag_startL": "להתחיל משמרת עכשיו", "ag_startFuture": "אי אפשר להתחיל משמרת בשעה שעוד לא הגיעה ({t}). להוסיף אותה לסידור?", "ag_endBad": "השעה {t} עוד לא הגיעה או שהיא לפני תחילת המשמרת.", "ag_endAtL": "סגירת משמרת ב־{t}", "ag_endAtQ": "לסגור את המשמרת ב־{t}? יוצא {h} שעות.", "ag_ended": "✓ המשמרת נסגרה: {h} שעות.", "ag_endL": "לסיים משמרת עכשיו", "ag_brkAddL": "הפסקה {m} דק׳", "ag_brkAddQ": "לרשום הפסקה של {m} דקות שהסתיימה עכשיו?", "ag_brkAdded": "☕ נרשמה הפסקה של {m} דקות.", "ag_noBrk": "כרגע אין הפסקה.", "ag_askNote": "מה לכתוב בהערה?", "ag_noteL": "הערה למשמרת", "ag_noteQ": "להוסיף למשמרת של {d} את ההערה: «{x}»?", "ag_noteOk": "✓ ההערה נוספה.", "ag_askDay": "איזה יום? (למשל: אתמול, ראשון, 20/12)", "ag_askTm": "מאיזו שעה עד איזו? (למשל: 8 עד 16)", "ag_recAddL": "משמרת {d} {s}–{e}", "ag_recAddQ": "לרשום משמרת {d} מ־{s} עד {e}?", "ag_withBrk": "עם הפסקה של {m} דקות.", "ag_recAdded": "✓ המשמרת נרשמה.", "ag_sickL": "יום מחלה {d}", "ag_vacL": "חופשה {d}", "ag_sickQ": "לרשום מחלה {d}?", "ag_vacQ": "לרשום חופשה {d}?", "ag_dayTaken": "ביום הזה כבר יש עבודה, חופשה או מחלה.", "ag_dayAdded": "✓ נרשם ({n}).", "ag_askEdit": "מה לשנות? (למשל: מסתיים 17:30, או 8 עד 16)", "ag_badTimes": "השעות לא הגיוניות, כדאי לנסות שוב.", "ag_editL": "עריכת משמרת {d}", "ag_editQ": "לשנות את המשמרת של {d} מ־{a} ל־{b}?", "ag_edited": "✓ עודכן.", "ag_noRec": "לא נמצאה משמרת רשומה.", "ag_delL": "מחיקת משמרת {d}", "ag_delQ": "למחוק את המשמרת של {d} ({a})?", "ag_deleted": "🗑 נמחק.", "ag_repL": "{n} משמרות שבועיות", "ag_repQ": "להוסיף {n} משמרות: כל {d} מ־{s} עד {e}?", "ag_planAdded": "✓ נוספו לסידור ({n}).", "ag_askDayP": "לאיזה יום? (למשל: מחר, חמישי, 24/12)", "ag_planL": "משמרת {d} {s}–{e}", "ag_pclrL": "מחיקת {n} משמרות מתוכננות", "ag_pclrQ": "למחוק את כל המשמרות המתוכננות בתקופה הזו ({n})?", "ag_pdeleted": "🗑 נמחקו ({n}).", "ag_askWhich": "איזו משמרת בדיוק? אפשר לכתוב את היום.", "ag_whichOne": "יש יותר ממשמרת אחת. איזו? (הראשונה, השנייה…)", "ag_pdelL": "ביטול משמרת {d}", "ag_pdelQ": "לבטל את המשמרת של {d} ({a}) בסידור?", "ag_noPlan": "לא נמצאה משמרת מתוכננת ביום הזה.", "ag_peditL": "עריכת משמרת {d}", "ag_askAmt": "מה הסכום?", "ag_paidL": "התקבל {v}", "ag_paidQ": "לרשום שהתקבלו {v} עבור {m}?", "ag_paidOk": "✓ התשלום נרשם. נותר לחודש:", "ag_earnL": "הכנסה {v} · {c}", "ag_spendAddL": "הוצאה {v} · {c}", "ag_earnQ": "לרשום הכנסה {v} ({c}) {d}?", "ag_spendQ": "לרשום הוצאה {v} על {c} {d}?", "ag_txOk": "✓ נרשם בהוצאות שלך.", "ag_adjL": "{k} {v}", "ag_adjQ": "לרשום {k} {v} {d}?", "ag_adjOk": "✓ נרשם בכסף מהעבודה.", "ag_xlsL": "אקסל {p}", "ag_reqL": "בקשת תשלום {p}", "ag_pdfL": "דוח PDF {p}", "ag_pdfOk": "📄 הדוח מוכן.", "ag_fitL": "אימון {m} דק׳", "ag_fitQ": "לרשום אימון {a} של {m} דקות {d}?", "ag_already": "כבר ככה 🙂", "ag_langL": "החלפת שפה", "ag_langOk": "✓ השפה הוחלפה.", "ag_themeL": "שינוי מראה", "ag_themeOk_dark": "🌙 מצב כהה הופעל.", "ag_themeOk_light": "☀ חזרה למצב בהיר.", "ag_themeOk_auto": "✓ המראה לפי הטלפון.", "ag_simpleL": "מצב פשוט", "ag_simpleOn": "✓ מצב פשוט הופעל.", "ag_simpleOff": "✓ מצב פשוט כובה.", "ag_askRate": "מה השכר לשעה?", "ag_rateL": "שכר {v} לשעה", "ag_rateQ": "לקבוע שכר של {v} לשעה?", "ag_rateOk": "✓ השכר עודכן ל־{v} לשעה.", "ag_askGoal": "מה יעד השעות החודשי?", "ag_goalSetL": "יעד {g} שעות", "ag_remOffL": "כיבוי תזכורת התחלה", "ag_remOff": "🔕 תזכורת תחילת המשמרת כובתה.", "ag_askRem": "באיזו שעה להזכיר?", "ag_remL": "תזכורת ב־{t}", "ag_remOk": "⏰ תהיה תזכורת להתחיל ב־{t} ({d}).", "ag_geoL": "מיקום", "ag_geoOn": "📍 רישום מיקום במשמרת הופעל.", "ag_geoOff": "✓ רישום מיקום כובה.", "ag_noPin": "כדי לנעול צריך קוד. מגדירים אותו בהגדרות ← אבטחה.", "ag_lockL": "נעילת האפליקציה", "ag_bkL": "💾 גיבוי", "ag_bkOk": "💾 הגיבוי מוכן, כדאי לשמור אותו במקום בטוח.", "ag_askName": "איזה שם להציג?", "ag_nameL": "שינוי שם", "ag_nameQ": "לשנות את השם ל«{x}»?", "ag_navL": "פתיחת מסך", "ag_askQ": "מה לחפש?", "ag_searchL": "חיפוש", "ag_delTxL": "מחיקת הסכום", "ag_delTxQ": "למחוק את הסכום {v}?", "ag_fail": "השלב הזה לא הצליח.", "ag_noUndo": "אין מה להחזיר.", "ag_undone": "↩ הוחזר למצב הקודם.", "ag_undo": "ביטול", "ag_doneN": "✓ בוצע ({n}):", "ag_nothing": "אין משהו שמחכה.", "ag_planN": "אלה השלבים ({n}):", "ag_yesDel": "כן, למחוק", "ag_doAll": "✓ לבצע הכול", "ag_inLong": "המשמרת פתוחה כבר {h} שעות. אולי נשכח לסגור?", "ag_fixEnd": "⏹ לסגור", "ag_endEx": "סגור את המשמרת", "ag_inSoon": "המשמרת הבאה בעוד {x} (ב־{t}).", "ag_inOwed": "העבודה חייבת בערך {v}.", "ag_inGoal": "נשארו {h} שעות ליעד של {g}.", "ag_inBk": "עבר יותר מחודש בלי גיבוי."});
+Object.assign(T.en,{"ag_vsSame": "vs same days last month", "ag_lastFull": "All of last month", "amHi": "Hi {n} 👋 I'm Amin, and I can run Yomi for you. Tell me in your own words and I'll do it: start or end a shift, log one you forgot, add, cancel or move shifts in your schedule, record advances, payments and expenses, change settings. I ask before I change anything, and one tap on Undo puts it back.", "ag_ka_adv": "an advance", "ag_ka_ded": "a deduction", "ag_ka_bonus": "a bonus", "ag_ka_exp": "a work expense", "ag_ords": ["first", "second", "third", "fourth"], "ag_otLine": "Overtime {p}: {o} of your {h} hours.", "ag_otNone": "No overtime {p}: all {h} hours are regular.", "ag_cmpL": "So far this month: {a} hours. Same days last month: {b} ({d}). All of last month: {c}.", "amAddQ": "Add a shift on {d}, {s}–{e}?", "ag_whatCan": "What can I do?", "ag_whatCanC": "💡 What can you do?", "ag_reg": "Regular", "ag_ot": "Overtime", "ag_fri": "Friday", "ag_sat": "Saturday", "ag_nights": "Nights", "ag_avg": "Daily average", "ag_best": "Longest day", "ag_vsLast": "vs last month", "ag_statsL": "Your numbers {p}:", "ag_noGoal": "You haven't set a monthly hours goal. Want one?", "ag_setGoal": "🎯 Goal 186 hours", "ag_goalEx": "set my goal to 186 hours", "ag_goalLeft": "{h} hours to go for your {g}-hour goal this month.", "ag_goalDone": "🎉 You hit your {g}-hour goal this month!", "ag_goalT": "Monthly goal", "ag_perDay": "Per day on average", "ag_rateEx": "my rate is 40 per hour", "ag_k_adv": "Advance", "ag_k_ded": "Deduction", "ag_k_bonus": "Bonus", "ag_k_exp": "Work expense", "ag_owedNone": "✓ Nothing owed, every month is paid.", "ag_owedL": "Your employer owes you about {v}.", "ag_owedT": "Owed to you", "ag_recsL": "Your shifts {p}:", "ag_spendNone": "No expenses recorded {p}.", "ag_openBank": "👛 My expenses", "ag_spendL": "You spent {v} {p}.", "ag_spendT": "Your spending", "ag_fitOff": "Yomi Fit is off. Want to turn it on?", "ag_gShift": "Shift", "ag_gRec": "Records", "ag_gPlan": "Schedule", "ag_gMoney": "Work money", "ag_gBudget": "My expenses", "ag_gRep": "Reports", "ag_gSet": "Settings", "ag_gFit": "Fitness", "ag_gStats": "Numbers", "ag_x1": "Start a shift", "ag_x2": "End my shift at 5pm", "ag_x3": "I took a half-hour break", "ag_x4": "Log that I worked yesterday 8 to 4", "ag_x5": "Mark today as sick", "ag_x6": "Delete my last shift", "ag_x7": "Add a shift tomorrow 7 to 3", "ag_x8": "Cancel Thursday's shift", "ag_x9": "Add a shift every Sunday 7 to 3", "ag_x10": "I got an advance of 500", "ag_x11": "I got paid 3000", "ag_x12": "How much am I owed?", "ag_x13": "I spent 50 on fuel", "ag_x14": "How much did I spend this month?", "ag_x15": "Send last month's statement", "ag_x16": "Export Excel for this month", "ag_x17": "Turn on dark mode", "ag_x18": "Change the language to Arabic", "ag_x19": "My rate is 45 per hour", "ag_x20": "Remind me to start at 7", "ag_x21": "Log an hour at the gym", "ag_x22": "What's my workout today?", "ag_x23": "How much overtime this month?", "ag_x24": "How far am I from my goal?", "ag_x25": "Compare this month with last month", "ag_helpH": "I can run the app for you. Tell me what you need in your own words and I'll do it. Tap an example to try it:", "ag_helpS": "Anything that changes your data is shown to you first, and you can always tap Undo.", "ag_startAtL": "Shift from {t}", "ag_startAtQ": "Record that your shift started at {t}?", "ag_startL": "Start the shift now", "ag_startFuture": "I can't start a shift at a time that hasn't come yet ({t}). Add it to your schedule?", "ag_endBad": "{t} hasn't come yet, or it's before the shift started.", "ag_endAtL": "End shift at {t}", "ag_endAtQ": "End the shift at {t}? That makes {h} hours.", "ag_ended": "✓ Shift ended: {h} hours.", "ag_endL": "End the shift now", "ag_brkAddL": "{m} min break", "ag_brkAddQ": "Record a {m}-minute break that just ended?", "ag_brkAdded": "☕ Recorded a {m}-minute break.", "ag_noBrk": "You're not on a break.", "ag_askNote": "What should the note say?", "ag_noteL": "Shift note", "ag_noteQ": "Add this note to your shift of {d}: \"{x}\"?", "ag_noteOk": "✓ Note added.", "ag_askDay": "Which day? (e.g. yesterday, Sunday, 20/12)", "ag_askTm": "From what time to what time? (e.g. 8 to 4)", "ag_recAddL": "Shift {d} {s}–{e}", "ag_recAddQ": "Record a shift on {d} from {s} to {e}?", "ag_withBrk": "With a {m}-minute break.", "ag_recAdded": "✓ Shift recorded.", "ag_sickL": "Sick day {d}", "ag_vacL": "Vacation {d}", "ag_sickQ": "Mark {d} as sick?", "ag_vacQ": "Mark {d} as vacation?", "ag_dayTaken": "That day already has work, vacation or sick leave.", "ag_dayAdded": "✓ Recorded ({n}).", "ag_askEdit": "What should change? (e.g. ends 17:30, or 8 to 4)", "ag_badTimes": "Those times don't add up, try again.", "ag_editL": "Edit shift {d}", "ag_editQ": "Change the shift on {d} from {a} to {b}?", "ag_edited": "✓ Updated.", "ag_noRec": "I couldn't find that shift.", "ag_delL": "Delete shift {d}", "ag_delQ": "Delete the shift on {d} ({a})?", "ag_deleted": "🗑 Deleted.", "ag_repL": "{n} weekly shifts", "ag_repQ": "Add {n} shifts: every {d}, {s} to {e}?", "ag_planAdded": "✓ Added to your schedule ({n}).", "ag_askDayP": "Which day? (e.g. tomorrow, Thursday, 24/12)", "ag_planL": "Shift {d} {s}–{e}", "ag_pclrL": "Delete {n} planned shifts", "ag_pclrQ": "Delete all planned shifts in that period ({n})?", "ag_pdeleted": "🗑 Deleted ({n}).", "ag_askWhich": "Which shift exactly? Tell me the day.", "ag_whichOne": "There's more than one. Which? (the first, the second…)", "ag_pdelL": "Cancel shift {d}", "ag_pdelQ": "Cancel the shift on {d} ({a})?", "ag_noPlan": "No planned shift on that day.", "ag_peditL": "Edit shift {d}", "ag_askAmt": "How much?", "ag_paidL": "Got paid {v}", "ag_paidQ": "Record that you got {v} for {m}?", "ag_paidOk": "✓ Payment recorded. Left for the month:", "ag_earnL": "Income {v} · {c}", "ag_spendAddL": "Expense {v} · {c}", "ag_earnQ": "Record income of {v} ({c}) on {d}?", "ag_spendQ": "Record {v} spent on {c} on {d}?", "ag_txOk": "✓ Added to your expenses.", "ag_adjL": "{k} {v}", "ag_adjQ": "Record {k} of {v} on {d}?", "ag_adjOk": "✓ Added to your work money.", "ag_xlsL": "Excel {p}", "ag_reqL": "Payment request {p}", "ag_pdfL": "PDF statement {p}", "ag_pdfOk": "📄 Your statement is ready.", "ag_fitL": "{m} min workout", "ag_fitQ": "Log a {m}-minute {a} workout on {d}?", "ag_already": "It's already like that 🙂", "ag_langL": "Change language", "ag_langOk": "✓ Language changed.", "ag_themeL": "Change look", "ag_themeOk_dark": "🌙 Dark mode is on.", "ag_themeOk_light": "☀ Back to light mode.", "ag_themeOk_auto": "✓ The look now follows your phone.", "ag_simpleL": "Simple mode", "ag_simpleOn": "✓ Simple mode is on.", "ag_simpleOff": "✓ Simple mode is off.", "ag_askRate": "What's your hourly rate?", "ag_rateL": "Rate {v}/hour", "ag_rateQ": "Set your rate to {v} per hour?", "ag_rateOk": "✓ Your rate is now {v} per hour.", "ag_askGoal": "How many hours a month is your goal?", "ag_goalSetL": "Goal {g} hours", "ag_remOffL": "Turn off start reminder", "ag_remOff": "🔕 Shift start reminder is off.", "ag_askRem": "What time should I remind you?", "ag_remL": "Reminder at {t}", "ag_remOk": "⏰ I'll remind you to start at {t} ({d}).", "ag_geoL": "Location", "ag_geoOn": "📍 Location is now saved with shifts.", "ag_geoOff": "✓ Location saving is off.", "ag_noPin": "To lock the app you need a PIN first. Set it in Settings → Security.", "ag_lockL": "Lock the app", "ag_bkL": "💾 Backup", "ag_bkOk": "💾 Backup ready, keep it somewhere safe.", "ag_askName": "What name should I show?", "ag_nameL": "Change name", "ag_nameQ": "Change your name to \"{x}\"?", "ag_navL": "Open screen", "ag_askQ": "What should I search for?", "ag_searchL": "Search", "ag_delTxL": "Delete the amount", "ag_delTxQ": "Delete the amount of {v}?", "ag_fail": "That step didn't work.", "ag_noUndo": "Nothing to undo.", "ag_undone": "↩ Back the way it was.", "ag_undo": "Undo", "ag_doneN": "✓ Done ({n}):", "ag_nothing": "Nothing is waiting.", "ag_planN": "Here are the steps ({n}):", "ag_yesDel": "Yes, delete", "ag_doAll": "✓ Do all", "ag_inLong": "Your shift has been open {h} hours. Forgot to end it?", "ag_fixEnd": "⏹ End it", "ag_endEx": "end my shift", "ag_inSoon": "Your next shift is in {x} (at {t}).", "ag_inOwed": "Your employer owes you about {v}.", "ag_inGoal": "{h} hours to your {g}-hour goal.", "ag_inBk": "It's been over a month without a backup."});
+/* ---------- Amin, the agent: reads a request in Arabic, Hebrew or English and carries it out in the app ----------
+   Every app action is a tool. A request is split into steps, each step is matched to a tool and its details
+   (day, hours, amount, category, place, language...) are read from the words. Reading and moving around run at once;
+   anything that changes the worker's data is shown first and runs on "yes"; every change can be undone. */
+var AMX={pend:null,last:null,undo:null,ref:null,list:null};
+
+/* ---- words ---- */
 function amN(s){return String(s||"").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[\u0591-\u05C7]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
- .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\p{L}\p{N}:\/.\-\s]/gu," ").replace(/\s+/g," ").trim()}
+ .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[״"׳'`]/g,"").replace(/[^\p{L}\p{N}:\/.\-\s₪$€]/gu," ").replace(/\s+/g," ").trim()}
+const AMPRE=/^(?:وال|بال|فال|لل|ال|و|ف|ب|ل|ك|וה|וב|ול|ומ|וש|ה|ו|ב|ל|מ|ש|כ)/;
+var AMC={};
+/* a pattern is found as written, or (for longer words) with one typo or a prefix like ال / و / ה / ב */
+function amHas(n,p){let re=AMC[p];if(re===undefined){const q=amN(p),lat=/^[a-z0-9 ]+$/.test(q);re=AMC[p]=lat?new RegExp("(^|[^a-z0-9])"+q.replace(/ /g,"\\s+")+"($|[^a-z0-9])"):q}
+ if(typeof re!=="string")return re.test(n);if(n.includes(re))return true;
+ if(re.length>=5&&!re.includes(" ")){const tk=n.split(" ");return tk.some(w=>w.length>=4&&Math.abs(w.length-re.length)<=2&&(rstLev(w,re)<=1||rstLev(w.replace(AMPRE,""),re)<=1))}return false}
+const amAny=(n,ps)=>ps.split("|").some(p=>amHas(n,p));
+const AM_YES="ايوه|ايوا|اه|اكيد|تمام|ماشي|يلا|نفذ|موافق|صح|yes|yeah|yep|ok|okay|sure|do it|go ahead|confirm|כן|בטח|אוקיי|סבבה|תבצע|מאשר";
+const AM_NO="لا|لأ|بلاش|مش هلق|الغي|خلص لا|no|nope|cancel|dont|לא|ביטול|עזוב|תבטל";
+const amYes=n=>n.length<=24&&amAny(n,AM_YES)&&!amAny(n,"لا ابدا|مش ايوه");
+const amNo=n=>n.length<=20&&(/^(لا|لأ|no|nope|לא)( |$)/.test(n)||amAny(n,"بلاش|الغيها|cancel|ביטול|תבטל|לא צריך"));
+
+/* ---- days ---- */
+const amT0=k=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()+(k||0)).getTime()};
+var AMWD=[["الاحد","احد","ראשון","sunday","sun"],["الاثنين","اثنين","التنين","تنين","שני","monday","mon"],["الثلاثاء","ثلاثاء","التلات","تلات","שלישי","tuesday","tue","tues"],["الاربعاء","اربعاء","الاربعا","اربعا","רביעי","wednesday","wed"],["الخميس","خميس","חמישי","thursday","thu","thurs"],["الجمعه","جمعه","שישי","friday","fri"],["السبت","سبت","שבת","saturday","sat"]];
+function amWDs(n){const o=[];AMWD.forEach((ws,i)=>{let at=-1;ws.forEach(w=>{const k=n.indexOf(w);if(k>=0&&(at<0||k<at)&&(w.length>3||amHas(n,w)))at=k});if(at>=0)o.push([at,i])});return o.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+/* one day; dir -1 = a weekday name means the last one, +1 = the next one */
+function amDay(n,dir){
+ if(/قبل امبارح|اول امبارح|اول من امس|day before yesterday|שלשום/.test(n))return amT0(-2);
+ if(/بعد بكرا|بعد بكره|بعد غد|day after tomorrow|מחרתיים/.test(n))return amT0(2);
+ if(/امبارح|مبارح|البارحه|(^|\s)امس(\s|$)|yesterday|אתמול/.test(n))return amT0(-1);
+ if(/بكرا|بكره|بكري|(^|\s)غدا|tomorrow|מחר/.test(n))return amT0(1);
+ let m=n.match(/قبل (\d+) (?:يوم|ايام)|(\d+) days? ago|לפני (\d+) ימים/);if(m)return amT0(-(+(m[1]||m[2]||m[3])));
+ m=n.match(/بعد (\d+) (?:يوم|ايام)|in (\d+) days?|בעוד (\d+) ימים/);if(m)return amT0(+(m[1]||m[2]||m[3]));
+ m=n.match(/(^|\s)(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?(?=\s|$)/);
+ if(m){const d=+m[2],mo=+m[3];if(d>=1&&d<=31&&mo>=1&&mo<=12){const now=new Date();let y=m[4]?+m[4]:now.getFullYear();if(y<100)y+=2000;let v=new Date(y,mo-1,d).getTime();
+   if(!m[4]&&dir>=0&&v<amT0(-60))v=new Date(y+1,mo-1,d).getTime();if(!m[4]&&dir<0&&v>amT0(60))v=new Date(y-1,mo-1,d).getTime();return v}}
+ const w=amWDs(n);if(w.length){const i=w[0],td=new Date().getDay(),nx=/الجاي|الجايه|القادم|القادمه|next|הבא|הבאה/.test(n),ls=/الماضي|الماضيه|اللي فات|السابق|(^|\s)last|שעבר|הקודם|הקודמת/.test(n);
+  let k=(i-td+7)%7;if(nx){if(!k)k=7}else if(ls){k-=7;if(!k)k=-7}else if(dir<0&&k>0)k-=7;return amT0(k)}
+ if(/اليوم|هلق|هلا|هلأ|today|היום|עכשיו|(^|\s)now($|\s)/.test(n))return amT0(0);
+ return null}
+/* a run of days: "من 24 لـ 26", "24-26/12", "من الاحد للخميس" */
+function amSpan(n,dir){const now=new Date();
+ let m=n.match(/(?:^|\s)(?:من|from|מ|מה)?\s*(\d{1,2})(?:[\/.](\d{1,2}))?\s*(?:لل|ل|الي|حتي|to|till|until|עד|-|–)\s*(\d{1,2})(?:[\/.](\d{1,2}))?(?=\s|$)/);
+ if(m&&+m[1]<=31&&+m[3]<=31&&+m[1]>=1&&+m[3]>=1){const mo2=m[4]?+m[4]:m[2]?+m[2]:now.getMonth()+1,mo1=m[2]?+m[2]:mo2;let a=new Date(now.getFullYear(),mo1-1,+m[1]).getTime(),b=new Date(now.getFullYear(),mo2-1,+m[3]).getTime();if(b<a)b=new Date(now.getFullYear()+1,mo2-1,+m[3]).getTime();if((b-a)/864e5<=62)return [a,b]}
+ const w=amWDs(n);if(w.length>=2&&/من|from|מ/.test(n)){const td=new Date().getDay();let k1=(w[0]-td+7)%7;if(dir<0&&k1>0)k1-=7;const a=amT0(k1);let k2=(w[1]-w[0]+7)%7;return [a,fAdd(a,k2)]}
+ return null}
+function amPer(n){if(/الاسبوع الجاي|الاسبوع القادم|الاسبوع الجايي|next week|השבוע הבא|שבוע הבא/.test(n))return "nweek";if(/الاسبوع الماضي|الاسبوع اللي فات|الاسبوع السابق|last week|שבוע שעבר/.test(n))return "lweek";
+ if(/الشهر الماضي|الشهر اللي فات|الشهر السابق|last month|חודש שעבר/.test(n))return "lmonth";if(/الشهر الجاي|next month|חודש הבא/.test(n))return "nmonth";
+ if(/امبارح|مبارح|البارحه|(^|\s)امس(\s|$)|yesterday|אתמול/.test(n))return "yest";if(/اليوم|today|היום/.test(n))return "today";
+ if(/هالشهر|هذا الشهر|الشهر|this month|month|החודש|חודש/.test(n))return "month";if(/هالاسبوع|هذا الاسبوع|الاسبوع|this week|week|השבוע|שבוע/.test(n))return "week";if(/هالسنه|السنه|this year|year|השנה|שנה/.test(n))return "year";return null}
+function amRange(p){const n=new Date(),d=k=>ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()+k));
+ switch(p){case "today":return [d(0),d(0)];case "yest":return [d(-1),d(-1)];case "lweek":return weekRange(-1);case "nweek":return weekRange(1);case "month":return monthRange(ym(n));
+  case "lmonth":return monthRange(ym(new Date(n.getFullYear(),n.getMonth()-1,1)));case "nmonth":return monthRange(ym(new Date(n.getFullYear(),n.getMonth()+1,1)));case "year":return [n.getFullYear()+"-01-01",n.getFullYear()+"-12-31"];default:return weekRange(0)}}
+function amMonthE(n){const m=n.match(/(?:شهر|month|חודש)\s*(\d{1,2})(?=\s|$)/);if(m&&+m[1]>=1&&+m[1]<=12){const now=new Date();let y=now.getFullYear();if(+m[1]>now.getMonth()+2)y--;return y+"-"+pad(+m[1])}
+ const p=amPer(n);if(p==="lmonth")return ym(new Date(new Date().getFullYear(),new Date().getMonth()-1,1));return null}
+
+/* ---- hours ---- */
+const AMAP=/^(am|ص|الصبح|صباحا|بالصبح|בבוקר)$/,AMPM=/^(pm|م|العصر|الظهر|المسا|مساء|بالليل|ليلا|بالمسا|בערב|בלילה|אחהצ|בצהריים)$/;
+function amStrip(n){return n.replace(/(^|\s)\d{1,2}[\/.]\d{1,2}([\/.]\d{2,4})?(?=\s|$)/g," ").replace(/(\d+(?:[.,]\d+)?)\s*(?:شيكل|شيقل|شواكل|₪|nis|ils|shekels?|שח|שקל|שקלים|دولار|dollars?|\$|€|يورو)/g," ")
+ .replace(/(\d+)\s*(?:دقيقه|دقايق|دقائق|mins?|minutes?|דקות|דק)/g," ").replace(/(\d+(?:\.\d+)?)\s*(?:يوم|ايام|days?|ימים|اسبوع|اسابيع|weeks?|שבועות|ساعات|ساعه|hours?|hrs?|שעות|שעה)(?=\s|$)/g," ")
+ .replace(/(?:شهر|month|חודש)\s*\d{1,2}/g," ").replace(/(?:سلفه|بونس|خصم|قبضت|صرفت|دفعت|اجري|هدفي|هدف)\s*\d+/g," ")}
+function amTimes(n){const s=amStrip(n),o=[];let m;const re=/(\d{1,2})(?::(\d{2}))?(?:\s*(am|pm|ص|م|الصبح|صباحا|بالصبح|العصر|الظهر|المسا|مساء|بالليل|ليلا|בבוקר|בערב|בלילה|אחהצ|בצהריים))?(?=\D|$)/g;
+ while((m=re.exec(s))&&o.length<2){const h=+m[1],mi=m[2]?+m[2]:0;if(h>24||mi>59)continue;o.push({m:h*60+mi,h,ap:m[3]?AMPM.test(m[3])?"p":AMAP.test(m[3])?"a":"":""})}
+ if(o.length<2)return null;let [a,b]=o;const fix=x=>{if(x.ap==="p"&&x.h<12)x.m+=720;if(x.ap==="a"&&x.h===12)x.m-=720};fix(a);fix(b);
+ if(!a.ap&&!b.ap&&b.m<=a.m&&a.m<720&&b.m<720&&b.m+720>a.m)b.m+=720;if(b.ap==="p"&&!a.ap&&a.m+720<b.m&&a.m<720&&b.m-a.m>14*60)a.m+=720;return [a.m%1440,b.m%1440]}
+/* one clock time: "الساعه 5", "at 5:30", "בשעה 17", "5 ونص" */
+function amAt(n){const s=amStrip(n),Q="(?:\\s*(و ?نص|ونصف|و ?ربع|الا ربع|and a half|וחצי|ורבע))?(?:\\s*(am|pm|ص|م|الصبح|صباحا|العصر|الظهر|المسا|مساء|بالليل|בבוקר|בערב|בלילה))?";
+ let m=s.match(new RegExp("(?:الساعه|at|בשעה|ב-|@)\\s*(\\d{1,2})(?::(\\d{2}))?"+Q))||s.match(/(?:^|\s)(\d{1,2}):(\d{2})()(?:\s*(am|pm))?/)
+  ||s.match(new RegExp("(?:تبدا|تبلش|بلشت|يبدا|بدات|تخلص|خلصت|يخلص|تنتهي|ينتهي|سكرت|طلعت|starts?|started|begins?|ends?|ended|finish(?:es|ed)?|מתחיל|מתחילה|התחלתי|מסתיים|מסתיימת|סיימתי)\\s*(?:ع|علي|ب|عند|at|ב)?\\s*(\\d{1,2})(?::(\\d{2}))?"+Q));
+ if(!m)return null;let h=+m[1],mi=m[2]?+m[2]:0;if(h>24||mi>59)return null;const q=m[3]||"";if(/نص|half|חצי/.test(q))mi=30;else if(/الا ربع/.test(q)){h=(h+23)%24;mi=45}else if(/ربع|רבע/.test(q))mi=15;
+ const ap=m[4]||"";if(AMPM.test(ap)&&h<12)h+=12;return {m:h*60+mi,ap:!!ap||h>12||h===0}}
+/* a length of time in minutes */
+function amDurE(n){if(/ساعه ونص|ساعه و نص|hour and a half|an hour and half|שעה וחצי/.test(n))return 90;if(/ساعتين و ?نص|two and a half hours|שעתיים וחצי/.test(n))return 150;if(/ساعتين|two hours|שעתיים/.test(n))return 120;
+ if(/نص ساعه|نصف ساعه|half an hour|half hour|חצי שעה/.test(n))return 30;if(/ربع ساعه|quarter of an hour|רבע שעה/.test(n))return 15;if(/تلت ساعه|ثلث ساعه|20 min/.test(n))return 20;
+ let m=n.match(/(\d+)\s*(?:دقيقه|دقايق|دقائق|mins?|minutes?|דקות|דק)/);if(m)return +m[1];m=n.match(/(\d+(?:\.\d+)?)\s*(?:ساعات|ساعه|hours?|hrs?|h|שעות)(?=\s|$)/);if(m)return Math.round(+m[1]*60);
+ if(/(^|\s)(ساعه|hour|an hour|שעה)(\s|$)/.test(n))return 60;return null}
+/* money */
+function amAmt(n){let m=n.match(/(\d+(?:[.,]\d+)?)\s*(?:الف|الاف|آلاف|alf|thousand|k|אלף|אלפים)(?=\s|$)/);if(m)return Math.round(parseFloat(m[1].replace(",","."))*1000);
+ if(/(^|\s)(الف|thousand|אלף)(\s|$)/.test(n))return /الف ونص|thousand and a half|אלף וחצי/.test(n)?1500:1000;
+ m=n.match(/(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(?:شيكل|شيقل|شواكل|₪|nis|ils|shekels?|שח|שקל|שקלים|دولار|dollars?|\$|€|يورو)/)||n.match(/(?:₪|\$|€)\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)/);if(m)return parseFloat(m[1].replace(/,/g,""));
+ const s=n.replace(/(^|\s)\d{1,2}[\/.]\d{1,2}([\/.]\d{2,4})?(?=\s|$)/g," ").replace(/\d{1,2}:\d{2}/g," ").replace(/(\d+)\s*(?:دقيقه|دقايق|دقائق|mins?|minutes?|דקות|يوم|ايام|days?|ימים|اسبوع|اسابيع|weeks?|שבועות|ساعات|ساعه|hours?|שעות|שעה)(?=\s|$)/g," ").replace(/(?:شهر|month|חודש)\s*\d{1,2}/g," ").replace(/(?:الساعه|at|בשעה)\s*\d{1,2}/g," ");
+ const L2=(s.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(x=>x>0);return L2.length?Math.max(...L2):null}
+var AMCAT={fuel:"بنزين|بانزين|وقود|سولار|سولر|fuel|gas|petrol|דלק",food:"اكل|اكله|اكلات|فطور|غدا|غداء|عشا|عشاء|مطعم|شاورما|فلافل|قهوه|سندويش|food|lunch|dinner|breakfast|coffee|restaurant|אוכל|ארוחה|קפה|מסעדה",
+ trans:"مواصلات|باص|اوتوبيس|قطار|تكسي|تاكسي|سرفيس|bus|train|taxi|transport|אוטובוס|רכבת|מונית|תחבורה",car:"سياره|تصليح|ميكانيك|ترخيص|car|garage|repair|רכב|מוסך|טסט",rent:"اجار|ايجار|rent|שכירות|שכר דירה",
+ bills:"فاتوره|فواتير|كهربا|كهرباء|مياه|ارنونا|انترنت|bills|bill|electricity|water|internet|חשבון|חשמל|מים|ארנונה",phone:"تلفون|جوال|موبايل|باقه|phone|mobile|טלפון|פלאפון",
+ shop:"تسوق|سوق|ملابس|اواعي|سوبرماركت|شوبينج|shopping|clothes|supermarket|קניות|בגדים|סופר",health:"دوا|دواء|ادويه|صيدليه|دكتور|طبيب|عياده|medicine|pharmacy|doctor|clinic|תרופה|תרופות|רופא|מרקחת",
+ family:"عيله|عائله|اولاد|ولاد|روضه|مدرسه|family|kids|school|משפחה|ילדים|גן|בית ספר",fun:"طلعه|سينما|حفله|سهره|fun|cinema|party|movie|בילוי|סרט|מסיבה"};
+function amCat(n){for(const [k,p] of Object.entries(AMCAT))if(amAny(n,p))return k;return null}
+function amICat(n){return amAny(n,"شغل جانبي|شغل اضافي|side|freelance|עבודה נוספת|צד")?"side":amAny(n,"هديه|gift|מתנה")?"gift":amAny(n,"مرتجع|رجعولي|refund|החזר")?"refund":amAny(n,"معاش|راتب|salary|משכורת")?"salary":"other"}
+function amLangE(n){return amAny(n,"عربي|العربيه|arabic|ערבית")?"ar":amAny(n,"عبري|العبريه|hebrew|עברית")?"he":amAny(n,"انجليزي|الانجليزيه|انكليزي|english|אנגלית")?"en":null}
+function amThemeE(n){return amAny(n,"ليلي|داكن|غامق|اسود|dark|כהה|לילה")?"dark":amAny(n,"نهاري|فاتح|ابيض|light|בהיר")?"light":amAny(n,"تلقائي|auto|automatic|אוטומטי")?"auto":null}
+function amOff(n){return amAny(n,"طفي|اطفي|سكر|وقف|بطل|شيل|الغي|off|disable|turn off|stop|כבה|תכבה|בטל|הפסק")}
+function amOrd(n){const L2=[["الاولى|الاول|first|הראשונה|הראשון",0],["الثانيه|الثاني|التانيه|التاني|second|השנייה|השני",1],["الثالثه|الثالث|التالته|التالت|third|השלישית|השלישי",2],["الرابعه|الرابع|fourth|הרביעית",3]];for(const [p,i] of L2)if(amAny(n,p))return i;return null}
+function amQuote(raw){const m=String(raw).match(/[:：]\s*(.+)$/)||String(raw).match(/["«“](.+?)["»”]/);return m?m[1].trim():""}
+
+/* ---- the tools ---- */
+const AMV={home:"الرئيسيه|البيت|الصفحه الرئيسيه|home|main|ראשי|דף הבית|בית",records:"السجل|سجلي|سجل الورديات|الورديات القديمه|records|history|רשומות|היסטוריה|יומן משמרות",money:"المعاش|مصاري الشغل|الراتب|money|salary|pay page|משכורת|כספים|שכר",
+ bank:"مصاريفي|الميزانيه|المحفظه|محفظتي|budget|wallet|expenses|תקציב|ארנק|הוצאות",statement:"الكشف|كشف الساعات|التقرير|statement|report|דוח",income:"الدخل|income|הכנסות",idTab:"الهويه|هويتي|بطاقتي|بطاقه العامل|id card|my id|תעודה|כרטיס עובד",
+ settings:"الاعدادات|الضبط|settings|הגדרות",map:"الخريطه|map|מפה",fit:"يومي فت|الرياضه|التمارين|fit|workouts|כושר|יומי פיט",sched:"جدولي|الجدول|schedule|my schedule|roster|הסידור|סידור|לוח משמרות",search:"البحث|search|חיפוש",log:"سجل التغييرات|activity log|יומן שינויים"};
+const AM_OPEN="افتح|روح ع|روح على|روح لل|ورجيني|وريني|اعرض|خدني|خذني|فوت ع|فوت على|انتقل|open|go to|show me|take me|פתח|תפתח|תראה לי|קח אותי|עבור ל";
+const AM_SHIFT="ورديه|الورديه|ورديتي|ورديات|شيفت|دوام|الشغل|shift|shifts|work|משמרת|המשמרת|משמרות|עבודה";
 var AMI={
+ help:[[4,"شو بتقدر تعمل|شو بتعرف تعمل|شو بتقدر|شو بقدر اعمل|شو بقدر اسوي|شو فيني اعمل|شو بتعمل|ساعدني|كيف بستعملك|what can you do|what can i do|help me|how do i use you|מה אתה יכול|מה אני יכול לעשות|מה אפשר לעשות|איך משתמשים|עזרה"],[2,"مساعده|help|עזרה"]],
  greet:[[2,"مرحبا|مرحبه|هلا|اهلين|اهلا|السلام|صباح الخير|مسا الخير|مساء الخير|hi|hello|hey|good morning|good evening|שלום|היי|אהלן|בוקר טוב|ערב טוב"]],
  thanks:[[3,"شكرا|يسلمو|تسلم|مشكور|يعطيك العافيه|الله يعطيك|thanks|thank you|thx|תודה"]],
- who:[[3,"مين انت|شو انت|مين حضرتك|شو اسمك|شو بتعرف|شو بتقدر|شو بتعمل|who are you|what can you do|what are you|מי אתה|מה אתה יודע|מה אפשר"],[2,"ساعدني|مساعده|help|עזרה"]],
- hours:[[3,"كم اشتغلت|قديش اشتغلت|كم ساعه|قديش ساعه|ساعات شغلي|how many hours|how much did i work|how long did i work|hours did i|כמה עבדתי|כמה שעות"],[2,"ساعات|ساعه|اشتغلت|hours|worked|שעות|עבדתי"]],
- pay:[[3,"معاش|راتب|قديش طالعلي|كم طالعلي|كم بطلعلي|قديش بطلعلي|كم قبضت|salary|my pay|how much did i earn|how much will i get|משכורת|כמה אקבל|כמה הרווחתי|כמה כסף"],[2,"مصاري|فلوس|اجره|اجري|اجرتي|قبض|pay|earn|earned|wage|money|income|שכר|כסף|תשלום"]],
- next:[[3,"ورديتي الجايه|الورديه الجايه|الشيفت الجاي|دوامي الجاي|امتى ورديتي|متى ورديتي|امتى بشتغل|متى بشتغل|امتى دوامي|متى دوامي|امتى الورديه|next shift|when do i work|when is my shift|when s my shift|המשמרת הבאה|מתי אני עובד|מתי המשמרת|מתי אני במשמרת"],[2,"الجايه|الجاي|القادمه|القادم|امتى|متى|next|when|הבאה|מתי"]],
- week:[[3,"جدولي|جدول الاسبوع|برنامجي|ورديات الاسبوع|شو ورديات|my schedule|my shifts|my roster|הסידור שלי|משמרות השבוע|הלוח שלי"],[2,"جدول|برنامج|ورديات|شيفتات|schedule|shifts|roster|סידור|משמרות"]],
- roster:[[4,"صوره الجدول|صوره جدول|جدول من صوره|صورت الجدول|من صوره|photo|picture|image|scan|תמונה|צילום|לסרוק|סריקה"],[2,"صوره|صور|تصوير|استورد|استيراد|ارفع|import|upload|ייבוא|לייבא|להעלות"]],
- status:[[3,"وضعي|شو وضعي|انا بالورديه|انا بالشغل|هل انا بورديه|كم صرلي|قديش صرلي|am i on|my status|status|how long have i been|been on shift|האם אני במשמרת|מה המצב|כמה זמן אני"],[1,"صرلي"]],
- start:[[3,"ابدا ورديه|ابدا الورديه|ابدا الشغل|بلش ورديه|بلش الورديه|بلش الشغل|سجل دخول|start shift|start a shift|start my shift|start work|clock in|punch in|התחל משמרת|להתחיל משמרת|כניסה למשמרת"],[2,"ابدا|بلش|ابلش|بلشت|دخلت|فوت|start|begin|התחל|להתחיל|נכנסתי"]],
- end:[[3,"انهي الورديه|انهي ورديه|سكر الورديه|سكر ورديه|خلص الورديه|خلصت الورديه|سجل خروج|end shift|end my shift|clock out|punch out|finish shift|סיים משמרת|לסיים משמרת|יציאה מהמשמרת"],[2,"انهي|انهاء|خلصت|سكر|اسكر|طلعت|روحت|end|finish|stop|סיים|לסיים|יצאתי|סיום"]],
+ who:[[3,"مين انت|شو انت|مين حضرتك|شو اسمك|who are you|what are you|מי אתה"]],
+ nav:[[2,AM_OPEN]],
+ hours:[[3,"كم اشتغلت|قديش اشتغلت|كم ساعه|قديش ساعه|ساعات شغلي|كم ساعه اضافي|ساعات اضافيه|how many hours|how much did i work|how long did i work|hours did i|overtime|כמה עבדתי|כמה שעות|שעות נוספות"],[2,"ساعات|اشتغلت|اضافي|اوفر تايم|hours|worked|שעות|עבדתי"]],
+ stats:[[4,"معدل|متوسط|اكثر يوم|اطول ورديه|قارن|مقارنه|average|longest|busiest|compare|ממוצע|הכי ארוך|השווה"]],
+ goal:[[4,"قديش ضايلي|كم ضايلي|كم باقي للهدف|الهدف|هدفي|how far|my goal|goal|יעד|כמה נשאר"]],
+ pay:[[3,"معاش|راتب|قديش طالعلي|كم طالعلي|كم بطلعلي|قديش بطلعلي|salary|my pay|how much did i earn|how much will i get|משכורת|כמה אקבל|כמה הרווחתי"],[2,"مصاري|فلوس|اجره|pay|earn|earned|wage|money|שכר|כסף"]],
+ owed:[[5,"قديش الي|كم الي|قديش لسا|الي عند الشغل|لسا ما قبضت|مش مدفوع|owed|owe me|unpaid|חייבים לי|חייבת לי|חייב לי|לא שולם"]],
+ next:[[3,"ورديتي الجايه|الورديه الجايه|الشيفت الجاي|دوامي الجاي|امتى ورديتي|متى ورديتي|امتى بشتغل|متى بشتغل|امتى دوامي|متى دوامي|امتى الورديه|next shift|when do i work|when is my shift|when s my shift|המשמרת הבאה|מתי אני עובד|מתי המשמרת"],[2,"الجايه|الجاي|القادمه|القادم|امتى|متى|next|when|הבאה|מתי"]],
+ week:[[3,"جدول الاسبوع|برنامجي|ورديات الاسبوع|شو ورديات|شو عندي|my shifts|what do i have|המשמרות שלי|משמרות השבוע|מה יש לי"],[2,"ورديات|شيفتات|shifts|משמרות"]],
+ recs:[[4,"شو اشتغلت|وين اشتغلت|ورديات امبارح|what did i work|where did i work|מה עבדתי|איפה עבדתי"]],
+ roster:[[4,"صوره الجدول|صوره جدول|جدول من صوره|صورت الجدول|من صوره|photo|picture|image|scan|תמונה|צילום|לסרוק|סריקה"],[2,"صوره|تصوير|استورد|استيراد|import|upload|ייבוא|לייבא"]],
+ status:[[3,"وضعي|شو وضعي|انا بالورديه|انا بالشغل|هل انا بورديه|كم صرلي|قديش صرلي|am i on|my status|status|how long have i been|been on shift|האם אני במשמרת|כמה זמן אני"]],
+ start:[[3,"תתחיל משמרת|תתחיל את המשמרת|ابدا ورديه|ابدا الورديه|ابدا الشغل|بلش ورديه|بلش الورديه|بلش الشغل|فتح ورديه|افتح ورديه|سجل دخول|start shift|start a shift|start my shift|start work|clock in|punch in|התחל משמרת|להתחיל משמרת|כניסה למשמרת"],[2,"ابدا|بلش|ابلش|بلشت|دخلت|start|begin|started|התחל|להתחיל|התחלתי|נכנסתי|תתחיל"]],
+ end:[[3,"תסגור את המשמרת|לסגור את המשמרת|סגור את המשמרת|תסיים את המשמרת|انهي الورديه|انهي ورديه|سكر الورديه|سكر ورديه|خلص الورديه|خلصت الورديه|سجل خروج|end shift|end my shift|clock out|punch out|finish shift|סיים משמרת|לסיים משמרת|יציאה מהמשמרת"],[2,"انهي|انهاء|خلصت|سكر|اسكر|طلعت|روحت|end|finish|finished|סיים|לסיים|תסיים|יצאתי|סיימתי|סגור|תסגור|לסגור"]],
  brk:[[4,"استراحه|بريك|فرصه|break|pause|הפסקה"]],
- add:[[4,"ضيف ورديه|اضيف ورديه|اضف ورديه|زيد ورديه|سجل ورديه|خطط ورديه|add shift|add a shift|plan a shift|הוסף משמרת|להוסיף משמרת|תוסיף משמרת"],[2,"ضيف|اضيف|اضف|زيد|add|הוסף|להוסיף|תוסיף"]],
- stmt:[[3,"كشف|تقرير|pdf|statement|report|דוח|סיכום"]],
- rights:[[3,"حقوق|اجازه|اجازات|عطل|مرضي|ايام مرض|هبراه|vacation|sick day|sick days|rights|recovery pay|זכויות|חופשה|ימי מחלה|הבראה"]],
- fit:[[3,"رياضه|تمرين|نادي|جيم|كمال اجسام|سباحه|يومي فت|fit|gym|workout|exercise|training|ספורט|אימון|כושר"]],
- f_bk:[[3,"نسخه احتياطيه|احتياط|باك اب|backup|גיבוי"]],
- f_lang:[[3,"لغه|اللغه|language|שפה"]],
- f_dark:[[3,"وضع ليلي|الوضع الليلي|داكن|غامق|dark mode|dark|מצב כהה|כהה"]],
- f_lock:[[3,"قفل|رمز|بصمه|باسورد|كلمه سر|pin|password|fingerprint|lock|נעילה|טביעת אצבע|סיסמה|קוד"]],
- f_rem:[[3,"تذكير|تذكيرات|نبهني|منبه|اشعار|reminder|remind|notification|תזכורת|התראה"]],
- f_plc:[[3,"اماكن الشغل|مكان الشغل|موقع|gps|location|work place|מיקום|מקום עבודה"],[1,"مكان|اماكن|place|מקום"]],
- f_sig:[[3,"توقيع|signature|חתימה"]],
- f_nfc:[[3,"nfc|بطاقه|كرت|כרטיס"]],
- f_sup:[[3,"دعم|تواصل|واتساب|حدا من الفريق|بدي احكي مع|support|contact|whatsapp|human|agent|תמיכה|וואטסאפ|נציג"]]};
-var AMC=null;
-function amHas(n,p){if(!AMC)AMC={};let re=AMC[p];if(!re){const lat=/^[a-z0-9 ]+$/.test(p);re=AMC[p]=lat?new RegExp("(^|[^a-z0-9])"+p.replace(/ /g,"\\s+")+"($|[^a-z0-9])"):p}return typeof re==="string"?n.includes(re):re.test(n)}
+ note:[[4,"ملاحظه|ملاحظات|نوت|note|הערה"]],
+ recAdd:[[4,"سجل اني اشتغلت|سجلي اني اشتغلت|سجل لي اني اشتغلت|תרשום שעבדתי|רשום שעבדתי|תרשום לי שעבדתי|log that i worked|record that i worked|اشتغلت امبارح|اشتغلت يوم|نسيت اسجل|ضيف ورديه سابقه|i worked|log a shift|add a past shift|log shift|עבדתי אתמול|שכחתי לרשום|תרשום משמרת"],[2,"سجل|نسيت|اشتغلت|record|log|רשום|תרשום|עבדתי"]],
+ dayKind:[[4,"مرضي|مريض|ايام مرض|يوم مرض|اجازه مرضيه|sick|חולה|מחלה"],[4,"اجازه|عطله|اوف|يوم عطله|vacation|day off|days off|holiday|חופש|חופשה"]],
+ recEdit:[[3,"عدل|غير|صحح|edit|change|fix|correct|ערוך|שנה|תקן"],[1,"خلي|make"]],
+ del:[[4,"امسح|احذف|شيل|الغي|delete|remove|cancel|erase|מחק|תמחק|בטל|תבטל"]],
+ planAdd:[[4,"ضيف ورديه|اضيف ورديه|اضف ورديه|زيد ورديه|خطط ورديه|حط ورديه|add shift|add a shift|plan a shift|schedule a shift|הוסף משמרת|להוסיף משמרת|תוסיף משמרת"],[2,"ضيف|اضيف|اضف|زيد|خطط|add|plan|הוסף|להוסיף|תוסיף"]],
+ adj:[[5,"سلفه|سلفي|مقدمه|بونس|مكافاه|حوافز|بقشيش|خصم|خصموا|غرامه|مصروف شغل|على حساب الشغل|advance|bonus|tip|tips|deduction|deducted|fine|work expense|reimburse|מקדמה|בונוס|טיפ|ניכוי|קנס|החזר הוצאות"]],
+ paid:[[5,"قبضت|استلمت|وصلني المعاش|وصلني الراتب|نزل المعاش|حولولي|دفعولي|got paid|i was paid|received my|paid me|קיבלתי משכורת|קיבלתי|העבירו לי|שילמו לי"]],
+ spend:[[4,"صرفت|دفعت|اشتريت|شريت|عبيت بنزين|spent|i paid|bought|הוצאתי|שילמתי|קניתי"]],
+ earn:[[4,"دخلي|دخل اضافي|ربحت|شغل جانبي|side income|earned extra|extra income|הכנסה נוספת|הרווחתי"]],
+ spendQ:[[5,"قديش صرفت|كم صرفت|مصاريفي هالشهر|على شو صرفت|how much did i spend|my spending|where did my money go|כמה הוצאתי|על מה הוצאתי"]],
+ stmt:[[3,"كشف|تقرير|pdf|اكسل|excel|xlsx|طلب دفع|statement|report|payment request|דוח|אקסל|בקשת תשלום"]],
+ schedImg:[[5,"صوره لجدولي|صوره للجدول|شارك جدولي|ابعت جدولي|share my schedule|schedule image|שתף את הסידור|תמונה של הסידור"]],
+ rights:[[3,"حقوق|ايام الاجازه|رصيد|هبراه|rights|vacation days|balance|recovery pay|זכויות|ימי חופשה|יתרה|הבראה"]],
+ fit:[[3,"رياضه|تمرين|تمرنت|اتمرنت|نادي|جيم|كمال اجسام|سباحه|سبحت|ركض|ركضت|يومي فت|workout|exercise|trained|gym|swim|run|ran|fit|אימון|התאמנתי|כושר|שחייה|ריצה"]],
+ lang:[[5,"غير اللغه|بدل اللغه|اللغه|language|שנה שפה|שפה"],[2,"بالعربي|بالعبري|بالانجليزي|in english|in hebrew|in arabic|בעברית|באנגלית|בערבית"]],
+ theme:[[5,"الوضع الليلي|الوضع النهاري|وضع ليلي|وضع نهاري|الثيم|dark mode|light mode|theme|מצב כהה|מצב בהיר|ערכת נושא"]],
+ simple:[[5,"الوضع البسيط|وضع بسيط|simple mode|easy mode|מצב פשוט"]],
+ rate:[[5,"اجري بالساعه|اجري|اجرتي|سعر الساعه|اجر الساعه|hourly rate|my rate|rate|per hour|שכר לשעה|תעריף"]],
+ remind:[[5,"ذكرني|نبهني|تذكير|منبه|remind me|reminder|alarm|תזכיר לי|תזכורת"]],
+ geo:[[5,"الموقع|جي بي اس|gps|location|מיקום"]],
+ lock:[[5,"اقفل التطبيق|قفل التطبيق|lock the app|lock app|נעל את האפליקציה"]],
+ backup:[[5,"نسخه احتياطيه|اعمل نسخه|باك اب|backup|גיבוי|גבה"]],
+ name:[[5,"غير اسمي|اسمي هو|my name is|change my name|השם שלי|שנה את השם"]],
+ search:[[5,"دور على|ابحث عن|فتش عن|search for|find|look for|חפש"]],
+ sup:[[4,"دعم|تواصل معكم|واتساب|حدا من الفريق|بدي احكي مع|support|contact|whatsapp|human|agent|תמיכה|וואטסאפ|נציג"]],
+ f_sig:[[3,"توقيع|signature|חתימה"]],f_nfc:[[3,"nfc|بطاقه nfc|كرت|כרטיס"]],f_plc:[[3,"اماكن الشغل|مكان الشغل|ضيف مكان|work place|places|מקום עבודה|מקומות"]]};
 function amScore(n){const sc={};Object.entries(AMI).forEach(([k,gs])=>{let s=0;gs.forEach(([w,ps])=>{if(ps.split("|").some(p=>amHas(n,p)))s+=w});if(s)sc[k]=s});return sc}
-function amPer(n){if(/الاسبوع الجاي|الاسبوع القادم|الاسبوع الجايي|next week|השבוע הבא|שבוע הבא/.test(n))return "nweek";if(/الاسبوع الماضي|الاسبوع اللي فات|الاسبوع السابق|last week|שבוע שעבר/.test(n))return "lweek";if(/الشهر الماضي|الشهر اللي فات|الشهر السابق|last month|חודש שעבר/.test(n))return "lmonth";
- if(/امبارح|مبارح|البارحه|امس|yesterday|אתמול/.test(n))return "yest";if(/اليوم|today|היום/.test(n))return "today";if(/هالشهر|هذا الشهر|الشهر|this month|month|החודש|חודש/.test(n))return "month";
- if(/هالاسبوع|هذا الاسبوع|الاسبوع|this week|week|השבוע|שבוע/.test(n))return "week";return null}
-function amRange(p){const n=new Date(),d=k=>ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()+k));
- if(p==="today")return [d(0),d(0)];if(p==="yest")return [d(-1),d(-1)];if(p==="lweek")return weekRange(-1);if(p==="month")return monthRange(ym(n));if(p==="lmonth")return monthRange(ym(new Date(n.getFullYear(),n.getMonth()-1,1)));return weekRange(0)}
-function amDate(n){const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
- if(/بعد بكرا|بعد بكره|بعد غد|after tomorrow|מחרתיים/.test(n))return fAdd(t0,2);if(/بكرا|بكره|بكرى|غدا|tomorrow|מחר/.test(n))return fAdd(t0,1);if(/اليوم|today|היום|هلا|هلق/.test(n))return t0;
- const m=n.match(/(^|\s)(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?(?=\s|$)/);if(m){const d=+m[2],mo=+m[3];if(d>=1&&d<=31&&mo>=1&&mo<=12){let y=m[4]?+m[4]:now.getFullYear();if(y<100)y+=2000;let v=new Date(y,mo-1,d).getTime();if(!m[4]&&v<fAdd(t0,-60))v=new Date(y+1,mo-1,d).getTime();return v}}
- const W=[["الاحد","احد","ראשון","sunday","sun"],["الاثنين","اثنين","التنين","تنين","שני","monday","mon"],["الثلاثاء","ثلاثاء","التلات","تلات","שלישי","tuesday","tue"],["الاربعاء","اربعاء","الاربعا","اربعا","רביעי","wednesday","wed"],["الخميس","خميس","חמישי","thursday","thu"],["الجمعه","جمعه","שישי","friday","fri"],["السبت","سبت","שבת","saturday","sat"]];
- for(let i=0;i<7;i++)if(W[i].some(w=>amHas(n,w))){let k=(i-now.getDay()+7)%7;return fAdd(t0,k)}return null}
-function amTimes(n){const s=n.replace(/(^|\s)\d{1,2}[\/.]\d{1,2}([\/.]\d{2,4})?(?=\s|$)/g," "),o=[];(s.match(/\d{1,2}(?::\d{2})?/g)||[]).forEach(x=>{const [h,m]=x.split(":").map(Number);if(h<=24&&(m||0)<60)o.push(h*60+(m||0))});
- if(o.length<2)return null;let [a,b]=o;if(b<=a&&a<=12*60&&b<12*60&&b+720>a)b+=720;if(/مسا|بالليل|ليلا|pm|בערב|בלילה/.test(n)&&a<12*60&&a>=5*60&&b<=a+60)a+=720;return [a%1440,b%1440]}
-function amDur(ms){const m=Math.max(0,Math.round(ms/6e4));if(m<60)return t("amMin").replace("{n}",m);if(m<24*60)return t("amHr").replace("{n}",fH(m));const d=Math.floor(m/1440),h=Math.round(m%1440/60);return h?t(d===1?"amD1H":"amDH").replace("{d}",d).replace("{h}",h):t("amDay2").replace("{n}",d)}
+/* which tool: the score of its words, then what the sentence holds decides between close ones */
+function amPick(n,e){const sc=amScore(n),has=k=>sc[k]||0,bump=(k,v)=>{sc[k]=(sc[k]||0)+v};
+ const shiftW=amAny(n,AM_SHIFT),future=e.day!=null&&e.day>=amT0(0),past=e.day!=null&&e.day<amT0(0);
+ if(has("del")&&amAny(n,"كل|جميع|all|כל")&&(e.per||amSpan(n,1))&&amAny(n,AM_SHIFT))bump("planDel",7);
+ if(has("del")){if(amAny(n,"ورديه|ورديات|شيفت|shift|shifts|משמרת|משמרות")&&(future||amAny(n,"الجايه|الجاي|المخططه|planned|next|הבאה|המתוכננת")))bump("planDel",6);else if(shiftW||amAny(n,"اخر|last|אחרונה"))bump("recDel",6);else if(AMX.ref)bump(AMX.ref.k==="plan"?"planDel":AMX.ref.k==="rec"?"recDel":"refDel",5)}
+ if(has("recEdit")&&(shiftW||AMX.ref)&&(e.at||e.tm||e.day!=null))bump(future&&!amAny(n,"اخر|last|אחרונה")?"planEdit":"recEdit",4);
+ if(has("planAdd")&&(e.tm||e.every))bump("planAdd",2);if(has("planAdd")&&past&&e.tm)bump("recAdd",has("planAdd")+3);
+ if(has("recAdd")&&e.tm&&future)bump("planAdd",has("recAdd")+2);if(has("recAdd")&&e.tm&&past)bump("recAdd",3);
+ if(e.tm&&!past&&!has("recAdd")&&shiftW&&!has("del"))bump("planAdd",2);
+ if(has("start")&&(has("next")||amAny(n,"امتى|متى|when|מתי")))bump("next",4);
+ if(has("end")&&has("brk"))bump("brk",3);
+ if(has("dayKind")&&(has("rights")||amAny(n,"كم|قديش|how many|כמה")))bump("rights",has("dayKind")+2);
+ if(has("adj")&&has("pay")&&!e.amt)bump("pay",3);if(has("adj")&&has("paid"))bump("adj",2);
+ if((has("spend")||has("paid")||has("adj")||has("earn"))&&e.amt)["spend","paid","adj","earn"].forEach(k=>{if(has(k))bump(k,2)});
+ if(has("nav")){const v=amView(n);if(v)bump("nav",3+(has("start")&&shiftW?-3:0));else delete sc.nav}else if(amView(n)&&amView(n)!=="sched"&&n.split(" ").length<=3&&!Object.keys(sc).length)sc.nav=3;
+ if(has("lang")&&!e.lang)delete sc.lang;if(has("theme")&&!e.theme&&!amOff(n))delete sc.theme;
+ const askQ=amAny(n,"كم|قديش|how much|how many|how long|כמה");
+ if(has("recAdd")&&!e.tm&&!amAny(n,"سجل|نسيت|record|log|רשום|תרשום|שכחתי"))delete sc.recAdd;
+ if(askQ&&has("hours"))bump("hours",4);if(askQ&&!e.amt){if(has("spend"))bump("spendQ",has("spend")+2);if(has("adj")||has("paid"))bump("pay",Math.max(has("adj"),has("paid"))+2)}
+ if(!has("nav")&&amView(n)==="sched"&&!amAny(n,AM_OPEN))bump("week",3);
+ if(has("stats")&&has("hours"))bump("stats",1);if(has("goal")&&has("hours"))bump("goal",1);
+ if(has("fit")&&(e.dur||past||amAny(n,"سجل|تمرنت|اتمرنت|trained|did|התאמנתי")))bump("fitLog",has("fit")+1);
+ const keys=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);return {k:keys[0]&&sc[keys[0]]>=2?keys[0]:null,sc,keys}}
+function amView(n){for(const [v,p] of Object.entries(AMV))if(amAny(n,p))return v;return null}
+function amEnt(n,raw,dir){const e={per:amPer(n),day:amDay(n,dir),tm:amTimes(n),at:amAt(n),dur:amDurE(n),amt:amAmt(n),cat:amCat(n),lang:amLangE(n),theme:amThemeE(n),ord:amOrd(n),month:amMonthE(n),q:amQuote(raw)};
+ e.every=/(^|\s)(كل|every|כל)\s/.test(n)&&amWDs(n).length?amWDs(n):null;return e}
+
+/* ---- small views ---- */
+function amShiftC(p,done){const d=new Date(p.start),now=Date.now(),n=schNight(p),end=p.end||now;return `<div class="amsh ${n?"n":""}"><div class="d"><b>${t("ds")[d.getDay()]}</b><small class="ltr">${dm2(p.start)}</small></div><div class="m"><b class="ltr">${hm(p.start)} – ${p.end?hm(p.end):"…"}</b><small>${n?"🌙 ":""}${fH(Math.round((end-p.start)/6e4))} ${t("scHrs")}${(p.place||placeOf&&p.kind&&placeOf(p))?" · 📍 "+esc(p.place||placeOf(p)):""}</small>${!done&&p.start>now?`<em>${t("amNextIn").replace("{x}",amDur(p.start-now))}</em>`:""}</div></div>`}
+/* counted words: Arabic and Hebrew change the word with the number (يومين، 3 أيام، 11 يوم) */
+/* a time range inside Arabic or Hebrew text keeps its order: 23:00–07:00 must not show as 07:00–23:00 */
+function amBd(x){return String(x==null?"":x).replace(/(\d{1,2}:\d{2})\s*([–-])\s*(\d{1,2}:\d{2}|…)/g,'<span class="amnw" dir="ltr">$1–$3</span>')}
+function amCnt(n,u){if(L==="ar"){const W={d:["يوم","يومين","أيام","يوم"],h:["ساعة","ساعتين","ساعات","ساعة"],m:["دقيقة","دقيقتين","دقائق","دقيقة"]}[u];return n===1?W[0]:n===2?W[1]:n<=10?n+" "+W[2]:n+" "+W[3]}
+ if(L==="he"){const W={d:["יום","יומיים","ימים"],h:["שעה","שעתיים","שעות"],m:["דקה","שתי דקות","דקות"]}[u];return n===1?W[0]:n===2?W[1]:n+" "+W[2]}return n+" "+u}
+function amDur(ms){let m=Math.max(0,Math.round(ms/6e4));if(L==="en"){if(m<60)return m+" min";if(m<180){const h=Math.floor(m/60),r=m%60;return h+"h"+(r?" "+r+"m":"")}if(m<1440)return Math.round(m/60)+"h";let d=Math.floor(m/1440),h=Math.round(m%1440/60);if(h===24){d++;h=0}return h?d+"d "+h+"h":d+(d===1?" day":" days")}
+ const and=x=>(L==="he"?(/^\d/.test(x)?" ו־":" ו"):" و")+x;if(m<60)return amCnt(m,"m");if(m<180){const h=Math.floor(m/60),r=m%60;return amCnt(h,"h")+(r?and(amCnt(r,"m")):"")}if(m<1440)return amCnt(Math.round(m/60),"h");
+ let d=Math.floor(m/1440),h=Math.round(m%1440/60);if(h===24){d++;h=0}return h?amCnt(d,"d")+and(amCnt(h,"h")):amCnt(d,"d")}
 function amFirst(){return String(D.s.name||"").trim().split(/\s+/)[0]||""}
-/* each answer: {h: html text, c: card html, b: buttons [{l, f, p (primary), k (keep after use)}], s: small note} */
-function amHoursA(per){per=per||"week";const [f,to]=amRange(per),pt=t("amP_"+per),R1=recsBetween(f,to),c=calc(R1,D.r,D.s.rate);
+const amDL=d0=>t("dn")[new Date(d0).getDay()]+" "+dm2(d0);
+const amPL=p=>t("amP_"+p);
+function amCard(title,big,sub,rows,extra){return `<div class="amcd">${title?`<small>${title}</small>`:""}${big!=null?`<b class="ltr">${big}</b>`:""}${sub?`<span>${sub}</span>`:""}${rows&&rows.length?`<div class="amrows">${rows.map(([l,x])=>`<div><span>${l}</span><b class="ltr">${x}</b></div>`).join("")}</div>`:""}${extra||""}</div>`}
+function amStepC(steps){return `<ol class="amsteps">${steps.map(s=>`<li class="${s.st||""}"><i></i><span>${amBd(s.l)}</span></li>`).join("")}</ol>`}
+
+/* ---- answers and actions, one per tool ---- */
+function amHoursA(e){const per=e.per&&!["nweek","nmonth"].includes(e.per)?e.per:"week",[f,to]=amRange(per),pt=amPL(per),R1=recsBetween(f,to),c=calc(R1,D.r,D.s.rate);
  if(!c.tot)return {h:t("amNoWork").replace("{p}",pt),b:[{l:t("amB_rec"),f:()=>amGo("records")}]};
- const sh=R1.filter(r=>kindOf(r)==="work"&&r.end).length;let bars="";
+ const sh=R1.filter(r=>kindOf(r)==="work"&&r.end).length,ot=c.o1+c.o2;let bars="";
  if(per==="week"||per==="lweek"){const s0=new Date(f+"T00:00").getTime(),v=[...Array(7)].map((_,i)=>c.dayMin[ymd(new Date(fAdd(s0,i)))]||0),mx=Math.max(60,...v);
   bars=`<div class="amb">${v.map((m,i)=>`<div><i style="height:${Math.max(4,Math.round(m/mx*100))}%" class="${m?"":"z"}"></i><small>${t("ds")[i]}</small></div>`).join("")}</div>`}
- return {h:t("amHrsLine").replace("{p}",pt).replace("{h}",fH(c.tot)),c:`<div class="amcd"><small>${t("amHrsT")} · ${pt}</small><b class="ltr">${fH(c.tot)}</b><span>${t("amDays").replace("{d}",c.days).replace("{s}",sh)}</span>${bars}</div>`,b:[{l:t("amB_rec"),f:()=>amGo("records")}]}}
-function amPayA(per){per=per||"month";const pt=t("amP_"+per);let o=null,c;
+ const rows=[[t("ag_reg"),fH(c.reg)]].concat(ot?[[t("ag_ot"),fH(ot)]]:[]).concat(c.fri?[[t("ag_fri"),fH(c.fri)]]:[]).concat(c.sat?[[t("ag_sat"),fH(c.sat)]]:[]).concat(c.types.n?[[t("ag_nights"),String(c.types.n)]]:[]);
+ const otQ=amAny(amN(e.raw||""),"اضافي|ساعات اضافيه|اوفر تايم|اوفرتايم|overtime|נוספות|שעות נוספות"),hl=otQ?(ot?t("ag_otLine").replace("{p}",pt).replace("{o}",fH(ot)).replace("{h}",fH(c.tot)):t("ag_otNone").replace("{p}",pt).replace("{h}",fH(c.tot))):t("amHrsLine").replace("{p}",pt).replace("{h}",fH(c.tot));
+ return {h:hl,c:amCard(t("amHrsT")+" · "+pt,fH(c.tot),t("amDays").replace("{d}",c.days).replace("{s}",sh),rows.length>1?rows:[],bars),b:[{l:t("amB_rec"),f:()=>amGo("records")}],rep:{tool:"hours"}}}
+function amStatsA(e){const cmp=amAny(amN(e.raw||""),"قارن|مقارنه|compare|השווה|השוואה"),per=cmp?"month":e.per&&!["nweek","nmonth"].includes(e.per)?e.per:"month",[f,to]=amRange(per),pt=amPL(per),c=calc(recsBetween(f,to),D.r,D.s.rate);
+ if(!c.tot)return {h:t("amNoWork").replace("{p}",pt)};const days=Object.entries(c.dayMin).sort((a,b)=>b[1]-a[1]),avg=Math.round(c.tot/Math.max(1,c.days));
+ /* this month is not over: compare it with the same days of last month, and show last month in full beside it */
+ const pm=per==="month"?(()=>{const [f2,t2]=amRange("lmonth"),dd=new Date().getDate(),se=ymd(new Date(fAdd(new Date(f2+"T00:00").getTime(),dd-1)));return {full:calc(recsBetween(f2,t2),D.r,D.s.rate),same:calc(recsBetween(f2,se<t2?se:t2),D.r,D.s.rate)}})():null;
+ const df=pm?c.tot-pm.same.tot:0,dfs=df?(df>0?"+":"−")+fH(Math.abs(df)):"=";
+ const rows=[[t("ag_avg"),fH(avg)],[t("ag_best"),days[0]?`${fH(days[0][1])} · ${dm2(new Date(days[0][0]+"T00:00").getTime())}`:"—"],[t("ag_ot"),fH(c.o1+c.o2)],[t("ag_nights"),String(c.types.n)]]
+  .concat(pm&&pm.full.tot?[[t("ag_vsSame"),dfs],[t("ag_lastFull"),fH(pm.full.tot)]]:[]);
+ const hl=cmp&&pm?t("ag_cmpL").replace("{a}",fH(c.tot)).replace("{b}",fH(pm.same.tot)).replace("{d}",dfs).replace("{c}",fH(pm.full.tot)):t("ag_statsL").replace("{p}",pt);
+ return {h:hl,c:amCard(t("amHrsT")+" · "+pt,fH(c.tot),t("amDays").replace("{d}",c.days).replace("{s}",c.shiftsN),rows),rep:{tool:"stats"}}}
+function amGoalA(e){const g=+(D.r&&D.r.goal)||0,[f,to]=amRange("month"),c=calc(recsBetween(f,to),D.r,D.s.rate);
+ if(!g)return {h:t("ag_noGoal"),b:[{l:t("ag_setGoal"),f:()=>amSend(t("ag_goalEx"))}]};const left=Math.max(0,g*60-c.tot),pct=Math.min(100,Math.round(c.tot/(g*60)*100));
+ const dLeft=Math.max(1,Math.round((new Date(to+"T23:59").getTime()-Date.now())/864e5));
+ return {h:left?t("ag_goalLeft").replace("{h}",fH(left)).replace("{g}",g):t("ag_goalDone").replace("{g}",g),c:amCard(t("ag_goalT"),pct+"%",`${fH(c.tot)} / ${g}:00`,left?[[t("ag_perDay"),fH(Math.round(left/dLeft))]]:[],`<div class="ambar"><i style="width:${pct}%"></i></div>`)}}
+function amPayA(e){const per=e.per&&!["nweek","nmonth"].includes(e.per)?e.per:"month",pt=amPL(per);let o=null,c;
  if(per==="month"||per==="lmonth"){const n=new Date(),m=per==="month"?ym(n):ym(new Date(n.getFullYear(),n.getMonth()-1,1));o=monthMoney(m);c=o.c}else{const [f,to]=amRange(per);c=calc(recsBetween(f,to),D.r,D.s.rate)}
- if(!c.tot&&!(o&&o.net))return {h:t("amNoWork").replace("{p}",pt),b:[{l:t("amB_money"),f:()=>amGo("fin")}]};
- if(!c.pay&&!(o&&o.net))return {h:t("amPayNoRate"),b:[{l:t("amB_rate"),f:()=>amSet("pay")}]};
- const v=o?o.net:c.pay,rows=o?[[t("amGross"),o.gross],[t("amPaid"),o.paid],[t("amLeft"),o.left]]:[];
- return {h:t("amPayL").replace("{p}",pt).replace("{v}",money(v)),c:`<div class="amcd"><small>${t("amPayT")} · ${pt}</small><b class="ltr">${money(v)}</b><span>${fH(c.tot)} ${t("scHrs")} · ${t("amDays").replace("{d}",c.days).replace(/ · .*/,"")}</span>${rows.length?`<div class="amrows">${rows.map(([l,x])=>`<div><span>${l}</span><b class="ltr">${money(x)}</b></div>`).join("")}</div>`:""}</div>`,b:[{l:t("amB_money"),f:()=>amGo("fin")}]}}
-function amShiftC(p){const d=new Date(p.start),now=Date.now(),n=schNight(p);return `<div class="amsh ${n?"n":""}"><div class="d"><b>${t("ds")[d.getDay()]}</b><small class="ltr">${dm2(p.start)}</small></div><div class="m"><b class="ltr">${hm(p.start)} – ${hm(p.end)}</b><small>${n?"🌙 ":""}${fH(Math.round((p.end-p.start)/6e4))} ${t("scHrs")}${p.place?" · 📍 "+esc(p.place):""}</small>${p.start>now?`<em>${t("amNextIn").replace("{x}",amDur(p.start-now))}</em>`:""}</div></div>`}
+ if(!c.tot&&!(o&&o.net))return {h:t("amNoWork").replace("{p}",pt),b:[{l:t("amB_money"),f:()=>amGo("money")}]};
+ if(!c.pay&&!(o&&o.net))return {h:t("amPayNoRate"),b:[{l:t("amB_rate"),f:()=>amSend(t("ag_rateEx"))}]};
+ const v=o?o.net:c.pay,rows=o?[[t("amGross"),money(o.gross)]].concat(o.adv?[[t("ag_k_adv"),"−"+money(o.adv)]]:[]).concat(o.ded?[[t("ag_k_ded"),"−"+money(o.ded)]]:[]).concat(o.bonus?[[t("ag_k_bonus"),"+"+money(o.bonus)]]:[]).concat([[t("amPaid"),money(o.paid)],[t("amLeft"),money(o.left)]]):[];
+ return {h:t("amPayL").replace("{p}",pt).replace("{v}",money(v)),c:amCard(t("amPayT")+" · "+pt,money(v),`${fH(c.tot)} ${t("scHrs")}`,rows),b:[{l:t("amB_money"),f:()=>amGo("money")}],rep:{tool:"pay"}}}
+function amOwedA(){const ms=moneyMonths().map(m=>[m,monthMoney(m)]).filter(([m,o])=>o.left>0.5),tot=ms.reduce((a,[m,o])=>a+o.left,0);
+ if(!tot)return {h:t("ag_owedNone")};return {h:t("ag_owedL").replace("{v}",money(tot)),c:amCard(t("ag_owedT"),money(tot),"",ms.slice(-6).map(([m,o])=>[monthLabel(m),money(o.left)])),b:[{l:t("amB_money"),f:()=>amGo("money")}]}}
 function amNextA(){const p=planNext()[0];if(!p)return {h:t("amNoNext"),b:[{l:t("amB_rst"),f:()=>rstImport(),p:1,k:1},{l:t("amB_add"),f:()=>planForm(),k:1}]};
- const d=new Date(p.start),b=[{l:t("amB_sched"),f:()=>amSched(p.start),k:1}];if(p.start-Date.now()<2*3600e3&&!active())b.unshift({l:t("planStart"),f:()=>{aminClose();planGo(p.id)},p:1});
- return {h:t("amNextL").replace("{d}",t("dn")[d.getDay()]+" "+dm2(p.start)).replace("{s}",hm(p.start)).replace("{e}",hm(p.end)),c:amShiftC(p),b}}
-function amWeekA(day,per){let s0,e0,pt;if(day!=null){s0=day;e0=fAdd(day,1);const d=new Date(day);pt=t("dn")[d.getDay()]+" "+dm2(day)}else{const off=per==="lweek"?-1:per==="nweek"?1:0,[f]=weekRange(off);s0=new Date(f+"T00:00").getTime();e0=fAdd(s0,7);pt=t("amP_"+(off<0?"lweek":off>0?"nweek":"week"))}
- const P=(D.plan||[]).filter(p=>p.start>=s0&&p.start<e0).sort((a,b)=>a.start-b.start);
- if(!P.length)return {h:t(day!=null?"amDayNone":"amWeekNone").replace("{p}",pt),b:[{l:t("amB_rst"),f:()=>rstImport(),p:1,k:1},{l:t("amB_add"),f:()=>planForm(),k:1}]};
- return {h:t(day!=null?"amDayL":"amWeekL").replace("{p}",pt),c:`<div class="amlist">${P.slice(0,8).map(amShiftC).join("")}</div>`,b:[{l:t("amB_sched"),f:()=>amSched(s0),k:1}]}}
-function amStatusA(){const a=active();if(!a)return {h:t("amOffL"),b:[{l:t("amB_start"),f:()=>amStartGo(),p:1}]};
- const br=(a.breaks||[]).some(x=>!x[1]);return {h:t("amOnL").replace("{s}",hm(a.start)).replace("{h}",fH(dur(a)))+(br?" "+t("amOnBrk"):""),b:[{l:br?t("amQ9"):t("amB_brk"),f:()=>amBrk()},{l:t("amB_end"),f:()=>amEndGo()}]}}
-function amStartGo(){aminClose();go("home");setTimeout(()=>doStart(),60)}
-function amEndGo(){aminClose();go("home");setTimeout(()=>doEnd(),60)}
-function amBrk(){const a=active();if(!a)return amSay({h:t("amNoActive")});toggleBreak();const br=(active().breaks||[]).some(x=>!x[1]);amSay({h:t(br?"amBrkOn":"amBrkOff")})}
-function amStartA(){const a=active();if(a)return {h:t("amAlready").replace("{s}",hm(a.start)),b:[{l:t("amB_end"),f:()=>amEndGo()}]};
- return {h:t("amStartQ").replace("{t}",hm(Date.now())),b:[{l:t("amB_yes"),f:()=>amStartGo(),p:1},{l:t("amB_no"),f:()=>amSay({h:t("amCancelled")})}]}}
-function amEndA(){const a=active();if(!a)return {h:t("amNoActive")};return {h:t("amEndQ").replace("{h}",fH(dur(a))),b:[{l:t("amB_yes"),f:()=>amEndGo(),p:1},{l:t("amB_no"),f:()=>amSay({h:t("amCancelled")})}]}}
-function amBrkA(n){const a=active();if(!a)return {h:t("amNoActive"),b:[{l:t("amB_start"),f:()=>amStartGo(),p:1}]};const on=(a.breaks||[]).some(x=>!x[1]),wantEnd=/خلص|انتهت|رجعت|end|over|back|סיום|נגמר|חזרתי/.test(n);
- if(on===!wantEnd&&on)return {h:t("amOnBrk"),b:[{l:t("amQ9"),f:()=>amBrk(),p:1}]};if(!on&&wantEnd)return {h:t("amOnL").replace("{s}",hm(a.start)).replace("{h}",fH(dur(a)))};
- toggleBreak();return {h:t(on?"amBrkOff":"amBrkOn")}}
-function amAddA(n){const d=amDate(n),tm=amTimes(n);if(d==null||!tm)return {h:t("amAddHow"),b:[{l:t("amB_add"),f:()=>planForm(),p:1,k:1}]};
- const st=at2(d,tm[0]);let en=at2(d,tm[1]);if(en<=st)en=at2(fAdd(d,1),tm[1]);const dd=new Date(d),lbl=t("dn")[dd.getDay()]+" "+dm2(d);
- if((D.plan||[]).some(p=>p.start<en&&p.end>st))return {h:t("amClash"),b:[{l:t("amB_sched"),f:()=>amSched(st),k:1}]};
- return {h:t("amAddQ").replace("{d}",lbl).replace("{s}",hm(st)).replace("{e}",hm(en)),b:[{l:t("amB_yes"),f:()=>{D.plan.push({id:uid(),start:st,end:en,place:"",note:""});save();syncNative();render();amSay({h:t("amAddOk"),b:[{l:t("amB_sched"),f:()=>amSched(st),k:1}]})},p:1},
-  {l:t("amB_edit"),f:()=>{planForm();setTimeout(()=>{const a=$("#lD"),b=$("#lS"),c=$("#lE");if(a)a.value=ymd(new Date(st));if(b)b.value=hm(st);if(c)c.value=hm(en)},30)}},{l:t("amB_no"),f:()=>amSay({h:t("amCancelled")})}]}}
+ AMX.ref={k:"plan",id:p.id};const b=[{l:t("amB_sched"),f:()=>amSched(p.start),k:1}];if(p.start-Date.now()<2*3600e3&&!active())b.unshift({l:t("planStart"),f:()=>{aminClose();planGo(p.id)},p:1});
+ return {h:t("amNextL").replace("{d}",amDL(p.start)).replace("{s}",hm(p.start)).replace("{e}",hm(p.end)),c:amShiftC(p),b}}
+function amWeekA(e){let s0,e0,pt;if(e.day!=null){s0=e.day;e0=fAdd(e.day,1);pt=amDL(e.day)}else{const off=e.per==="lweek"?-1:e.per==="nweek"?1:0,[f]=weekRange(off);s0=new Date(f+"T00:00").getTime();e0=fAdd(s0,7);pt=amPL(off<0?"lweek":off>0?"nweek":"week")}
+ const P=(D.plan||[]).filter(p=>p.start>=s0&&p.start<e0).sort((a,b)=>a.start-b.start);AMX.list={k:"plan",ids:P.map(p=>p.id)};
+ if(!P.length)return {h:t(e.day!=null?"amDayNone":"amWeekNone").replace("{p}",pt),b:[{l:t("amB_rst"),f:()=>rstImport(),p:1,k:1},{l:t("amB_add"),f:()=>planForm(),k:1}]};
+ if(P.length===1)AMX.ref={k:"plan",id:P[0].id};
+ return {h:t(e.day!=null?"amDayL":"amWeekL").replace("{p}",pt),c:`<div class="amlist">${P.slice(0,10).map(p=>amShiftC(p)).join("")}</div>`,b:[{l:t("amB_sched"),f:()=>amSched(s0),k:1}],rep:{tool:"week"}}}
+function amRecsA(e){const [f,to]=e.day!=null?[ymd(new Date(e.day)),ymd(new Date(e.day))]:amRange(e.per||"week"),pt=e.day!=null?amDL(e.day):amPL(e.per||"week"),R1=recsBetween(f,to).filter(r=>kindOf(r)==="work");
+ AMX.list={k:"rec",ids:R1.map(r=>r.id)};if(R1.length===1)AMX.ref={k:"rec",id:R1[0].id};
+ if(!R1.length)return {h:t("amNoWork").replace("{p}",pt)};return {h:t("ag_recsL").replace("{p}",pt),c:`<div class="amlist">${R1.slice(-10).map(r=>amShiftC(r,1)).join("")}</div>`,b:[{l:t("amB_rec"),f:()=>amGo("records")}]}}
+function amStatusA(){const a=active();if(!a)return {h:t("amOffL"),b:[{l:t("amB_start"),f:()=>amDo(amStartP({})),p:1}]};
+ const br=(a.breaks||[]).some(x=>!x[1]);return {h:t("amOnL").replace("{s}",hm(a.start)).replace("{h}",fH(dur(a)))+(br?" "+t("amOnBrk"):""),b:[{l:br?t("amQ9"):t("amB_brk"),f:()=>amDo(amBrkP({},br?"end":"start"))},{l:t("amB_end"),f:()=>amDo(amEndP({}))}]}}
 function amRightsA(){const r=rightsCalc();if(!r.months)return {h:t("amRtNo")};const f1=v=>Math.round(v*10)/10;
  return {h:t("amRtL").replace("{v}",f1(r.vac)).replace("{s}",f1(r.sick)).replace("{h}",r.havDays),b:[{l:t("amB_st"),f:()=>amGo("statement")}]}}
-function amFaq(k){const sec={f_bk:"bk",f_lang:"look",f_dark:"look",f_lock:"sec",f_rem:"rem",f_plc:"plc",f_sig:"acc"}[k],o={h:t("amF_"+k.slice(2))};
- if(sec)o.b=[{l:t("amOpenSet"),f:()=>amSet(sec)}];else if(k==="f_nfc")o.b=[{l:"🪪 "+t("amOpen"),f:()=>amGo("idTab")}];else if(k==="f_sup")o.b=[{l:t("amB_wa"),f:()=>{try{window.open("https://wa.me/972524460190","_blank")}catch(e){}},k:1}];return o}
+function amSpendQA(e){const per=e.per&&e.per!=="nweek"&&e.per!=="nmonth"?e.per:"month",[f,to]=amRange(per),pt=amPL(per),X=(D.tx||[]).filter(x=>x.k==="exp"&&x.d>=f&&x.d<=to&&(!e.cat||x.cat===e.cat));
+ if(!X.length)return {h:t("ag_spendNone").replace("{p}",pt),b:[{l:t("ag_openBank"),f:()=>amGo("bank")}]};const tot=X.reduce((a,x)=>a+(+x.a||0),0),by={};X.forEach(x=>by[x.cat||"other"]=(by[x.cat||"other"]||0)+(+x.a||0));
+ const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>[(TXC[k]||"📦")+" "+t("tc_"+k),money(v)]);
+ return {h:t("ag_spendL").replace("{p}",pt).replace("{v}",money(tot)),c:amCard(t("ag_spendT")+" · "+pt,money(tot),"",rows),b:[{l:t("ag_openBank"),f:()=>amGo("bank")}],rep:{tool:"spendQ"}}}
+function amFitA(){if(!FIT||!FIT.on)return {h:t("ag_fitOff"),b:[{l:t("amB_fit"),f:()=>{aminClose();fitOpen()},p:1}]};let line="";try{line=fitLine(fitNow())}catch(e){}
+ return {h:line||t("amFitL"),b:[{l:t("amB_fit"),f:()=>{aminClose();fitOpen()},p:1}]}}
+function amHelpA(){const G=[["⏱","ag_gShift",["ag_x1","ag_x2","ag_x3"]],["📋","ag_gRec",["ag_x4","ag_x5","ag_x6"]],["🗓","ag_gPlan",["ag_x7","ag_x8","ag_x9"]],["💼","ag_gMoney",["ag_x10","ag_x11","ag_x12"]],
+ ["👛","ag_gBudget",["ag_x13","ag_x14"]],["📄","ag_gRep",["ag_x15","ag_x16"]],["⚙","ag_gSet",["ag_x17","ag_x18","ag_x19","ag_x20"]],["💪","ag_gFit",["ag_x21","ag_x22"]],["📊","ag_gStats",["ag_x23","ag_x24","ag_x25"]]];
+ return {h:t("ag_helpH"),c:`<div class="amhelp">${G.map(([ic,k,ex])=>`<div class="amhg"><b>${ic} ${t(k)}</b><div>${ex.map(x=>`<button class="chip" onclick="amSend(this.textContent)">${t(x)}</button>`).join("")}</div></div>`).join("")}</div>`,s:t("ag_helpS")}}
+
+/* actions: {conf:1 shows first and runs on yes; now:1 runs at once}; run() returns the answer after it is done */
+function amStartP(e){const a=active();if(a)return {h:t("amAlready").replace("{s}",hm(a.start)),b:[{l:t("amB_end"),f:()=>amDo(amEndP({}))}]};
+ const now=Date.now();let at=null;if(e.at){for(const k of [0,-1]){const c=at2(amT0(k),e.at.m);if(c<=now&&now-c<16*3600e3){at=c;break}}if(!e.at.ap&&e.at.m<720){const c2=at2(amT0(0),e.at.m+720);if(c2<=now&&(!at||c2>at))at=c2}}
+ if(e.at&&!at){const f0=[at2(amT0(0),e.at.m)].concat(!e.at.ap&&e.at.m<720?[at2(amT0(0),e.at.m+720)]:[]).filter(x=>x>now).sort((a,b)=>a-b)[0]||at2(amT0(1),e.at.m);
+  return {h:t("ag_startFuture").replace("{t}",hm(f0)),b:[{l:t("amB_add"),f:()=>{planForm();setTimeout(()=>{const a=$("#lD"),b=$("#lS");if(a)a.value=ymd(new Date(f0));if(b)b.value=hm(f0)},30)},k:1}]}}
+ if(at&&now-at>2*60e3){const r={start:at,end:null};if(clash(r,"work",null))return {h:"⛔ "+t("overlap")};
+  return {conf:1,l:t("ag_startAtL").replace("{t}",hm(at)),h:t("ag_startAtQ").replace("{t}",hm(at)),run:async()=>{if(!await requireAdmin())return {h:t("amCancelled")};D.recs.push({id:uid(),start:at,end:null,kind:"work",sLoc:null,eLoc:null,edited:true,manual:true});save();syncNative();render();return {h:t("amStarted"),c:amShiftC({start:at,end:null},1)}}}}
+ return {conf:1,l:t("ag_startL"),h:t("amStartQ").replace("{t}",hm(now)),run:async()=>{aminClose();go("home");setTimeout(()=>doStart(),60);return {h:t("amStarted")}},leave:1}}
+function amEndP(e){const a=active();if(!a)return {h:t("amNoActive")};const now=Date.now();let at=null;
+ if(e.at){const cands=[];[0,1].forEach(k=>{const d=fAdd(fD0(a.start),k);cands.push(at2(d,e.at.m));if(!e.at.ap&&e.at.m<720)cands.push(at2(d,e.at.m+720))});const ok=cands.filter(c=>c>a.start&&c<=now+60e3).sort((x,y)=>y-x);
+  if(!ok.length)return {h:t("ag_endBad").replace("{t}",fHM(e.at.m))};at=ok[0]}
+ if(at&&now-at>2*60e3)return {conf:1,l:t("ag_endAtL").replace("{t}",hm(at)),h:t("ag_endAtQ").replace("{t}",hm(at)).replace("{h}",fH(Math.round((at-a.start)/6e4))),run:async()=>{if(!await requireAdmin())return {h:t("amCancelled")};
+  const r=active();if(!r)return {h:t("amNoActive")};(r.breaks||[]).forEach(b=>{if(!b[1])b[1]=Math.min(at,Date.now())});r.end=at;r.edited=true;save();syncNative();render();AMX.ref={k:"rec",id:r.id};return {h:t("ag_ended").replace("{h}",fH(dur(r))),c:amShiftC(r,1)}}};
+ return {conf:1,l:t("ag_endL"),h:t("amEndQ").replace("{h}",fH(dur(a))),run:async()=>{aminClose();go("home");setTimeout(()=>doEnd(),60);return {h:t("amDoneOk")}},leave:1}}
+function amBrkP(e,want){const a=active();if(!a)return {h:t("amNoActive"),b:[{l:t("amB_start"),f:()=>amDo(amStartP({})),p:1}]};const on=(a.breaks||[]).some(x=>!x[1]);
+ if(e.dur&&!on&&want!=="start"){const now=Date.now(),s=Math.max(a.start,now-e.dur*6e4);return {conf:1,l:t("ag_brkAddL").replace("{m}",e.dur),h:t("ag_brkAddQ").replace("{m}",e.dur),run:async()=>{const r=active();if(!r)return {h:t("amNoActive")};r.breaks=r.breaks||[];r.breaks.push([s,now]);save();render();return {h:t("ag_brkAdded").replace("{m}",Math.round((now-s)/6e4))}}}}
+ if(want==="end"&&!on)return {h:t("ag_noBrk")};if(want==="start"&&on)return {h:t("amOnBrk"),b:[{l:t("amQ9"),f:()=>amDo(amBrkP({},"end")),p:1}]};
+ return {now:1,l:on?t("amQ9"):t("amB_brk"),run:async()=>{toggleBreak();const br=(active().breaks||[]).some(x=>!x[1]);return {h:t(br?"amBrkOn":"amBrkOff")}}}}
+function amNoteP(e,raw){const txt=e.q||String(raw).replace(/^.*?(ملاحظ[هة]|نوت|note|הערה)\s*[:：]?\s*/i,"").trim();const r=active()||D.recs.filter(x=>kindOf(x)==="work").sort((a,b)=>b.start-a.start)[0];
+ if(!r)return {h:t("amNoWork").replace("{p}","")};if(!txt||txt.length<2)return {ask:"note",h:t("ag_askNote")};
+ return {conf:1,l:t("ag_noteL"),h:t("ag_noteQ").replace("{d}",amDL(r.start)).replace("{x}",esc(txt)),run:async()=>{r.note=(r.note?r.note+" · ":"")+txt;save();render();AMX.ref={k:"rec",id:r.id};return {h:t("ag_noteOk")}}}}
+function amRecAddP(e){const d=e.day!=null?e.day:null,tm=e.tm;if(d==null)return {ask:"day",h:t("ag_askDay")};if(!tm)return {ask:"tm",h:t("ag_askTm")};
+ const st=at2(d,tm[0]);let en=at2(d,tm[1]);if(en<=st)en=at2(fAdd(d,1),tm[1]);if(st>Date.now())return amPlanAddP(e);const br=e.dur&&e.dur<180?e.dur:0;
+ const cx=clash({start:st,end:en},"work",null);if(cx)return {h:"⛔ "+t("overlap")+" "+amDL(cx.start)+" ("+hm(cx.start)+(cx.end?"–"+hm(cx.end):"")+")"};
+ return {conf:1,l:t("ag_recAddL").replace("{d}",amDL(d)).replace("{s}",hm(st)).replace("{e}",hm(en)),h:t("ag_recAddQ").replace("{d}",amDL(d)).replace("{s}",hm(st)).replace("{e}",hm(en))+(br?" "+t("ag_withBrk").replace("{m}",br):""),
+  run:async()=>{if(!await requireAdmin()||!await lockGuard(st))return {h:t("amCancelled")};const r={id:uid(),start:st,end:en,kind:"work",note:"",sLoc:null,eLoc:null,edited:true,manual:true,breaks:midBreak(st,en,br)};D.recs.push(r);audLog("add",r.id,null,audSnap(r));save();render();AMX.ref={k:"rec",id:r.id};return {h:t("ag_recAdded"),c:amShiftC(r,1)}}}}
+function amDayKindP(e,n){const kind=amAny(n,"مرضي|مريض|ايام مرض|يوم مرض|اجازه مرضيه|sick|חולה|מחלה")?"sick":"vac",sp=amSpan(n,-1)||(e.day!=null?[e.day,e.day]:[amT0(0),amT0(0)]),days=[];
+ for(let d=sp[0];d<=sp[1]&&days.length<62;d=fAdd(d,1))days.push(d);const free=days.filter(d=>!clash({start:at2(d,0),end:at2(d,0)},kind,null)&&!D.recs.some(r=>kindOf(r)==="work"&&fD0(r.start)===d));
+ if(!free.length)return {h:t("ag_dayTaken")};const lbl=free.length===1?amDL(free[0]):`${dm2(free[0])} – ${dm2(free[free.length-1])} (${free.length})`;
+ return {conf:1,l:t(kind==="sick"?"ag_sickL":"ag_vacL").replace("{d}",lbl),h:t(kind==="sick"?"ag_sickQ":"ag_vacQ").replace("{d}",lbl),run:async()=>{if(!await requireAdmin()||!await lockGuard(at2(free[0],0)))return {h:t("amCancelled")};
+  free.forEach(d=>{const x=at2(d,0),r={id:uid(),start:x,end:x,kind,note:"",sLoc:null,eLoc:null,edited:true,manual:true};D.recs.push(r);audLog("add",r.id,null,audSnap(r))});save();render();return {h:t("ag_dayAdded").replace("{n}",free.length)}}}}
+function amFindRec(e,n){const W=D.recs.filter(r=>kindOf(r)==="work").sort((a,b)=>b.start-a.start);if(!W.length)return null;
+ if(amAny(n,"اخر ورديه|آخر ورديه|الورديه الاخيره|اخر شيفت|last shift|my last shift|המשמרת האחרונה"))return W[0];
+ if(e.day!=null&&e.day<=amT0(0)){const L2=W.filter(r=>fD0(r.start)===e.day).reverse();if(!L2.length)return null;if(e.ord!=null&&L2[e.ord])return L2[e.ord];if(L2.length>1){AMX.list={k:"rec",ids:L2.map(r=>r.id)};return {multi:L2}}return L2[0]}
+ if(e.ord!=null&&AMX.list&&AMX.list.k==="rec"){const id=AMX.list.ids[e.ord];return id?D.recs.find(r=>r.id===id):null}
+ if(AMX.ref&&AMX.ref.k==="rec"){const r=D.recs.find(x=>x.id===AMX.ref.id);if(r)return r}return W[0]}
+function amFindPlan(e,n){const P=(D.plan||[]).filter(p=>p.end>Date.now()-864e5).sort((a,b)=>a.start-b.start);
+ if(e.ord!=null&&AMX.list&&AMX.list.k==="plan"){const id=AMX.list.ids[e.ord],x=id&&P.find(p=>p.id===id);return x?[x]:null}
+ if(e.day!=null){const L2=P.filter(p=>fD0(p.start)===e.day);return L2.length?L2:null}
+ if(AMX.ref&&AMX.ref.k==="plan"){const p=P.find(x=>x.id===AMX.ref.id);if(p)return [p]}return null}
+function amEditTimes(e,n,s0,e0,d0){const sw=amAny(n,"تبدا|تبلش|بلشت|بدايتها|بدايه|البدايه|يبدا|تبتدي|يبتدي|تفتح|start|starts|begin|begins|מתחיל|מתחילה|התחלה|התחלתי|להתחיל|התחיל|יתחיל|תתחיל|שתתחיל|שיתחיל"),ew=amAny(n,"تخلص|خلصت|تنتهي|نهايه|النهايه|سكرت|ينتهي|تسكر|يخلص|end|ends|finish|finished|נגמר|מסתיים|סיום|סיימתי|לסיים|תסתיים|יסתיים|להסתיים|שתסתיים|תיגמר|ייגמר");
+ let s=s0,en=e0;if(e.tm){s=at2(d0,e.tm[0]);en=at2(d0,e.tm[1]);if(en<=s)en=at2(fAdd(d0,1),e.tm[1])}
+ else if(e.at){const pick=(base,m,after)=>{const c=[at2(base,m)];if(!e.at.ap&&m<720)c.push(at2(base,m+720));c.push(at2(fAdd(base,1),m));if(!e.at.ap&&m<720)c.push(at2(fAdd(base,1),m+720));return c.filter(x=>x>after).sort((a,b)=>a-b)[0]};
+  if(sw&&!ew){const dd=en-s;s=[at2(d0,e.at.m)].concat(!e.at.ap&&e.at.m<720?[at2(d0,e.at.m+720)]:[]).sort((a,b)=>Math.abs(a-s0)-Math.abs(b-s0))[0];if(en<=s)en=s+dd}else{en=pick(fD0(s),e.at.m,s)}}
+ else return null;return [s,en]}
+function amWhich(L2){return {ask:"ord",h:t("ag_whichOne"),c:`<div class="amlist">${L2.map(p=>amShiftC(p,1)).join("")}</div>`,b:L2.slice(0,4).map((p,i)=>({l:`${i+1} · ${hm(p.start)}–${p.end?hm(p.end):"…"}`,f:()=>amSend(t("ag_ords")[i])}))}}
+function amRecEditP(e,n){const r=amFindRec(e,n);if(!r)return {h:t("ag_noRec")};if(r.multi)return amWhich(r.multi);const v=amEditTimes(e,n,r.start,r.end||Date.now(),fD0(r.start));if(!v)return {ask:"at",h:t("ag_askEdit"),pre:{k:"rec",id:r.id}};
+ const [s,en]=v;if(en-s>20*3600e3||en<=s)return {h:t("ag_badTimes")};if(!r.end&&en>Date.now()+60e3)return {h:t("ag_endBad").replace("{t}",hm(en))};const cx=clash({start:s,end:en},"work",r.id);if(cx)return {h:"⛔ "+t("overlap")};
+ return {conf:1,l:t("ag_editL").replace("{d}",amDL(r.start)),h:t("ag_editQ").replace("{d}",amDL(r.start)).replace("{a}",`${hm(r.start)}–${r.end?hm(r.end):"…"}`).replace("{b}",`${hm(s)}–${hm(en)}`),
+  run:async()=>{if(!await requireAdmin()||!await lockGuard(r.start))return {h:t("amCancelled")};const b=audSnap(r);r.orig=r.orig||{start:r.start,end:r.end};const brm=Math.round(brMs(r,r.end||Date.now())/6e4);r.start=s;r.end=en;r.edited=true;if(r.breaks&&r.breaks.length)r.breaks=midBreak(s,en,brm);audLog("edit",r.id,b,audSnap(r));save();syncNative();render();AMX.ref={k:"rec",id:r.id};return {h:t("ag_edited"),c:amShiftC(r,1)}}}}
+function amRecDelP(e,n){const r=amFindRec(e,n);if(!r)return {h:t("ag_noRec")};if(r.multi)return amWhich(r.multi);return {conf:1,danger:1,l:t("ag_delL").replace("{d}",amDL(r.start)),h:t("ag_delQ").replace("{d}",amDL(r.start)).replace("{a}",`${hm(r.start)}–${r.end?hm(r.end):"…"}`),c:amShiftC(r,1),
+  run:async()=>{if(!await requireAdmin()||!await lockGuard(r.start))return {h:t("amCancelled")};softDel("rec",r.id,true);if(AMX.ref&&AMX.ref.id===r.id)AMX.ref=null;return {h:t("ag_deleted")}}}}
+function amPlanAddP(e){const now=Date.now();if(e.every&&e.tm){const wk=Math.min(12,Math.max(1,+((amN(e.raw||"").match(/(\d+)\s*(?:اسابيع|اسبوع|weeks?|שבועות)/)||[])[1]||4))),L2=[];
+  e.every.forEach(i=>{let k=(i-new Date().getDay()+7)%7;for(let w=0;w<wk;w++){const d=amT0(k+7*w),st=at2(d,e.tm[0]);let en=at2(d,e.tm[1]);if(en<=st)en=at2(fAdd(d,1),e.tm[1]);if(st>now&&!(D.plan||[]).some(p=>p.start<en&&p.end>st))L2.push([st,en])}});
+  if(!L2.length)return {h:t("amClash")};L2.sort((a,b)=>a[0]-b[0]);return {conf:1,l:t("ag_repL").replace("{n}",L2.length),h:t("ag_repQ").replace("{n}",L2.length).replace("{s}",fHM(e.tm[0])).replace("{e}",fHM(e.tm[1])).replace("{d}",e.every.map(i=>t("dn")[i]).join("، ")),
+   run:async()=>{L2.forEach(([s,en])=>D.plan.push({id:uid(),start:s,end:en,place:e.place||"",note:""}));save();syncNative();render();return {h:t("ag_planAdded").replace("{n}",L2.length),b:[{l:t("amB_sched"),f:()=>amSched(L2[0][0]),k:1}]}}}}
+ const d=e.day,tm=e.tm;if(d==null&&tm)return {ask:"day",h:t("ag_askDayP")};if(d==null)return {h:t("amAddHow"),b:[{l:t("amB_add"),f:()=>planForm(),p:1,k:1}]};if(!tm)return {ask:"tm",h:t("ag_askTm")};
+ const st=at2(d,tm[0]);let en=at2(d,tm[1]);if(en<=st)en=at2(fAdd(d,1),tm[1]);if(en<now)return amRecAddP(e);
+ if((D.plan||[]).some(p=>p.start<en&&p.end>st))return {h:t("amClash"),b:[{l:t("amB_sched"),f:()=>amSched(st),k:1}]};const lbl=amDL(d);
+ return {conf:1,l:t("ag_planL").replace("{d}",lbl).replace("{s}",hm(st)).replace("{e}",hm(en)),h:t("amAddQ").replace("{d}",lbl).replace("{s}",hm(st)).replace("{e}",hm(en)),
+  run:async()=>{const p={id:uid(),start:st,end:en,place:e.place||"",note:""};D.plan.push(p);save();syncNative();render();AMX.ref={k:"plan",id:p.id};return {h:t("amAddOk"),c:amShiftC(p),b:[{l:t("amB_sched"),f:()=>amSched(st),k:1}]}},
+  b2:{l:t("amB_edit"),f:()=>{planForm();setTimeout(()=>{const a=$("#lD"),b=$("#lS"),c=$("#lE");if(a)a.value=ymd(new Date(st));if(b)b.value=hm(st);if(c)c.value=hm(en)},30)}}}}
+function amPlanDelP(e,n){if(amAny(n,"كل|جميع|all|כל")&&(e.per||amSpan(n,1))){const [f,to]=e.per?amRange(e.per):amSpan(n,1).map(x=>ymd(new Date(x))),P=(D.plan||[]).filter(p=>{const k=ymd(new Date(p.start));return k>=f&&k<=to});
+  if(!P.length)return {h:t("amWeekNone").replace("{p}",e.per?amPL(e.per):"")};return {conf:1,danger:1,l:t("ag_pclrL").replace("{n}",P.length),h:t("ag_pclrQ").replace("{n}",P.length),run:async()=>{const ids=new Set(P.map(p=>p.id));D.plan=D.plan.filter(p=>!ids.has(p.id));save();syncNative();render();return {h:t("ag_pdeleted").replace("{n}",P.length)}}}}
+ const L2=amFindPlan(e,n);if(!L2)return e.day!=null?{h:t("amDayNone").replace("{p}",amDL(e.day))}:{ask:"day",h:t("ag_askWhich")};
+ if(L2.length>1){AMX.list={k:"plan",ids:L2.map(p=>p.id)};return amWhich(L2)}
+ const p=L2[0];return {conf:1,danger:1,l:t("ag_pdelL").replace("{d}",amDL(p.start)),h:t("ag_pdelQ").replace("{d}",amDL(p.start)).replace("{a}",`${hm(p.start)}–${hm(p.end)}`),run:async()=>{D.plan=D.plan.filter(x=>x.id!==p.id);save();syncNative();render();return {h:t("ag_pdeleted").replace("{n}",1)}}}}
+function amPlanEditP(e,n){const L2=amFindPlan(e,n);if(!L2)return {h:t("ag_noPlan")};if(L2.length>1){AMX.list={k:"plan",ids:L2.map(p=>p.id)};return amWhich(L2)}
+ const p=L2[0],ds=amWDs(n),move=/(?:ل|لل|الي|to|ל)\s*(?:يوم\s*)?(?:ال)?(?:احد|اثنين|ثلاثاء|اربعاء|خميس|جمعه|سبت|sunday|monday|tuesday|wednesday|thursday|friday|saturday|ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)/.test(n)&&ds.length>=2;
+ let s=p.start,en=p.end;if(move){const td=new Date().getDay();let k=(ds[1]-td+7)%7;const nd=amT0(k);s=at2(nd,Math.round((p.start-fD0(p.start))/6e4));en=s+(p.end-p.start)}
+ else{const v=amEditTimes(e,n,p.start,p.end,fD0(p.start));if(!v)return {ask:"at",h:t("ag_askEdit"),pre:{k:"plan",id:p.id}};[s,en]=v}
+ if(en<=s||en-s>20*3600e3)return {h:t("ag_badTimes")};
+ return {conf:1,l:t("ag_peditL").replace("{d}",amDL(p.start)),h:t("ag_editQ").replace("{d}",amDL(p.start)).replace("{a}",`${hm(p.start)}–${hm(p.end)}`).replace("{b}",`${amDL(s)} ${hm(s)}–${hm(en)}`),run:async()=>{p.start=s;p.end=en;save();syncNative();render();AMX.ref={k:"plan",id:p.id};return {h:t("ag_edited"),c:amShiftC(p)}}}}
+function amMoneyP(kind,e,n){const a=e.amt;if(!(a>0))return {ask:"amt",h:t("ag_askAmt"),kind};const day=e.day!=null&&e.day<=amT0(0)?e.day:amT0(0),d=ymd(new Date(day)),A=money(a);
+ if(kind==="paid"){const m=e.month||ym(new Date());return {conf:1,l:t("ag_paidL").replace("{v}",A),h:t("ag_paidQ").replace("{v}",A).replace("{m}",monthLabel(m)),run:async()=>{D.pays.push({id:uid(),a,m,d,n:"",w:wMain().id});save();render();const o=monthMoney(m);return {h:t("ag_paidOk"),c:amCard(t("amPayT")+" · "+monthLabel(m),money(o.left),t("amLeft"))}}}}
+ if(kind==="spend"||kind==="earn"){const inc=kind==="earn",cat=inc?amICat(n):(e.cat||"other"),lbl=inc?t("ti_"+cat):t("tc_"+cat);
+  return {conf:1,l:t(inc?"ag_earnL":"ag_spendAddL").replace("{v}",A).replace("{c}",lbl),h:t(inc?"ag_earnQ":"ag_spendQ").replace("{v}",A).replace("{c}",(inc?TXI[cat]:TXC[cat])+" "+lbl).replace("{d}",amDL(day)),
+   run:async()=>{const x={id:uid(),k:inc?"inc":"exp",a,d,n:"",w:wMain().id,cat};D.tx.push(x);save();render();AMX.ref={k:"tx",id:x.id};return {h:t("ag_txOk"),b:[{l:t("ag_openBank"),f:()=>amGo("bank")}]}}}}
+ const ty=amAny(n,"سلفه|سلفي|مقدمه|advance|מקדמה|מפרעה")?"adv":amAny(n,"خصم|خصموا|غرامه|deduct|deduction|deducted|fine|ניכוי|קנס")?"ded":amAny(n,"بونس|مكافاه|حوافز|بقشيش|tip|tips|bonus|בונוס|טיפ")?"bonus":"exp";
+ return {conf:1,l:t("ag_adjL").replace("{k}",t("ag_k_"+ty)).replace("{v}",A),h:t("ag_adjQ").replace("{k}",t("ag_ka_"+ty)).replace("{v}",A).replace("{d}",amDL(day)),run:async()=>{const x={id:uid(),t:ty,a,d,n:"",w:wMain().id};D.adj.push(x);audLog("add",null,null,{n:1,from:Date.now(),to:Date.now()});save();render();AMX.ref={k:"adj",id:x.id};return {h:t("ag_adjOk"),b:[{l:t("amB_money"),f:()=>amGo("money")}]}}}}
+function amStmtP(e,n){const per=e.per&&!["nweek","nmonth","today","yest"].includes(e.per)?e.per:"month",[f,to]=amRange(per),pt=amPL(per),xl=amAny(n,"اكسل|excel|xlsx|אקסל"),rq=amAny(n,"طلب دفع|payment request|בקשת תשלום");
+ return {now:1,leave:1,l:t(xl?"ag_xlsL":rq?"ag_reqL":"ag_pdfL").replace("{p}",pt),run:async()=>{stFrom=f;stTo=to;aminClose();go("statement");setTimeout(()=>{try{xl?exportXlsx():rq?payReqPDF():sharePDF()}catch(x){}},350);return {h:t("ag_pdfOk")}}}}
+function amFitLogP(e,n){if(!FIT||!FIT.on)return {h:t("ag_fitOff"),b:[{l:t("amB_fit"),f:()=>{aminClose();fitOpen()},p:1}]};const min=e.dur||FIT.len||45,act=amAny(n,"سباحه|سبحت|swim|שחייה|שחיתי")?"swim":amAny(n,"ركض|ركضت|جري|run|ran|ריצה|רצתי")?"run":amAny(n,"بالبيت|البيت|home|בבית")?"home":"gym";
+ const d=e.day!=null&&e.day<=amT0(0)?e.day:amT0(0),at=d===amT0(0)?Math.max(d,Date.now()-min*6e4):at2(d,18*60);
+ return {conf:1,l:t("ag_fitL").replace("{m}",min),h:t("ag_fitQ").replace("{m}",min).replace("{a}",t("fitA_"+act)).replace("{d}",amDL(d)),run:async()=>{fitAddLog({at,min,act,sess:null,int:2});return {h:t("fitLogged")}}}}
+function amSetP(k,e,n,raw){
+ if(k==="lang"){if(!e.lang)return {h:t("amF_lang")};if(e.lang===L)return {h:t("ag_already")};const to=e.lang;return {now:1,l:t("ag_langL"),run:async()=>{setLang(to);return {h:t("ag_langOk")}}}}
+ if(k==="theme"){const th=e.theme||(amOff(n)?"light":"dark");return {now:1,l:t("ag_themeL"),run:async()=>{setTheme(th);return {h:t("ag_themeOk_"+th)}}}}
+ if(k==="simple"){const on=!amOff(n);return {now:1,l:t("ag_simpleL"),run:async()=>{setSimple(on);return {h:t(on?"ag_simpleOn":"ag_simpleOff")}}}}
+ if(k==="rate"){const v=e.amt;if(!(v>0))return {ask:"amt",h:t("ag_askRate"),kind:"rate"};return {conf:1,l:t("ag_rateL").replace("{v}",money(v)),h:t("ag_rateQ").replace("{v}",money(v)),run:async()=>{if(!await requireAdmin())return {h:t("amCancelled")};D.s.rate=String(v);save();render();return {h:t("ag_rateOk").replace("{v}",money(v))}}}}
+ if(k==="goal"){const m=amN(raw).match(/(\d{2,3})/);if(!m)return {ask:"goal",h:t("ag_askGoal")};const g=+m[1];return {now:1,l:t("ag_goalSetL").replace("{g}",g),run:async()=>{if(!await requireAdmin())return {h:t("amCancelled")};D.r.goal=g;save();render();return amGoalA({})}}}
+ if(k==="remind"){if(amOff(n))return {now:1,l:t("ag_remOffL"),run:async()=>{if(!await requireAdmin())return {h:t("amCancelled")};D.s.remStart="";save();syncNative();render();return {h:t("ag_remOff")}}};
+  const a=e.at||(e.tm?{m:e.tm[0]}:null)||(()=>{const m=amStrip(n).match(/(?:^|\s)(\d{1,2})(?::(\d{2}))?(?=\s|$)/);return m&&+m[1]<=23?{m:+m[1]*60+(+m[2]||0)}:null})();if(!a)return {ask:"at",h:t("ag_askRem")};
+  const days=amWDs(n),tm=fHM(a.m);return {now:1,l:t("ag_remL").replace("{t}",tm),run:async()=>{if(!await requireAdmin())return {h:t("amCancelled")};D.s.remStart=tm;if(days.length)D.s.remDays=days;save();syncNative();render();return {h:t("ag_remOk").replace("{t}",tm).replace("{d}",(D.s.remDays||[]).map(i=>t("ds")[i]).join(" "))}}}}
+ if(k==="geo"){const on=!amOff(n);return {now:1,l:t("ag_geoL"),run:async()=>{if(!await requireAdmin())return {h:t("amCancelled")};D.s.geo=on;save();render();return {h:t(on?"ag_geoOn":"ag_geoOff")}}}}
+ if(k==="lock"){if(!D.s.pin)return {h:t("ag_noPin"),b:[{l:t("amOpenSet"),f:()=>amSet("sec")}]};return {now:1,leave:1,l:t("ag_lockL"),run:async()=>{aminClose();locked=true;render();return {h:"🔒"}}}}
+ if(k==="backup")return {now:1,l:t("ag_bkL"),run:async()=>{doBackup();return {h:t("ag_bkOk")}}};
+ if(k==="name"){const nm=(e.q||String(raw).replace(/^.*?(اسمي هو|اسمي|my name is|call me|השם שלי הוא|השם שלי)\s*/i,"")).trim().replace(/[.!؟?]+$/,"");if(!nm||nm.length<2||nm.length>40)return {ask:"name",h:t("ag_askName")};
+  return {conf:1,l:t("ag_nameL"),h:t("ag_nameQ").replace("{x}",esc(nm)),run:async()=>{if(!await requireAdmin())return {h:t("amCancelled")};D.s.name=nm;save();render();return {h:t("amHello").replace("{n}",esc(nm.split(" ")[0]))}}}}
+ return null}
+function amNavP(n){const v=amView(n);if(!v)return null;return {now:1,leave:1,l:t("ag_navL"),run:async()=>{if(v==="sched")return amSched(0),{h:"🗓"};amGo(v);return {h:"✓"}}}}
+function amSearchP(raw){const q=(amQuote(raw)||String(raw).replace(/^.*?(دور على|ابحث عن|فتش عن|search for|look for|find|חפש)\s*/i,"")).trim();if(!q)return {ask:"q",h:t("ag_askQ")};
+ return {now:1,leave:1,l:t("ag_searchL"),run:async()=>{srQ=q;amGo("search");return {h:"🔎"}}}}
+function amFaq(k){const sec={f_sig:"acc",f_plc:"plc"}[k],o={h:t("amF_"+k.slice(2))};
+ if(sec)o.b=[{l:t("amOpenSet"),f:()=>amSet(sec)}];else if(k==="f_nfc")o.b=[{l:"🪪 "+t("amOpen"),f:()=>amGo("idTab")}];return o}
+
+/* one step of a request → a plan */
+function amPlan(raw){const pl=amPlan0(raw);if(pl&&pl.ask)pl.rawStep=String(raw);return pl}
+function amRoute(raw){const n=amN(raw);if(!n)return {n,k:null,e:{},sc:{}};const pk0=amPick(n,amEnt(n,raw,0)),past=amAny(n,"اشتغلت|عملت|كنت|سجل اني|worked|was|עבדתי|הייתי"),
+ dir=past||["recAdd","recEdit","recDel","recs","hours","pay","fitLog","dayKind","stats","spend","earn","adj","paid","note"].includes(pk0.k)?-1:1,e=amEnt(n,raw,dir);e.raw=raw;const pk=amPick(n,e);return {n,k:pk.k,e,sc:pk.sc}}
+function amPlan0(raw){const R0=amRoute(raw),n=R0.n;if(!n)return null;const e=R0.e,pk={sc:R0.sc};let k=R0.k;
+ /* a short follow-up ("and last month?") asks the last question again for the new time */
+ const rest=n.replace(/الاسبوع|الشهر|الماضي|الجاي|اللي فات|السابق|هالاسبوع|هالشهر|اليوم|امبارح|مبارح|بكرا|السنه|week|month|last|next|this|today|yesterday|tomorrow|year|השבוע|החודש|שעבר|הבא|היום|אתמול|מחר|שבוע|חודש|و|and|ו|ب|في|in|on|ال|طيب|ok|כן|\?|؟/g," ").trim();
+ if(!k&&AMX.last&&["hours","pay","week","stats","spendQ","recs"].includes(AMX.last)&&(e.per||e.day!=null)&&(/^(و|and |ו|طيب|وكمان)/.test(n)||rest.split(" ").filter(x=>x.length>1).length===0))k=AMX.last;
+ if(!k)return null;AMX.lastK=k;
+ switch(k){
+  case "goal":return /\d{2,3}/.test(n)&&!amAny(n,"كم|قديش|how much|how far|כמה")?amSetP("goal",e,n,raw):amGoalA(e);
+  case "help":return amHelpA();case "greet":return {h:t("amHello").replace("{n}",amFirst()),sg:1};case "thanks":return {h:t("amThanks")};case "who":return {h:t("amWho"),sg:1};
+  case "nav":return amNavP(n);case "hours":AMX.last="hours";return amHoursA(e);case "stats":AMX.last="stats";return amStatsA(e);case "pay":AMX.last="pay";return amPayA(e);case "owed":return amOwedA();
+  case "next":if(e.day!=null||e.per==="nweek"){AMX.last="week";return amWeekA(e)}return amNextA();case "week":AMX.last="week";return amWeekA(e);case "recs":AMX.last="recs";return amRecsA(e);
+  case "roster":return {h:t("amRstL"),b:[{l:t("amB_rst"),f:()=>rstImport(),p:1,k:1}]};case "status":return amStatusA();
+  case "start":return amStartP(e);case "end":return amEndP(e);case "brk":return amBrkP(e,/خلص|انتهت|رجعت|end|over|back|סיום|נגמר|חזרתי/.test(n)?"end":e.dur?null:"start");
+  case "note":return amNoteP(e,raw);case "recAdd":return amRecAddP(e);case "dayKind":return amDayKindP(e,n);case "recEdit":return amRecEditP(e,n);case "planEdit":return amPlanEditP(e,n);
+  case "recDel":return amRecDelP(e,n);case "planDel":return amPlanDelP(e,n);case "refDel":return amRefDelP();case "planAdd":return amPlanAddP(e);
+  case "adj":return amMoneyP("adj",e,n);case "paid":return amMoneyP("paid",e,n);case "spend":return amMoneyP("spend",e,n);case "earn":return amMoneyP("earn",e,n);case "spendQ":AMX.last="spendQ";return amSpendQA(e);
+  case "stmt":return amStmtP(e,n);case "schedImg":return {now:1,leave:1,l:t("scShare"),run:async()=>{amSched(0);setTimeout(()=>schPNG(),400);return {h:"🖼"}}};case "rights":return amRightsA();
+  case "fit":return amFitA();case "fitLog":return amFitLogP(e,n);case "search":return amSearchP(raw);
+  case "sup":return {h:t("amF_sup"),b:[{l:t("amB_wa"),f:()=>{try{supportWA()}catch(x){}},k:1}]};
+  case "lang":case "theme":case "simple":case "rate":case "remind":case "geo":case "lock":case "backup":case "name":return amSetP(k,e,n,raw);
+  default:return k.startsWith("f_")?amFaq(k):null}}
+function amRefDelP(){const r=AMX.ref;if(!r)return {h:t("ag_askWhich")};
+ if(r.k==="tx"){const x=(D.tx||[]).find(y=>y.id===r.id);if(!x)return {h:t("ag_askWhich")};return {conf:1,danger:1,l:t("ag_delTxL"),h:t("ag_delTxQ").replace("{v}",money(x.a)),run:async()=>{softDel("tx",x.id,true);return {h:t("ag_deleted")}}}}
+ if(r.k==="adj"){const x=D.adj.find(y=>y.id===r.id);if(!x)return {h:t("ag_askWhich")};return {conf:1,danger:1,l:t("ag_delTxL"),h:t("ag_delTxQ").replace("{v}",money(x.a)),run:async()=>{D.adj=D.adj.filter(y=>y.id!==x.id);save();render();return {h:t("ag_deleted")}}}}
+ return {h:t("ag_askWhich")}}
+
+/* split a request into steps: "ابدأ الوردية وذكرني الساعة 5", "add a shift tomorrow and open my schedule" */
+function amSplit(raw){const s=String(raw).replace(/[\u064B-\u065F\u0670\u0640\u0591-\u05C7]/g,"").replace(/[أإآ]/g,"ا").replace(/\s+(?:و?بعدين|وبعدها|ثم|وكمان|and then|then|ואז|ואחר כך)\s+/gi," ¦ ").replace(/[؛;]/g," ¦ ")
+ .replace(/\s+و(?=(?:ابد|ابلش|بلش|سكر|انهي|ضيف|اضيف|اضف|سجل|حط|افتح|غير|شغل|طفي|ذكرني|امسح|احذف|الغي|ابعت|خلي|وريني|ورجيني|اعمل|صرفت|قبضت|دفعت)[\u0600-\u06FF]*)/g," ¦ ")
+ .replace(/\s+and\s+(?=(?:start|end|add|open|show|set|turn|remind|delete|cancel|send|log|make|change)\b)/gi," ¦ ").replace(/\s+ו(?=(?:תוסיף|תפתח|תתחיל|תסיים|תמחק|תבטל|תשלח|תזכיר|תשנה|תרשום|הוסף|פתח)[\u0590-\u05FF]*)/g," ¦ ");
+ return s.split("¦").map(x=>x.trim()).filter(Boolean).slice(0,4)}
+
+/* ---- running ---- */
+function amSnap(){return {D:JSON.stringify(D),F:FIT?JSON.stringify(FIT):null,L:L}}
+function amRestore(S){try{D=JSON.parse(S.D);norm();if(S.F){FIT=JSON.parse(S.F);fitNorm();fitSave()}save();syncNative();if(D.s.lang!==L){L=D.s.lang;document.documentElement.lang=L;document.documentElement.dir=L==="en"?"ltr":"rtl"}applyTheme();render();return true}catch(e){console.error(e);return false}}
+function amUndoA(){if(!AMX.undo)return {h:t("ag_noUndo")};const S=AMX.undo;AMX.undo=null;amRestore(S);return {h:t("ag_undone")}}
+async function amRunSteps(plans){const S=amSnap(),out=[],steps=plans.map(p=>({l:p.l||"…",st:""}));let changed=false,leave=false;
+ for(let i=0;i<plans.length;i++){const p=plans[i];steps[i].st="on";let r;try{r=await p.run()}catch(e){console.error(e);r={h:"⚠ "+t("ag_fail")}}
+  steps[i].st=r&&r.h===t("amCancelled")?"no":"ok";if(steps[i].st==="ok")changed=true;out.push(r);if(p.leave)leave=true}
+ if(changed&&JSON.stringify(D)!==S.D||(FIT&&S.F!==JSON.stringify(FIT)))AMX.undo=S;
+ const undoB=AMX.undo===S?[{l:"↩ "+t("ag_undo"),f:()=>amSay(amUndoA())}]:[];
+ if(plans.length===1){const r=out[0]||{h:"✓"};return Object.assign({},r,{b:(r.b||[]).concat(undoB)})}
+ return {h:t("ag_doneN").replace("{n}",steps.filter(s=>s.st==="ok").length),c:amStepC(steps)+out.filter(r=>r&&r.c).map(r=>r.c).join(""),b:undoB.concat(...out.map(r=>r&&r.b||[]))}}
+/* buttons from a confirmation, and "yes" / "no" typed by hand */
+async function amConfirm(){const P=AMX.pend;if(!P||P.type!=="conf")return {h:t("ag_nothing")};AMX.pend=null;if(P.mi!=null&&AMH[P.mi])AMH[P.mi].used=1;return await amRunSteps(P.plans)}
+async function amDo(p){if(!p)return;if(!p.conf&&!p.now)return amSay(p);if(p.conf){amAsk([p]);return}const r=await amRunSteps([p]);if(!p.leave)amSay(r)}
+function amAsk(plans){const one=plans.length===1?plans[0]:null,h=one?one.h:t("ag_planN").replace("{n}",plans.length);const c=(one?one.c||"":amStepC(plans.map(p=>({l:p.l||"…"}))));
+ const b=[{l:one&&one.danger?"🗑 "+t("ag_yesDel"):one?t("amB_yes"):t("ag_doAll"),f:()=>amYesBtn(),p:1}].concat(one&&one.b2?[one.b2]:[]).concat([{l:t("amB_no"),f:()=>{AMX.pend=null;amSay({h:t("amCancelled")})}}]);
+ AMH.push({r:"a",h,c,b,danger:one&&one.danger});AMX.pend={type:"conf",plans,mi:AMH.length-1};amDraw();amChips()}
+async function amYesBtn(){const r=await amConfirm();amSay(r)}
+/* fill a missing detail the last step asked for */
+function amFill(raw){const P=AMX.pend;if(!P||P.type!=="slot")return null;const n=amN(raw),e=amEnt(n,raw,P.dir||1),pk=amPick(n,e);
+ if(pk.k&&pk.sc[pk.k]>=4&&pk.k!==P.k)return null;let txt=P.raw;
+ if(P.need==="amt"){const a=amAmt(n);if(!(a>0))return null;txt=P.raw+" "+a+" ₪"}
+ else if(P.need==="day"){if(e.day==null)return null;txt=P.raw+" "+raw}else if(P.need==="ord"){if(amOrd(n)==null)return null;txt=P.raw+" "+raw}else if(P.need==="tm"){if(!e.tm)return null;txt=P.raw+" "+raw}
+ else if(P.need==="at"){if(!e.at&&!e.tm&&!/\d/.test(n))return null;txt=P.raw+" "+(e.at||e.tm?raw:"الساعه "+raw)}
+ else if(["note","name","q"].includes(P.need))txt=P.raw+": "+raw;else if(P.need==="goal"){if(!/\d/.test(n))return null;txt=P.raw+" "+raw}else return null;
+ AMX.pend=null;return amPlan(txt)}
+async function amAnswer(raw){const n=amN(raw);
+ if(AMX.pend&&AMX.pend.type==="conf"){if(amYes(n))return [await amConfirm()];const mi=AMX.pend.mi;if(AMH[mi])AMH[mi].used=1;AMX.pend=null;if(amNo(n))return [{h:t("amCancelled")}]}
+ if(amAny(n,"تراجع|رجعها|رجع زي ما كان|undo|revert|בטל את זה|תחזיר|ביטול פעולה")&&n.split(" ").length<=5)return [amUndoA()];
+ if(AMX.undo&&/^(ביטול|בטל|תבטל|תבטלי|cancel|cancel that|undo that|الغاء|الغي|ارجع|رجع)$/.test(n.trim()))return [amUndoA()];
+ if(AMX.pend&&AMX.pend.type==="slot"){const p=amFill(raw);if(p)return amOut([p]);AMX.pend=null}
+ const parts=amSplit(raw),plans=parts.map(amPlan).filter(Boolean);
+ if(!plans.length){const dom=/ورديه|شيفت|دوام|شغل|ساع|معاش|جدول|يومي|shift|hour|work|pay|yomi|משמרת|שעות|עבודה|שכר|יומי/.test(n);return [{h:t(dom?"amDunno":"amOff"),sg:1,b:[{l:"💡 "+t("ag_whatCan"),f:()=>amSay(amHelpA())}]}]}
+ return amOut(plans)}
+async function amOut(plans){const out=[],act=[];
+ for(const p of plans){if(p.ask){AMX.pend={type:"slot",need:p.ask,raw:p.rawStep||AMX.curRaw||"",k:AMX.lastK,dir:-1};out.push({h:p.h,c:p.c,b:p.b});break}if(p.conf||p.now)act.push(p);else out.push(p)}
+ if(act.length){const conf=act.some(p=>p.conf);if(!conf){const r=await amRunSteps(act);if(!act.every(p=>p.leave))out.push(r)}else amPendAsk=act}
+ return out}
+var amPendAsk=null;
 function amSet(id){aminClose();if(typeof sxOpen==="undefined"||sxOpen==null)sxOpen=new Set(["acc"]);sxOpen.add(id);go("settings");setTimeout(()=>{const e=document.querySelector(`[data-sx="${id}"]`);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},120)}
 function amGo(v){aminClose();go(v)}
 function amSched(ms){aminClose();schOff=ms?schWeekOf(ms):0;go("sched")}
-function amSugs(){const a=active();if(a){const br=(a.breaks||[]).some(x=>!x[1]);return [br?"amQ9":"amQ8","amQ7","amQ10","amQ1","amQ2"]}return ["amQ2","amQ1","amQ3","amQ4","amQ5","amQ6"]}
-function amAnswer(txt){const n=amN(txt),sc=amScore(n),keys=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]),top=keys[0],per=amPer(n),day=amDate(n);
- if(!top||sc[top]<2){const dom=/ورديه|شيفت|دوام|شغل|ساع|معاش|جدول|يومي|shift|hour|work|pay|yomi|משמרת|שעות|עבודה|שכר|יומי/.test(n);return [{h:t(dom?"amDunno":"amOff"),sg:1}]}
- const one=k=>{switch(k){
-  case "greet":return {h:t("amHello").replace("{n}",amFirst()),sg:1};case "thanks":return {h:t("amThanks")};case "who":return {h:t("amWho"),sg:1};
-  case "hours":return amHoursA(per&&per!=="nweek"?per:"week");case "pay":return amPayA(per&&per!=="nweek"?per:"month");case "next":return day!=null?amWeekA(day):per==="nweek"?amWeekA(null,"nweek"):amNextA();
-  case "week":return amWeekA(day,per);case "roster":return {h:t("amRstL"),b:[{l:t("amB_rst"),f:()=>rstImport(),p:1,k:1}]};
-  case "status":return amStatusA();case "start":return amStartA();case "end":return amEndA();case "brk":return amBrkA(n);case "add":return amAddA(n);
-  case "stmt":return {h:t("amStL"),b:[{l:t("amB_st"),f:()=>amGo("statement"),p:1}]};case "rights":return amRightsA();case "fit":return {h:t("amFitL"),b:[{l:t("amB_fit"),f:()=>{aminClose();fitOpen()},p:1}]};
-  default:return k.startsWith("f_")?amFaq(k):{h:t("amDunno"),sg:1}}};
- /* "start" asked as a question about the future is the next shift; time words with "add" stay add */
- let k1=top;if(k1==="start"&&(sc.next||0)>=2)k1="next";if(k1==="end"&&sc.brk)k1="brk";
- const out=[one(k1)],k2=keys.find(k=>k!==k1&&k!==top&&sc[k]>=3&&["hours","pay","next","week","status"].includes(k)&&["hours","pay","next","week","status"].includes(k1));if(k2)out.push(one(k2));return out}
+function amSugs(){const a=active();if(a){const br=(a.breaks||[]).some(x=>!x[1]);return [br?"amQ9":"amQ8","amQ7","amQ10","amQ1","ag_x10","ag_whatCanC"]}return ["amQ2","amQ1","amQ3","ag_x13","amQ4","ag_x7","ag_whatCanC"]}
+/* opening the chat: a hello, then what needs attention now */
+function amWelcome(){AMH.push({r:"a",h:t("amHi").replace("{n}",amFirst()).replace(/\s+/g," "),s:t("amPriv"),b:[{l:"💡 "+t("ag_whatCan"),f:()=>amSay(amHelpA()),k:1}]});const ins=amInsights();if(ins)AMH.push(Object.assign({r:"a"},ins))}
+function amInsights(){const a=active(),now=Date.now(),L2=[],b=[];
+ if(a&&now-a.start>12*3600e3){L2.push(t("ag_inLong").replace("{h}",fH(dur(a))));b.push({l:t("ag_fixEnd"),f:()=>amSend(t("ag_endEx"))})}
+ const p=planNext()[0];if(p&&!a&&p.start>now&&p.start-now<3*3600e3)L2.push(t("ag_inSoon").replace("{x}",amDur(p.start-now)).replace("{t}",hm(p.start)));
+ let ow=0;try{ow=owedTotal()}catch(e){}if(ow>0.5){L2.push(t("ag_inOwed").replace("{v}",money(ow)));b.push({l:t("amB_money"),f:()=>amGo("money"),k:1})}
+ const g=+(D.r&&D.r.goal)||0;if(g){const [f,to]=amRange("month"),c=calc(recsBetween(f,to),D.r,D.s.rate),left=Math.max(0,g*60-c.tot);if(left)L2.push(t("ag_inGoal").replace("{h}",fH(left)).replace("{g}",g))}
+ const bk=+D.s.lastBk||0;if(D.recs.length>10&&now-bk>30*864e5){L2.push(t("ag_inBk"));b.push({l:t("ag_bkL"),f:()=>amDo(amSetP("backup",{},"",""))})}
+ if(!L2.length)return null;return {h:L2.slice(0,3).map(x=>"• "+x).join("<br>"),b:b.slice(0,2)}}
 
 /* ---------- Amin: the chat ---------- */
 const AM_ORB=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="s1" d="M12 3.2c.55 4.4 2.85 6.7 7.25 7.25-4.4.55-6.7 2.85-7.25 7.25-.55-4.4-2.85-6.7-7.25-7.25 4.4-.55 6.7-2.85 7.25-7.25z"/><path class="s2" d="M18.6 15.4c.22 1.65 1.08 2.5 2.73 2.73-1.65.22-2.51 1.08-2.73 2.73-.22-1.65-1.08-2.51-2.73-2.73 1.65-.23 2.51-1.08 2.73-2.73z"/></svg>`;
@@ -5765,22 +6119,24 @@ function aminOpen(){if(document.querySelector(".amx:not([data-gone])"))return;co
  <form class="ami" onsubmit="amSend();return false"><button type="button" class="amcam" onclick="amRst()" aria-label="${t("rstT")}">${IC("cam")}</button><input id="amI" placeholder="${t("amPh")}" autocomplete="off" enterkeyhint="send" dir="auto"><button class="amgo" aria-label="send">${L==="en"?"➤":"➤"}</button></form>`;
  document.body.appendChild(el);ovPush("amin");requestAnimationFrame(()=>el.classList.add("in"));
  if(!D.s.amSeen){D.s.amSeen=1;save();aminBtn()}
- if(!AMH.length)AMH.push({r:"a",h:t("amHi").replace("{n}",amFirst()).replace(/\s+/g," "),s:t("amPriv")});
+ if(!AMH.length)amWelcome();
  amDraw();amChips();vib(15)}
 function aminClose(fromPop){const el=document.querySelector(".amx:not([data-gone])");if(!el)return;el.dataset.gone=1;el.classList.remove("in");setTimeout(()=>el.remove(),280);if(!fromPop)ovBack(1)}
-function amReset(){AMH=[];AMH.push({r:"a",h:t("amHello").replace("{n}",amFirst())});amDraw();amChips();vib(10)}
+function amReset(){AMH=[];AMX.pend=null;AMX.ref=null;AMX.list=null;AMX.last=null;amWelcome();amDraw();amChips();vib(10)}
 function amMsgH(m,i){if(m.r==="u")return `<div class="amm u" dir="auto">${esc(m.h)}</div>`;
- return `<div class="amm a" style="--d:${i}">${m.h?`<p>${m.h}</p>`:""}${m.c||""}${m.s?`<small class="amnote">${m.s}</small>`:""}${m.b&&m.b.length&&!m.used?`<div class="amacts">${m.b.map((b,j)=>`<button class="btn sm ${b.p?"":"sec"}" onclick="amBtn(${i},${j})">${b.l}</button>`).join("")}</div>`:""}</div>`}
+ return `<div class="amm a ${m.danger&&!m.used?"dg":""}" style="--d:${i}">${m.h?`<p>${amBd(m.h)}</p>`:""}${m.c||""}${m.s?`<small class="amnote">${m.s}</small>`:""}${m.b&&m.b.length&&!m.used?`<div class="amacts">${m.b.map((b,j)=>`<button class="btn sm ${b.p?(m.danger?"red":""):"sec"}" onclick="amBtn(${i},${j})">${amBd(b.l)}</button>`).join("")}</div>`:""}</div>`}
 function amDraw(){const el=$("#amL");if(!el)return;el.innerHTML=AMH.map(amMsgH).join("")+(AMB?`<div class="amm a typ"><i></i><i></i><i></i></div>`:"");requestAnimationFrame(()=>{el.scrollTop=el.scrollHeight})}
 function amChips(){const el=$("#amS");if(!el)return;el.innerHTML=amSugs().map(k=>`<button class="chip" onclick="amChip('${k}')">${t(k)}</button>`).join("")}
-function amChip(k){if(k==="amQ3")return amRst();amSend(t(k))}
+function amChip(k){if(k==="amQ3")return amRst();amSend(t(k).replace(/^💡\s*/,""))}
 function amRst(){AMH.push({r:"u",h:t("amQ3").replace(/^📷\s*/,"")});AMH.push({r:"a",h:t("amRstL"),b:[{l:t("amB_rst"),f:()=>rstImport(),p:1,k:1}]});amDraw();rstImport()}
 function amBtn(i,j){const m=AMH[i];if(!m||!m.b||!m.b[j])return;const b=m.b[j];if(!b.k){m.used=1;amDraw()}vib(10);try{b.f()}catch(e){console.error(e)}}
 function amSay(a){AMH.push(Object.assign({r:"a"},a));if(AMH.length>80)AMH.splice(0,AMH.length-80);amDraw();amChips()}
 function amSend(txt){const inp=$("#amI");txt=txt!=null?txt:(inp?inp.value:"");txt=String(txt).trim();if(!txt||AMB)return;if(inp&&txt===inp.value.trim())inp.value="";
- AMH.push({r:"u",h:txt});AMB=1;amDraw();let A;try{A=amAnswer(txt)}catch(e){console.error(e);A=[{h:t("amDunno"),sg:1}]}
- const wait=Math.min(1100,380+A.reduce((s,a)=>s+String(a.h||"").length,0)*6);
- setTimeout(()=>{AMB=0;A.forEach(a=>{if(a.sg)a.c=(a.c||"")+`<div class="amsg">${["amQ2","amQ1","amQ4","amQ5"].map(k=>`<button class="chip" onclick="amChip('${k}')">${t(k)}</button>`).join("")}</div>`;AMH.push(Object.assign({r:"a"},a))});if(AMH.length>80)AMH.splice(0,AMH.length-80);amDraw();amChips()},wait)}
+ AMH.push({r:"u",h:txt});AMB=1;amDraw();AMX.curRaw=txt;const t0=Date.now();
+ Promise.resolve().then(()=>amAnswer(txt)).catch(e=>{console.error(e);return [{h:t("amDunno"),sg:1}]}).then(A=>{A=A||[];
+  const wait=Math.max(0,Math.min(900,320+A.reduce((s,a)=>s+String(a.h||"").length,0)*5)-(Date.now()-t0));
+  setTimeout(()=>{AMB=0;A.forEach(a=>{if(a.sg)a.c=(a.c||"")+`<div class="amsg">${["amQ2","amQ1","amQ4","ag_x13"].map(k=>`<button class="chip" onclick="amChip('${k}')">${t(k)}</button>`).join("")}</div>`;AMH.push(Object.assign({r:"a"},a))});
+   if(AMH.length>80)AMH.splice(0,AMH.length-80);if(amPendAsk){const P=amPendAsk;amPendAsk=null;amAsk(P)}else{amDraw();amChips()}},wait)})}
 
 /* ================== BOOT ================== */
 (async()=>{const h=location.hash;
