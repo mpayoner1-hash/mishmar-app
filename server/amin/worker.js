@@ -8,7 +8,11 @@ const APP_TAG = "yomi-amin-v1";
 const LIC_PUB = { kty: "EC", crv: "P-256", x: "02ELDUKnbL46MKxbDr5KY9Sh4d9S8JvvUjTW1EpfyBY", y: "M3g9Ik_qTP5mbaGJlTFIqUuk_KKGFd1VdFCcZ2jN_34" };
 // Smart messages a day: the app counts them (free and trial); this is the server's own ceiling per phone without a code.
 const FREE_PER_DAY = 5, TRIAL_PER_DAY = 20, NO_CODE_CEILING = 25, SUB_CEILING = 300;
-const ORIGINS = ["https://appassets.androidplatform.net", "https://mpayoner1-hash.github.io", "http://127.0.0.1:8765", "http://localhost:8765"];
+const ORIGINS = ["https://appassets.androidplatform.net", "https://mpayoner1-hash.github.io"];
+// local test pages are allowed only when the ALLOW_LOCAL variable is set to 1 (never needed in production)
+const LOCAL_ORIGINS = ["http://127.0.0.1:8765", "http://localhost:8765"];
+// a phone without a code: at most this many messages a day from one internet address, whatever it calls itself
+const NO_CODE_IP_CEILING = 60;
 
 const SYSTEM = `You are Amin (أمين · אמין), the assistant built into Yomi (يومي · יומי), a work-hours app for shift workers in Israel, many of them security guards. Nashash Global made you.
 
@@ -58,6 +62,10 @@ const TOOLS = [
   { name: "fitness_setting", description: "Change Yomi Fit: sessions_per_week 1-6, minutes 20-120, preferred_time am|pm|eve|any, goal muscle|fit|swim, level beginner|intermediate|advanced, activities (gym, swim, run, home; comma separated), reminders on|off.", input_schema: obj({ setting: { type: "string", enum: ["sessions_per_week", "minutes", "preferred_time", "goal", "level", "activities", "reminders"] }, value: { type: "string" } }, ["setting", "value"]) },
 ];
 TOOLS[TOOLS.length - 1].cache_control = { type: "ephemeral" };
+const TOOL_NAMES = new Set(TOOLS.map(t => t.name));
+// a ceiling on calls to Claude per server instance per day, in case every other limit is dodged (DAY_BUDGET overrides it)
+let DAY_N = 0, DAY_K = "";
+function budget(env) { const k = new Date().toISOString().slice(0, 10); if (k !== DAY_K) { DAY_K = k; DAY_N = 0; } if (DAY_N >= (+env.DAY_BUDGET || 4000)) return false; DAY_N++; return true; }
 
 // best effort limits per server instance: bursts and a daily ceiling per address and per phone
 const HITS = new Map();
@@ -75,7 +83,7 @@ function allow(key, perMin, perDay) {
 function cleanBlock(b) {
   if (!b || typeof b !== "object") return null;
   if (b.type === "text" && typeof b.text === "string") return { type: "text", text: b.text.slice(0, 8000) };
-  if (b.type === "tool_use" && typeof b.id === "string" && typeof b.name === "string") return { type: "tool_use", id: b.id, name: b.name, input: b.input && typeof b.input === "object" ? b.input : {} };
+  if (b.type === "tool_use" && typeof b.id === "string" && typeof b.name === "string" && TOOL_NAMES.has(b.name)) return { type: "tool_use", id: b.id, name: b.name, input: b.input && typeof b.input === "object" ? b.input : {} };
   if (b.type === "tool_result" && typeof b.tool_use_id === "string") {
     const out = { type: "tool_result", tool_use_id: b.tool_use_id, content: String(b.content == null ? "" : b.content).slice(0, 8000) };
     if (b.is_error) out.is_error = true;
@@ -141,7 +149,7 @@ function reply(body, status, origin) {
 
 export default {
   async fetch(req, env) {
-    const o = req.headers.get("origin") || "", origin = ORIGINS.includes(o) ? o : "";
+    const o = req.headers.get("origin") || "", origin = ORIGINS.includes(o) || (env.ALLOW_LOCAL === "1" && LOCAL_ORIGINS.includes(o)) ? o : "";
     if (req.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: origin ? { "access-control-allow-origin": origin, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type, x-yomi", "access-control-max-age": "86400", "vary": "origin" } : {} });
     }
@@ -158,7 +166,8 @@ export default {
     if (!messages) return reply({ error: "bad" }, 400, origin);
     const sub = await codeOk(body.lic), cd = /^\d{4}-\d\d-\d\d$/.test(body.day || "") && body.day >= dayUTC(-1) && body.day <= dayUTC(1) ? body.day : dayUTC(0);
     const isTurn = messages[messages.length - 1].content.some(b => b.type === "text");
-    if (isTurn && !(sub ? turn("lic:" + String(body.lic).slice(-24), cd, SUB_CEILING) : turn("dev:" + (dev || ip), cd, NO_CODE_CEILING))) return reply({ error: sub ? "busy" : "quota", tier: sub ? "sub" : "free", free: FREE_PER_DAY, trial: TRIAL_PER_DAY }, 429, origin);
+    if (isTurn && !(sub ? turn("lic:" + String(body.lic).slice(-24), cd, SUB_CEILING) : (turn("dev:" + (dev || ip), cd, NO_CODE_CEILING) && turn("ipt:" + ip, cd, NO_CODE_IP_CEILING)))) return reply({ error: sub ? "busy" : "quota", tier: sub ? "sub" : "free", free: FREE_PER_DAY, trial: TRIAL_PER_DAY }, 429, origin);
+    if (!budget(env)) return reply({ error: "busy" }, 429, origin);
     const lang = ["ar", "he", "en"].includes(body.lang) ? body.lang : "ar";
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",

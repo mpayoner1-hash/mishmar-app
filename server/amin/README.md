@@ -33,3 +33,10 @@ To use a stronger model, add to `wrangler.toml`:
 [vars]
 MODEL = "claude-sonnet-5-5"
 ```
+
+## Safety
+
+- **Set a monthly spend limit** in the Anthropic Console (Settings → Limits) before you add the key. It is the one limit nobody can get around, whatever happens to the server.
+- The server refuses tools it does not know, caps each internet address at 60 messages a day without a subscription code, and stops calling Claude after 4,000 calls a day per server instance (change it with a `DAY_BUDGET` variable).
+- Local test pages (`127.0.0.1:8765`) are refused unless you set `ALLOW_LOCAL=1`; never set it in production.
+- The app only talks to `*.workers.dev` for Amin. If you move the server to your own domain, add that domain to the app's Content-Security-Policy (`connect-src`) in `index.html`.

@@ -28,6 +28,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 
 public class MainActivity extends Activity {
+    private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String HOME = "https://appassets.androidplatform.net/assets/www/index.html";
     private static final int REQ_LOC = 1, REQ_FILE = 2, REQ_NOTIF = 3, REQ_CAM = 4;
     private PermissionRequest pendingCam;
@@ -107,6 +108,11 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setGeolocationEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
+        // v89: the app is served from https://appassets.androidplatform.net only; it never needs file:// pages
+        s.setAllowFileAccess(false);
+        s.setAllowFileAccessFromFileURLs(false);
+        s.setAllowUniversalAccessFromFileURLs(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
 
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
@@ -121,8 +127,18 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
-                if ("appassets.androidplatform.net".equals(u.getHost())) return false;
-                try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
+                if ("https".equals(u.getScheme()) && APP_HOST.equals(u.getHost())) return false;
+                // v89: only ordinary kinds of link leave the app (web, phone, mail, SMS, maps, WhatsApp, store);
+                // anything else (intent:, file:, content:, javascript: …) is ignored
+                String sc = u.getScheme() == null ? "" : u.getScheme().toLowerCase(java.util.Locale.ROOT);
+                if (java.util.Arrays.asList("http", "https", "tel", "mailto", "sms", "smsto", "geo", "whatsapp", "market", "waze").contains(sc)) {
+                    try {
+                        Intent i = new Intent(Intent.ACTION_VIEW, u);
+                        i.setComponent(null);
+                        i.setSelector(null);
+                        startActivity(i);
+                    } catch (Exception ignored) { }
+                }
                 return true; // maps / external links open outside the app
             }
         });
@@ -130,6 +146,8 @@ public class MainActivity extends Activity {
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
+                // v89: location only for the app's own pages
+                if (origin == null || !APP_HOST.equals(Uri.parse(origin).getHost())) { cb.invoke(origin, false, false); return; }
                 if (hasLocation()) {
                     cb.invoke(origin, true, false);
                 } else {
@@ -143,6 +161,8 @@ public class MainActivity extends Activity {
             @Override
             public void onPermissionRequest(final PermissionRequest req) {
                 runOnUiThread(() -> {
+                    // v89: the camera only for the app's own pages
+                    if (req.getOrigin() == null || !APP_HOST.equals(req.getOrigin().getHost())) { req.deny(); return; }
                     boolean cam = false;
                     for (String r : req.getResources()) if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) cam = true;
                     if (!cam) { req.deny(); return; }
