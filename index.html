@@ -3140,7 +3140,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="85";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="86";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -4587,7 +4587,7 @@ ${D.places.length?D.places.map(p=>`<div class="plc"><div class="m"><b>${esc(p.na
  sx("rem","🔔",t("reminders"),`${window.AndroidApp?"":`<div class="banner">${t("remOnlyApp")}</div>`}
  <div class="g2"><div class="f"><label>${t("remStart")}</label><input id="mS" type="time" value="${esc(D.s.remStart)}"></div><div class="f"><label>${t("remEnd")}</label><input id="mE" type="number" min="0" step="0.5" inputmode="decimal" value="${D.s.remEnd}"></div></div>
  <label>${t("remDays")}</label><div class="dchips" id="mD">${t("ds").map((d,i)=>`<button class="chip ${(D.s.remDays||[]).includes(i)?"on":""}" data-d="${i}" onclick="this.classList.toggle('on')">${d}</button>`).join("")}</div>`)+
- sx("fit","💪",t("fitT"),fitSetBox(),t("fitSub"))+
+ (AI_URL?sx("ai","✨",t("ai_set"),`<label class="sw"><input type="checkbox" id="sAI" ${D.s.ai==="on"?"checked":""} onchange="D.s.ai=this.checked?'on':'off';save()"> ${t("ai_setL")}</label><div class="hint" style="margin:0 0 10px">${t("ai_askS")} ${aiFreeTxt()}</div>`,t("ai_setS")):"")+sx("fit","💪",t("fitT"),fitSetBox(),t("fitSub"))+
  sx("sec","🔐",t("sxSec"),` <label class="sw"><input type="checkbox" id="sG" ${D.s.geo?"checked":""}> ${t("geo")}</label><div class="hint" style="margin:0 0 10px">${t("geoHint")}</div>
  <label class="sw"><input type="checkbox" id="sAG" ${D.s.autoGeo?"checked":""}> 📍 ${t("agL")}</label><div class="hint" style="margin:0 0 10px">${t("agHint")}${D.places.length?"":" <b>"+t("agNoPlaces")+"</b>"}</div>
  <div class="f"><label>${t("pin")}</label><input id="sP" type="password" inputmode="numeric" maxlength="4" value="${esc(D.s.pin)}"></div>
@@ -5835,7 +5835,16 @@ var AMI={
  stmt:[[3,"كشف|تقرير|pdf|اكسل|excel|xlsx|طلب دفع|statement|report|payment request|דוח|אקסל|בקשת תשלום"]],
  schedImg:[[5,"صوره لجدولي|صوره للجدول|شارك جدولي|ابعت جدولي|share my schedule|schedule image|שתף את הסידור|תמונה של הסידור"]],
  rights:[[3,"حقوق|ايام الاجازه|رصيد|هبراه|rights|vacation days|balance|recovery pay|זכויות|ימי חופשה|יתרה|הבראה"]],
- fit:[[3,"رياضه|تمرين|تمرنت|اتمرنت|نادي|جيم|كمال اجسام|سباحه|سبحت|ركض|ركضت|يومي فت|workout|exercise|trained|gym|swim|run|ran|fit|אימון|התאמנתי|כושר|שחייה|ריצה"]],
+ fit:[[3,"رياضه|تمرين|تمارين|تمرنت|اتمرنت|نادي|جيم|كمال اجسام|سباحه|سبحت|ركض|ركضت|يومي فت|workout|workouts|exercise|trained|gym|swim|run|ran|fit|אימון|אימונים|התאמנתי|כושר|שחייה|ריצה"]],
+ fitToday:[[5,"تمرين اليوم|تمريني اليوم|شو تمريني|شو التمرين|شو بتمرن|شو اتمرن|ايش اتمرن|شو لازم اتمرن|today's workout|todays workout|workout today|what's my workout|whats my workout|what should i train|האימון של היום|האימון היום|מה האימון|איזה אימון"]],
+ fitWeek:[[5,"خطه الرياضه|خطه التمارين|خطه التمرين|جدول التمارين|جدول الرياضه|تمارين هالاسبوع|تماريني هالاسبوع|تمارين الاسبوع|تمارين الاسبوع الجاي|workout plan|training plan|workouts this week|workouts next week|תוכנית אימונים|תוכנית האימונים|האימונים השבוע|לוח אימונים"]],
+ fitStats:[[5,"كم تمرنت|قديش تمرنت|كم مره تمرنت|كم دقيقه رياضه|كم تمرين عملت|قديش رياضه|how much did i train|how many workouts|how much did i work out|how much have i trained|כמה התאמנתי|כמה אימונים"]],
+ fitSkip:[[6,"اجل التمرين|اجل تمرين|اجلي التمرين|تخطى التمرين|تخطي التمرين|بلاش تمرين|مش رح اتمرن|ما بدي اتمرن|ما رح اتمرن|الغي تمرين اليوم|skip today's workout|skip the workout|skip workout|skip my workout|no workout today|לדלג על האימון|בלי אימון היום|לבטל את האימון"]],
+ fitDone:[[6,"خلصت التمرين|خلصت تمرين|خلصت تمريني|عملت التمرين|عملت تمرين اليوم|تمرنت اليوم|done with my workout|finished my workout|did my workout|did today's workout|סיימתי את האימון|סיימתי אימון|עשיתי את האימון"]],
+ fitSet:[[5,"تمارين بالاسبوع|تمرين بالاسبوع|مرات بالاسبوع|مده التمرين|طول التمرين|بدي اتمرن الصبح|بدي اتمرن بالمسا|بدي اتمرن بعد الظهر|اتمرن الصبح|اتمرن بالمسا|مستواي|هدفي سباحه|هدفي عضلات|هدفي لياقه|هدفي كمال اجسام|هدفي تنحيف|تذكير التمرين|تذكير التمارين|sessions a week|workouts a week|times a week|workout length|minute workouts|train in the morning|train in the evening|my level|my fitness goal|workout reminders|אימונים בשבוע|פעמים בשבוע|אורך האימון|הרמה שלי|מטרת האימון|תזכורות אימון"]],
+ fitDelLast:[[6,"امسح اخر تمرين|احذف اخر تمرين|الغي اخر تمرين|امسح التمرين الاخير|delete last workout|delete my last workout|remove last workout|מחק את האימון האחרון|למחוק אימון אחרון"]],
+ fitOn:[[6,"شغل يومي فت|فعل يومي فت|افتح يومي فت|بدي ابلش رياضه|بدي ابلش اتمرن|start yomi fit|turn on yomi fit|open yomi fit|להפעיל את יומי פיט|הפעל יומי פיט|לפתוח את יומי פיט"]],
+ fitOffK:[[6,"وقف يومي فت|اطفي يومي فت|سكر يومي فت|turn off yomi fit|stop yomi fit|לכבות את יומי פיט|כבה יומי פיט"]],
  lang:[[5,"غير اللغه|بدل اللغه|اللغه|language|שנה שפה|שפה"],[2,"بالعربي|بالعبري|بالانجليزي|in english|in hebrew|in arabic|בעברית|באנגלית|בערבית"]],
  theme:[[5,"الوضع الليلي|الوضع النهاري|وضع ليلي|وضع نهاري|الثيم|dark mode|light mode|theme|מצב כהה|מצב בהיר|ערכת נושא"]],
  simple:[[5,"الوضع البسيط|وضع بسيط|simple mode|easy mode|מצב פשוט"]],
@@ -5871,6 +5880,12 @@ function amPick(n,e){const sc=amScore(n),has=k=>sc[k]||0,bump=(k,v)=>{sc[k]=(sc[
  if(!has("nav")&&amView(n)==="sched"&&!amAny(n,AM_OPEN))bump("week",3);
  if(has("stats")&&has("hours"))bump("stats",1);if(has("goal")&&has("hours"))bump("goal",1);
  if(has("fit")&&(e.dur||past||amAny(n,"سجل|تمرنت|اتمرنت|trained|did|התאמנתי")))bump("fitLog",has("fit")+1);
+ if(has("fit")&&amAny(n,"اليوم|today|היום")&&amAny(n,"شو|ايش|what|מה|איזה|شو لازم"))bump("fitToday",4);
+ if(has("fit")&&amAny(n,"الاسبوع|هالاسبوع|week|השבוע")&&!has("fitStats")&&!has("fitSet"))bump("fitWeek",3);
+ if(has("fit")&&amAny(n,"كم|قديش|how much|how many|כמה"))bump("fitStats",has("fit")+2);
+ if(has("fitDone")&&has("fitLog"))bump("fitDone",2);if(has("fitSet")&&/\d/.test(n))bump("fitSet",3);
+ if(has("fit")&&/\d/.test(n)&&amAny(n,"بالاسبوع|بالجمعه|اسبوعيا|a week|per week|each week|בשבוע"))bump("fitSet",6);
+ if(has("fit")&&(e.dur||/\d/.test(n))&&amAny(n,"بدي|خلي|خليه|خليها|اجعل|make|want|set|רוצה|שיהיה|תעשה")&&!amAny(n,"تمرنت|اتمرنت|trained|did|התאמנתי")){bump("fitSet",6);delete sc.fitLog}
  const keys=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);return {k:keys[0]&&sc[keys[0]]>=2?keys[0]:null,sc,keys}}
 function amView(n){for(const [v,p] of Object.entries(AMV))if(amAny(n,p))return v;return null}
 function amEnt(n,raw,dir){const e={per:amPer(n),day:amDay(n,dir),tm:amTimes(n),at:amAt(n),dur:amDurE(n),amt:amAmt(n),cat:amCat(n),lang:amLangE(n),theme:amThemeE(n),ord:amOrd(n),month:amMonthE(n),q:amQuote(raw)};
@@ -5944,7 +5959,7 @@ function amSpendQA(e){const per=e.per&&e.per!=="nweek"&&e.per!=="nmonth"?e.per:"
 function amFitA(){if(!FIT||!FIT.on)return {h:t("ag_fitOff"),b:[{l:t("amB_fit"),f:()=>{aminClose();fitOpen()},p:1}]};let line="";try{line=fitLine(fitNow())}catch(e){}
  return {h:line||t("amFitL"),b:[{l:t("amB_fit"),f:()=>{aminClose();fitOpen()},p:1}]}}
 function amHelpA(){const G=[["⏱","ag_gShift",["ag_x1","ag_x2","ag_x3"]],["📋","ag_gRec",["ag_x4","ag_x5","ag_x6"]],["🗓","ag_gPlan",["ag_x7","ag_x8","ag_x9"]],["💼","ag_gMoney",["ag_x10","ag_x11","ag_x12"]],
- ["👛","ag_gBudget",["ag_x13","ag_x14"]],["📄","ag_gRep",["ag_x15","ag_x16"]],["⚙","ag_gSet",["ag_x17","ag_x18","ag_x19","ag_x20"]],["💪","ag_gFit",["ag_x21","ag_x22"]],["📊","ag_gStats",["ag_x23","ag_x24","ag_x25"]]];
+ ["👛","ag_gBudget",["ag_x13","ag_x14"]],["📄","ag_gRep",["ag_x15","ag_x16"]],["⚙","ag_gSet",["ag_x17","ag_x18","ag_x19","ag_x20"]],["💪","ag_gFit",["ag_x21","ag_x22","ag_x26","ag_x27","ag_x28"]],["📊","ag_gStats",["ag_x23","ag_x24","ag_x25"]]];
  return {h:t("ag_helpH"),c:`<div class="amhelp">${G.map(([ic,k,ex])=>`<div class="amhg"><b>${ic} ${t(k)}</b><div>${ex.map(x=>`<button class="chip" onclick="amSend(this.textContent)">${t(x)}</button>`).join("")}</div></div>`).join("")}</div>`,s:t("ag_helpS")}}
 
 /* actions: {conf:1 shows first and runs on yes; now:1 runs at once}; run() returns the answer after it is done */
@@ -6029,7 +6044,9 @@ function amMoneyP(kind,e,n){const a=e.amt;if(!(a>0))return {ask:"amt",h:t("ag_as
  return {conf:1,l:t("ag_adjL").replace("{k}",t("ag_k_"+ty)).replace("{v}",A),h:t("ag_adjQ").replace("{k}",t("ag_ka_"+ty)).replace("{v}",A).replace("{d}",amDL(day)),run:async()=>{const x={id:uid(),t:ty,a,d,n:"",w:wMain().id};D.adj.push(x);audLog("add",null,null,{n:1,from:Date.now(),to:Date.now()});save();render();AMX.ref={k:"adj",id:x.id};return {h:t("ag_adjOk"),b:[{l:t("amB_money"),f:()=>amGo("money")}]}}}}
 function amStmtP(e,n){const per=e.per&&!["nweek","nmonth","today","yest"].includes(e.per)?e.per:"month",[f,to]=amRange(per),pt=amPL(per),xl=amAny(n,"اكسل|excel|xlsx|אקסל"),rq=amAny(n,"طلب دفع|payment request|בקשת תשלום");
  return {now:1,leave:1,l:t(xl?"ag_xlsL":rq?"ag_reqL":"ag_pdfL").replace("{p}",pt),run:async()=>{stFrom=f;stTo=to;aminClose();go("statement");setTimeout(()=>{try{xl?exportXlsx():rq?payReqPDF():sharePDF()}catch(x){}},350);return {h:t("ag_pdfOk")}}}}
-function amFitLogP(e,n){if(!FIT||!FIT.on)return {h:t("ag_fitOff"),b:[{l:t("amB_fit"),f:()=>{aminClose();fitOpen()},p:1}]};const min=e.dur||FIT.len||45,act=amAny(n,"سباحه|سبحت|swim|שחייה|שחיתי")?"swim":amAny(n,"ركض|ركضت|جري|run|ran|ריצה|רצתי")?"run":amAny(n,"بالبيت|البيت|home|בבית")?"home":"gym";
+function amFitLogP(e,n){if(!FIT||!FIT.on)return {h:t("ag_fitOff"),b:[{l:t("amB_fit"),f:()=>{aminClose();fitOpen()},p:1}]};
+ if(e.day==null||e.day===amT0(0)){const ac=amAny(n,"سباحه|سبحت|swim|שחייה|שחיתי")?"swim":amAny(n,"ركض|ركضت|جري|run|ran|ריצה|רצתי")?"run":amAny(n,"بالبيت|البيت|home|בבית")?"home":amAny(n,"نادي|جيم|gym|חדר כושר")?"gym":null,T0=amFitToday().T;
+  if(T0&&T0.plan&&!T0.logs.length&&(!ac||ac===fitSess(T0.sess).act))return amFitDoneP(e)}const min=e.dur||FIT.len||45,act=amAny(n,"سباحه|سبحت|swim|שחייה|שחיתי")?"swim":amAny(n,"ركض|ركضت|جري|run|ran|ריצה|רצתי")?"run":amAny(n,"بالبيت|البيت|home|בבית")?"home":"gym";
  const d=e.day!=null&&e.day<=amT0(0)?e.day:amT0(0),at=d===amT0(0)?Math.max(d,Date.now()-min*6e4):at2(d,18*60);
  return {conf:1,l:t("ag_fitL").replace("{m}",min),h:t("ag_fitQ").replace("{m}",min).replace("{a}",t("fitA_"+act)).replace("{d}",amDL(d)),run:async()=>{fitAddLog({at,min,act,sess:null,int:2});return {h:t("fitLogged")}}}}
 function amSetP(k,e,n,raw){
@@ -6073,7 +6090,9 @@ function amPlan0(raw){const R0=amRoute(raw),n=R0.n;if(!n)return null;const e=R0.
   case "recDel":return amRecDelP(e,n);case "planDel":return amPlanDelP(e,n);case "refDel":return amRefDelP();case "planAdd":return amPlanAddP(e);
   case "adj":return amMoneyP("adj",e,n);case "paid":return amMoneyP("paid",e,n);case "spend":return amMoneyP("spend",e,n);case "earn":return amMoneyP("earn",e,n);case "spendQ":AMX.last="spendQ";return amSpendQA(e);
   case "stmt":return amStmtP(e,n);case "schedImg":return {now:1,leave:1,l:t("scShare"),run:async()=>{amSched(0);setTimeout(()=>schPNG(),400);return {h:"🖼"}}};case "rights":return amRightsA();
-  case "fit":return amFitA();case "fitLog":return amFitLogP(e,n);case "search":return amSearchP(raw);
+  case "fit":return amFitA();case "fitLog":return amFitLogP(e,n);
+  case "fitToday":return amFitTodayA();case "fitWeek":return amFitWeekA(e);case "fitStats":return amFitStatsA();case "fitSkip":return amFitSkipP(e);case "fitDone":return amFitDoneP(e);
+  case "fitSet":return amFitSetP(n);case "fitDelLast":return amFitDelLastP();case "fitOn":return amFitOnP();case "fitOffK":return amFitOffP();case "search":return amSearchP(raw);
   case "sup":return {h:t("amF_sup"),b:[{l:t("amB_wa"),f:()=>{try{supportWA()}catch(x){}},k:1}]};
   case "lang":case "theme":case "simple":case "rate":case "remind":case "geo":case "lock":case "backup":case "name":return amSetP(k,e,n,raw);
   default:return k.startsWith("f_")?amFaq(k):null}}
@@ -6094,7 +6113,7 @@ function amRestore(S){try{D=JSON.parse(S.D);norm();if(S.F){FIT=JSON.parse(S.F);f
 function amUndoA(){if(!AMX.undo)return {h:t("ag_noUndo")};const S=AMX.undo;AMX.undo=null;amRestore(S);return {h:t("ag_undone")}}
 async function amRunSteps(plans){const S=amSnap(),out=[],steps=plans.map(p=>({l:p.l||"…",st:""}));let changed=false,leave=false;
  for(let i=0;i<plans.length;i++){const p=plans[i];steps[i].st="on";let r;try{r=await p.run()}catch(e){console.error(e);r={h:"⚠ "+t("ag_fail")}}
-  steps[i].st=r&&r.h===t("amCancelled")?"no":"ok";if(steps[i].st==="ok")changed=true;out.push(r);if(p.leave)leave=true}
+  steps[i].st=r&&r.h===t("amCancelled")?"no":"ok";if(p.aiId)aiMark(p.aiId,steps[i].st,r);if(steps[i].st==="ok")changed=true;out.push(r);if(p.leave)leave=true}
  if(changed&&JSON.stringify(D)!==S.D||(FIT&&S.F!==JSON.stringify(FIT)))AMX.undo=S;
  const undoB=AMX.undo===S?[{l:"↩ "+t("ag_undo"),f:()=>amSay(amUndoA())}]:[];
  if(plans.length===1){const r=out[0]||{h:"✓"};return Object.assign({},r,{b:(r.b||[]).concat(undoB)})}
@@ -6103,7 +6122,7 @@ async function amRunSteps(plans){const S=amSnap(),out=[],steps=plans.map(p=>({l:
 async function amConfirm(){const P=AMX.pend;if(!P||P.type!=="conf")return {h:t("ag_nothing")};AMX.pend=null;if(P.mi!=null&&AMH[P.mi])AMH[P.mi].used=1;return await amRunSteps(P.plans)}
 async function amDo(p){if(!p)return;if(!p.conf&&!p.now)return amSay(p);if(p.conf){amAsk([p]);return}const r=await amRunSteps([p]);if(!p.leave)amSay(r)}
 function amAsk(plans){const one=plans.length===1?plans[0]:null,h=one?one.h:t("ag_planN").replace("{n}",plans.length);const c=(one?one.c||"":amStepC(plans.map(p=>({l:p.l||"…"}))));
- const b=[{l:one&&one.danger?"🗑 "+t("ag_yesDel"):one?t("amB_yes"):t("ag_doAll"),f:()=>amYesBtn(),p:1}].concat(one&&one.b2?[one.b2]:[]).concat([{l:t("amB_no"),f:()=>{AMX.pend=null;amSay({h:t("amCancelled")})}}]);
+ const b=[{l:one&&one.danger?"🗑 "+t("ag_yesDel"):one?t("amB_yes"):t("ag_doAll"),f:()=>amYesBtn(),p:1}].concat(one&&one.b2?[one.b2]:[]).concat([{l:t("amB_no"),f:()=>{aiDrop(plans,"the user declined");AMX.pend=null;amSay({h:t("amCancelled")})}}]);
  AMH.push({r:"a",h,c,b,danger:one&&one.danger});AMX.pend={type:"conf",plans,mi:AMH.length-1};amDraw();amChips()}
 async function amYesBtn(){const r=await amConfirm();amSay(r)}
 /* fill a missing detail the last step asked for */
@@ -6132,7 +6151,7 @@ function amGo(v){aminClose();go(v)}
 function amSched(ms){aminClose();schOff=ms?schWeekOf(ms):0;go("sched")}
 function amSugs(){const a=active();if(a){const br=(a.breaks||[]).some(x=>!x[1]);return [br?"amQ9":"amQ8","amQ7","amQ10","amQ1","ag_x10","ag_whatCanC"]}return ["amQ2","amQ1","amQ3","ag_x13","amQ4","ag_x7","ag_whatCanC"]}
 /* opening the chat: a hello, then what needs attention now */
-function amWelcome(){AMH.push({r:"a",h:t("amHi").replace("{n}",amFirst()).replace(/\s+/g," "),s:t("amPriv"),b:[{l:"💡 "+t("ag_whatCan"),f:()=>amSay(amHelpA()),k:1}]});const ins=amInsights();if(ins)AMH.push(Object.assign({r:"a"},ins))}
+function amWelcome(){AMH.push({r:"a",h:t(aiOn()?"ai_hi":"amHi").replace("{n}",amFirst()).replace(/\s+/g," "),s:t(aiOn()?"ai_priv":"amPriv"),b:[{l:"💡 "+t("ag_whatCan"),f:()=>amSay(amHelpA()),k:1}]});if(AI_URL&&D.s.ai==null)aiAsk();const ins=amInsights();if(ins)AMH.push(Object.assign({r:"a"},ins))}
 function amInsights(){const a=active(),now=Date.now(),L2=[],b=[];
  if(a&&now-a.start>12*3600e3){L2.push(t("ag_inLong").replace("{h}",fH(dur(a))));b.push({l:t("ag_fixEnd"),f:()=>amSend(t("ag_endEx"))})}
  const p=planNext()[0];if(p&&!a&&p.start>now&&p.start-now<3*3600e3)L2.push(t("ag_inSoon").replace("{x}",amDur(p.start-now)).replace("{t}",hm(p.start)));
@@ -6141,11 +6160,249 @@ function amInsights(){const a=active(),now=Date.now(),L2=[],b=[];
  const bk=+D.s.lastBk||0;if(D.recs.length>10&&now-bk>30*864e5){L2.push(t("ag_inBk"));b.push({l:t("ag_bkL"),f:()=>amDo(amSetP("backup",{},"",""))})}
  if(!L2.length)return null;return {h:L2.slice(0,3).map(x=>"• "+x).join("<br>"),b:b.slice(0,2)}}
 
+Object.assign(T.ar,{"ai_subLeft": "✨ ذكي · باقي اليوم {n}", "ai_subBtn": "اشترك", "ai_quotaS": "خلصت رسائلك الذكية لليوم ({n}). المشتركين إلهم رسائل بلا حد، وبكرا بترجع رسائلك. هلّق جاوبتك من التلفون.", "ai_freeNote": "ببلاش: {n} رسائل ذكية كل يوم ({t} بفترة التجربة). للمشتركين: بلا حد.", "ai_ask": "بدك أشغّل «أمين الذكي»؟ هيك بفهم أي حكي وبرد عليك زي البني آدم، وبضل ما أغيّر إشي إلا بموافقتك.", "ai_askS": "رسائلك مع ملخص قصير من بياناتك (ساعات، ورديات، مبالغ تقديرية، وتمارين يومي فت إذا مفعّل) بتروح عبر سيرفرنا لـ Claude من شركة Anthropic عشان يطلع الرد، وما بننحفظ عندنا. فيك توقّفه من الإعدادات.", "ai_yes": "شغّله", "ai_no": "لأ، بدون إنترنت", "ai_onOk": "✨ تمام! هلّق احكيلي شو ما بدك، بأي طريقة.", "ai_offOk": "تمام، بضل أشتغل من التلفون بس. فيك تشغّلني من الإعدادات.", "ai_fallback": "ما قدرت أوصل لأمين الذكي، فجاوبتك من التلفون.", "ai_busy": "أمين الذكي مشغول هلّق، فجاوبتك من التلفون.", "ai_sub": "✨ ذكي · مع Claude", "ai_hi": "أهلا {n} 👋 أنا أمين ✨ احكيلي بكلامك العادي: اسألني عن ساعاتك ومعاشك، أو قلّي شو أعمل بالتطبيق. قبل أي تغيير بسألك.", "ai_priv": "✨ رسائلك بتروح لـ Claude عشان يفهمها، وما بننحفظ عندنا.", "ai_set": "أمين الذكي", "ai_setS": "بيفهم أي كلام · عبر الإنترنت", "ai_setL": "شغّل أمين الذكي (عبر الإنترنت)"});
+Object.assign(T.he,{"ai_subLeft": "✨ חכם · נשארו היום {n}", "ai_subBtn": "להצטרף למנוי", "ai_quotaS": "נגמרו ההודעות החכמות להיום ({n}). למנויים אין הגבלה, ומחר זה מתחדש. בינתיים עניתי מהטלפון.", "ai_freeNote": "בחינם: {n} הודעות חכמות ביום ({t} בתקופת הניסיון). למנויים: ללא הגבלה.", "ai_ask": "להפעיל את „אמין החכם”? כך אבין כל ניסוח ואענה כמו בן אדם, ועדיין לא אשנה כלום בלי אישור.", "ai_askS": "ההודעות וסיכום קצר מהנתונים (שעות, משמרות, סכומים משוערים, ואימוני יומי פיט אם הוא פעיל) נשלחים דרך השרת שלנו ל־Claude של Anthropic כדי לנסח תשובה, ולא נשמרים אצלנו. אפשר לכבות בהגדרות.", "ai_yes": "להפעיל", "ai_no": "לא, בלי אינטרנט", "ai_onOk": "✨ מעולה! אפשר לכתוב לי הכול, בכל ניסוח.", "ai_offOk": "בסדר, אמשיך לעבוד רק מהטלפון. אפשר להפעיל בהגדרות.", "ai_fallback": "לא הצלחתי להתחבר לאמין החכם, אז עניתי מהטלפון.", "ai_busy": "אמין החכם עמוס כרגע, אז עניתי מהטלפון.", "ai_sub": "✨ חכם · עם Claude", "ai_hi": "שלום {n} 👋 אני אמין ✨ אפשר לכתוב לי במילים פשוטות: לשאול על שעות ושכר, או לבקש שאעשה משהו באפליקציה. לפני כל שינוי אשאל.", "ai_priv": "✨ ההודעות נשלחות ל־Claude כדי להבין אותן, ולא נשמרות אצלנו.", "ai_set": "אמין החכם", "ai_setS": "מבין כל ניסוח · דרך האינטרנט", "ai_setL": "הפעלת אמין החכם (דרך האינטרנט)"});
+Object.assign(T.en,{"ai_subLeft": "✨ Smart · {n} left today", "ai_subBtn": "Subscribe", "ai_quotaS": "You've used today's {n} smart messages. Subscribers get unlimited messages, and yours renew tomorrow. For now I answered from the phone.", "ai_freeNote": "Free: {n} smart messages a day ({t} during the trial). Subscribers: unlimited.", "ai_ask": "Turn on Smart Amin? I'll understand anything you write and answer like a person, and I still won't change anything without your OK.", "ai_askS": "Your messages and a short summary of your data (hours, shifts, estimated amounts, and Yomi Fit workouts if it is on) go through our server to Claude by Anthropic to write the reply, and are not kept by us. You can turn it off in Settings.", "ai_yes": "Turn on", "ai_no": "No, stay offline", "ai_onOk": "✨ Great! Ask me anything, any way you like.", "ai_offOk": "OK, I'll keep working on the phone only. You can turn me on in Settings.", "ai_fallback": "I couldn't reach Smart Amin, so I answered from the phone.", "ai_busy": "Smart Amin is busy right now, so I answered from the phone.", "ai_sub": "✨ Smart · with Claude", "ai_hi": "Hi {n} 👋 I'm Amin ✨ Write in your own words: ask about your hours and pay, or tell me what to do in the app. I ask before changing anything.", "ai_priv": "✨ Your messages go to Claude to be understood, and are not kept by us.", "ai_set": "Smart Amin", "ai_setS": "Understands anything · online", "ai_setL": "Turn on Smart Amin (online)"});
+Object.assign(T.ar,{"amB_fitOn": "شغّل يومي فت", "ag_fitDoneB": "خلصته", "ag_fitSkipB": "تخطّى اليوم", "ag_fitNext": "التمرين الجاي", "ag_fitDoneQ": "أسجّل إنك خلصت تمرين «{x}» ({m} دقيقة)؟", "ag_fitAlDone": "سجّلت تمرين اليوم من قبل 💪", "ag_fitSkipL": "تخطّي التمرين", "ag_fitSkipOk": "⏭ تخطّيت تمرين {d}، ورتّبت الأسبوع من جديد. التمرين الجاي: {n}.", "ag_fitSkipAl": "هاليوم أصلاً بلا تمرين.", "ag_fitWk": "هالأسبوع خلصت {d} من {t} تمارين.", "ag_fitWkN": "الأسبوع الجاي في {t} تمارين بالخطة.", "ag_fitWkS": "تمارين / الهدف", "ag_fitMsick": "مرضي", "ag_fitMskip": "متخطّى", "ag_fitMlight": "حركة خفيفة", "ag_fitMrest": "راحة", "ag_fitSt": "هالأسبوع {d} من {t} تمارين، وهالشهر {m} دقيقة تمرين. إلك {s} أسابيع ملتزم ورا بعض.", "ag_fitSt0": "هالأسبوع {d} من {t} تمارين، وهالشهر {m} دقيقة تمرين.", "ag_fitMon": "وقت التمرين هالشهر", "ag_fitThisWk": "هالأسبوع", "ag_fitStreak": "أسابيع ورا بعض", "ag_fitTotal": "المجموع", "ag_fitNextMs": "الهدف الجاي", "ag_fitSetHow": "شو بدك أغيّر بالتمارين؟ مثلاً: «4 تمارين بالأسبوع»، «التمرين 45 دقيقة»، «بدي أتمرن بالمسا».", "ag_fitSetB": "إعدادات التمارين", "ag_fitSetL": "يومي فت: {x}", "ag_fitSetOk": "✓ غيّرت: {x}. ورتّبت خطة الأسبوع من جديد.", "ag_fitDtg": "{n} تمارين بالأسبوع", "ag_fitDln": "تمرين {n} دقيقة", "ag_fitDremOn": "تذكير قبل التمرين", "ag_fitDremOff": "بلا تذكير", "ag_fitNoLog": "ما في تمارين مسجّلة.", "ag_fitDelL": "مسح آخر تمرين", "ag_fitDelQ": "أمسح تمرين {d} ({m} دقيقة)؟", "ag_fitDelOk": "🗑 انمسح التمرين.", "ag_fitAlOff": "يومي فت أصلاً مطفي.", "ag_x26": "شو خطة الرياضة هالأسبوع؟", "ag_x27": "أجّل تمرين اليوم", "ag_x28": "خلّي التمارين 4 بالأسبوع"});
+Object.assign(T.he,{"amB_fitOn": "הפעלת יומי פיט", "ag_fitDoneB": "סיימתי", "ag_fitSkipB": "לדלג היום", "ag_fitNext": "האימון הבא", "ag_fitDoneQ": "לרשום את „{x}” כאימון שבוצע ({m} דקות)?", "ag_fitAlDone": "האימון של היום כבר רשום 💪", "ag_fitSkipL": "דילוג על האימון", "ag_fitSkipOk": "⏭ האימון של {d} דולג, והשבוע סודר מחדש. האימון הבא: {n}.", "ag_fitSkipAl": "ביום הזה כבר אין אימון.", "ag_fitWk": "השבוע בוצעו {d} מתוך {t} אימונים.", "ag_fitWkN": "בשבוע הבא יש {t} אימונים בתוכנית.", "ag_fitWkS": "אימונים / יעד", "ag_fitMsick": "מחלה", "ag_fitMskip": "דולג", "ag_fitMlight": "תנועה קלה", "ag_fitMrest": "מנוחה", "ag_fitSt": "השבוע {d} מתוך {t} אימונים, והחודש {m} דקות אימון. רצף של {s} שבועות.", "ag_fitSt0": "השבוע {d} מתוך {t} אימונים, והחודש {m} דקות אימון.", "ag_fitMon": "זמן אימון החודש", "ag_fitThisWk": "השבוע", "ag_fitStreak": "שבועות ברצף", "ag_fitTotal": "סה״כ", "ag_fitNextMs": "היעד הבא", "ag_fitSetHow": "מה לשנות באימונים? למשל: „4 אימונים בשבוע”, „אימון של 45 דקות”, „להתאמן בערב”.", "ag_fitSetB": "הגדרות אימון", "ag_fitSetL": "יומי פיט: {x}", "ag_fitSetOk": "✓ עודכן: {x}. תוכנית השבוע סודרה מחדש.", "ag_fitDtg": "{n} אימונים בשבוע", "ag_fitDln": "אימון של {n} דקות", "ag_fitDremOn": "תזכורת לפני אימון", "ag_fitDremOff": "בלי תזכורות", "ag_fitNoLog": "אין אימונים רשומים.", "ag_fitDelL": "מחיקת האימון האחרון", "ag_fitDelQ": "למחוק את האימון של {d} ({m} דקות)?", "ag_fitDelOk": "🗑 האימון נמחק.", "ag_fitAlOff": "יומי פיט כבר כבוי.", "ag_x26": "מה תוכנית האימונים השבוע?", "ag_x27": "לדלג על האימון היום", "ag_x28": "4 אימונים בשבוע"});
+Object.assign(T.en,{"amB_fitOn": "Turn on Yomi Fit", "ag_fitDoneB": "Done", "ag_fitSkipB": "Skip today", "ag_fitNext": "Next workout", "ag_fitDoneQ": "Log “{x}” as done ({m} min)?", "ag_fitAlDone": "Today's workout is already logged 💪", "ag_fitSkipL": "Skip the workout", "ag_fitSkipOk": "⏭ Skipped the workout on {d} and re-planned the week. Next workout: {n}.", "ag_fitSkipAl": "That day already has no workout.", "ag_fitWk": "This week: {d} of {t} workouts done.", "ag_fitWkN": "Next week has {t} workouts planned.", "ag_fitWkS": "workouts / target", "ag_fitMsick": "sick", "ag_fitMskip": "skipped", "ag_fitMlight": "light movement", "ag_fitMrest": "rest", "ag_fitSt": "This week {d} of {t} workouts, {m} minutes this month, a {s}-week streak.", "ag_fitSt0": "This week {d} of {t} workouts, {m} minutes this month.", "ag_fitMon": "Training time this month", "ag_fitThisWk": "This week", "ag_fitStreak": "Week streak", "ag_fitTotal": "Total", "ag_fitNextMs": "Next milestone", "ag_fitSetHow": "What should I change? For example: “4 workouts a week”, “45-minute workouts”, “train in the evening”.", "ag_fitSetB": "Workout settings", "ag_fitSetL": "Yomi Fit: {x}", "ag_fitSetOk": "✓ Changed: {x}. I re-planned the week.", "ag_fitDtg": "{n} workouts a week", "ag_fitDln": "{n}-minute workouts", "ag_fitDremOn": "reminders on", "ag_fitDremOff": "reminders off", "ag_fitNoLog": "No workouts logged.", "ag_fitDelL": "Delete last workout", "ag_fitDelQ": "Delete the workout on {d} ({m} min)?", "ag_fitDelOk": "🗑 Workout deleted.", "ag_fitAlOff": "Yomi Fit is already off.", "ag_x26": "What's my workout plan this week?", "ag_x27": "Skip today's workout", "ag_x28": "Make it 4 workouts a week"});
+/* ---------- Amin and Yomi Fit: today's session, the week's plan, numbers, done, skip, settings ---------- */
+function amFitOk(){return !!(FIT&&FIT.on)}
+function amFitOffA(){return {h:t("ag_fitOff"),b:[{l:"💪 "+t("amB_fitOn"),f:()=>{aminClose();fitOpen()},p:1}]}}
+function amFitBtn(){return {l:t("amB_fit"),f:()=>{aminClose();fitOpen()}}}
+function amFitToday(){const W=fitWeek(0),d0=fD0(Date.now());return {W,T:W.days.find(d=>d.d0===d0)}}
+function amFitSessC(k){try{return fitSessHTML(k)}catch(e){return ""}}
+/* what to do today, with the session's exercises and sets */
+function amFitTodayA(){if(!amFitOk())return amFitOffA();let N;try{N=fitNow()}catch(e){return amFitA()}
+ const T=N.T,b=[];let c="";
+ if(T&&T.best&&!T.logs.length&&(T.plan||T.mode==="light")&&["train","after","light"].includes(N.k)){c=amFitSessC(T.plan?T.sess:"light");b.push({l:"✓ "+t("ag_fitDoneB"),f:()=>amDo(amFitDoneP({})),p:1},{l:"⏭ "+t("ag_fitSkipB"),f:()=>amDo(amFitSkipP({}))})}
+ else if(N.nx&&N.nx.sess)c=`<div class="amsub">${t("ag_fitNext")}:</div>`+amFitSessC(N.nx.sess);
+ b.push(amFitBtn());return {h:fitLine(N),c,b}}
+/* the week: what is planned, done, light, rest */
+function amFitWeekA(e){if(!amFitOk())return amFitOffA();const nx=e&&e.per==="nweek",W=fitWeek(nx?1:0),d0=fD0(Date.now());
+ const rows=W.days.map(d=>{let v;if(d.logs.length)v="✓ "+d.logs.reduce((s,l)=>s+(+l.min||0),0)+" "+t("fitMin");
+   else if(d.plan&&d.best)v=`<span dir="ltr">${hm(d.best.s)}</span> · ${t("fitS_"+fitSess(d.sess).k)}`;
+   else v=t({sick:"ag_fitMsick",skip:"ag_fitMskip",light:"ag_fitMlight"}[d.mode]||"ag_fitMrest");
+   return [t("ds")[d.dow]+" "+dm2(d.d0)+(d.d0===d0?" · "+t("scToday"):""),v]});
+ const planned=W.days.filter(d=>d.plan).length;
+ return {h:nx?t("ag_fitWkN").replace("{t}",planned):t("ag_fitWk").replace("{d}",W.done).replace("{t}",W.tgt),c:amCard(t("fitT")+" · "+amPL(nx?"nweek":"week"),`${nx?planned:W.done}/${W.tgt}`,t("ag_fitWkS"),rows),b:[amFitBtn()],rep:{tool:"fitWeek"}}}
+/* how much: this week, this month, streak, total */
+function amFitStatsA(){if(!amFitOk())return amFitOffA();const S=fitStats(),W=fitWeek(0);
+ const rows=[[t("ag_fitThisWk"),`${W.done}/${W.tgt}`],[t("ag_fitStreak"),String(S.streak)],[t("ag_fitTotal"),fH(S.tot)]].concat(S.next?[[t("ag_fitNextMs"),amCnt(S.next,"h")]]:[]);
+ return {h:t(S.streak?"ag_fitSt":"ag_fitSt0").replace("{d}",W.done).replace("{t}",W.tgt).replace("{m}",S.mon).replace("{s}",S.streak),c:amCard(t("fitT"),fH(S.mon),t("ag_fitMon"),rows),b:[amFitBtn()]}}
+/* done: today's planned (or light) session, its length unless told otherwise */
+function amFitDoneP(e){if(!amFitOk())return amFitOffA();const {T}=amFitToday();if(!T||!(T.plan||T.mode==="light"))return amFitLogP(e||{},"");
+ const k=T.plan?T.sess:"light",s=fitSess(k),min=e&&e.dur||(T.plan?FIT.len:25),nm=t("fitS_"+s.k);
+ if(T.logs.length)return {h:t("ag_fitAlDone")};
+ return {conf:1,l:t("ag_fitL").replace("{m}",min),h:t("ag_fitDoneQ").replace("{x}",nm).replace("{m}",min),run:async()=>{fitAddLog({at:Math.max(fD0(Date.now()),Date.now()-min*6e4),min,act:s.act,sess:k,ri:T.plan?T.ri:undefined,int:2});return {h:t("fitLogged")}}}}
+/* skip a day (today by default): the coach re-plans the week around it */
+function amFitSkipP(e){if(!amFitOk())return amFitOffA();const d=e&&e.day!=null&&e.day>=amT0(0)?e.day:amT0(0),k=ymd(new Date(d));if(FIT.skip[k])return {h:t("ag_fitSkipAl")};
+ return {now:1,l:t("ag_fitSkipL"),run:async()=>{FIT.skip[k]=1;fitSave();render();let nx="";try{nx=fitWhen(fitNow().nx)}catch(x){}return {h:t("ag_fitSkipOk").replace("{d}",amDL(d)).replace("{n}",nx)}}}}
+/* settings in plain words: sessions a week, minutes, time of day, goal, level, reminders */
+function amFitDesc(k,v){return k==="target"?t("ag_fitDtg").replace("{n}",v):k==="len"?t("ag_fitDln").replace("{n}",v):k==="pref"?t("fitP_"+v):k==="goal"?t("fitG_"+v):k==="lvl"?t("fitL_"+v):k==="acts"?v.map(a=>t("fitA_"+a)).join(" + "):t(v?"ag_fitDremOn":"ag_fitDremOff")}
+function amFitSetPlan(ch){const keys=Object.keys(ch);if(!keys.length)return {h:t("ag_fitSetHow"),b:[{l:"⚙ "+t("ag_fitSetB"),f:()=>{aminClose();fitSetup()}}]};
+ const desc=keys.map(k=>amFitDesc(k,ch[k])).join(L==="ar"?"، ":", ");return {now:1,l:t("ag_fitSetL").replace("{x}",desc),run:async()=>{Object.assign(FIT,ch);fitNorm();fitSave();render();return {h:t("ag_fitSetOk").replace("{x}",desc)}}}}
+function amFitSetP(n){if(!amFitOk())return amFitOffA();const ch={},num=re=>{const m=n.match(re);return m?+m[1]:null};
+ const tg=num(/(?<!\d)(\d)\s*(?:تمارين|تمرين|مرات|مره|حصص|حصه|sessions?|workouts?|times|אימונים|פעמים|بالاسبوع|اسبوعيا|a week|per week|each week|בשבוע)/)||num(/(?:تمارين|التمارين|حصص|workouts|sessions|אימונים|האימונים)\s*(?:يكونوا|تكون|to|יהיו)?\s*(\d)(?!\d)(?!\s*(?:دقيقه|دقايق|دقائق|min|minutes|דקות))/);if(tg)ch.target=Math.min(6,Math.max(1,tg));
+ const ln=num(/(\d{2,3})\s*(?:دقيقه|دقايق|دقائق|د\b|min|mins|minutes?|דקות|דק)/)||(amAny(n,"ساعه ونص|hour and a half|שעה וחצי")?90:!tg&&/ساعه|hour|שעה/.test(n)&&amAny(n,"التمرين|تمرين|workout|workouts|האימון|אימון")?60:null);if(ln)ch.len=Math.min(120,Math.max(20,ln));
+ const pf=amAny(n,"الصبح|صباحا|الصباح|بكير|morning|בבוקר")?"am":amAny(n,"الظهر|بعد الظهر|العصر|afternoon|בצהריים|אחר הצהריים")?"pm":amAny(n,"المسا|بالمسا|مسا|بالليل|evening|evenings|בערב")?"eve":amAny(n,"اي وقت|مش فارقه|any time|anytime|בכל שעה")?"any":null;if(pf)ch.pref=pf;
+ const gl=amAny(n,"عضلات|كمال اجسام|تضخيم|بناء عضل|muscle|bodybuilding|שריר|מסת שריר")?"muscle":amAny(n,"لياقه|تنحيف|انزل وزن|fitness|lose weight|כושר|ירידה במשקל")?"fit":amAny(n,"هدفي سباحه|هدفي السباحه|swimming goal|goal is swimming|המטרה שחייה")?"swim":null;if(gl)ch.goal=gl;
+ const lv=amAny(n,"مبتدئ|مبتدا|beginner|מתחיל")?"b":amAny(n,"متوسط|intermediate|בינוני")?"i":amAny(n,"متقدم|محترف|advanced|מתקדם")?"a":null;if(lv)ch.lvl=lv;
+ if(amAny(n,"تذكير|ذكرني|نبهني|reminder|reminders|remind|תזכורת|תזכורות"))ch.rem=!amOff(n);
+ return amFitSetPlan(ch)}
+function amFitDelLastP(){if(!amFitOk())return amFitOffA();const l=FIT.logs[FIT.logs.length-1];if(!l)return {h:t("ag_fitNoLog")};
+ return {conf:1,danger:1,l:t("ag_fitDelL"),h:t("ag_fitDelQ").replace("{d}",amDL(fD0(l.at))).replace("{m}",l.min),run:async()=>{FIT.logs=FIT.logs.filter(x=>x.id!==l.id);fitSave();render();return {h:t("ag_fitDelOk")}}}}
+function amFitOnP(){return {now:1,leave:1,l:amFitOk()?t("amB_fit"):"💪 "+t("amB_fitOn"),run:async()=>{aminClose();fitOpen();return {h:"💪"}}}}
+function amFitOffP(){if(!amFitOk())return {h:t("ag_fitAlOff")};return {now:1,leave:1,l:t("fitOff"),run:async()=>{aminClose();fitOff();return {h:"✓"}}}}
+
+/* ---------- Smart Amin: Claude (through our server) understands any wording; every change still goes through the app's own confirm + undo ---------- */
+var AI_URL="",AI_TAG="yomi-amin-v1",AIH=[],AIO=null,AI_FREE=5,AI_TRIAL=20;
+function aiOn(){return !!AI_URL&&D.s.ai==="on"}
+/* free: a few smart messages a day; trial: more; subscribers (signed code, checked again by the server): unlimited */
+function aiTier(){try{if(licLive())return "sub"}catch(e){}try{if(trialLeft()>0)return "trial"}catch(e){}return "free"}
+function aiCap(){const k=aiTier();return k==="sub"?Infinity:k==="trial"?(+D.s.aiTrialN||AI_TRIAL):(+D.s.aiFreeN||AI_FREE)}
+function aiUsed(){const u=D.s.aiUse;return u&&u.d===today0()?u.n:0}
+function aiLeft(){return Math.max(0,aiCap()-aiUsed())}
+function aiCount(){D.s.aiUse={d:today0(),n:aiUsed()+1};save();aiHead()}
+function aiSub(){if(!aiOn())return t("amSub");return aiCap()===Infinity?t("ai_sub"):t("ai_subLeft").replace("{n}",aiLeft())}
+function aiHead(){const s=document.querySelector(".amx .amt small");if(s)s.textContent=aiSub()}
+function aiFreeTxt(){return t("ai_freeNote").replace("{n}",+D.s.aiFreeN||AI_FREE).replace("{t}",+D.s.aiTrialN||AI_TRIAL)}
+function aiWd(ms){return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(ms).getDay()]}
+function aiDev(){if(!D.s.aiDev){D.s.aiDev=uid();save()}return D.s.aiDev}
+function aiD(s){const m=String(s||"").match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d)?null:d.getTime()}
+function aiM(s){const m=String(s==null?"":s).trim().match(/^(\d{1,2})(?::(\d{2}))?$/);if(!m||+m[1]>24||+(m[2]||0)>59)return null;return (+m[1]%24)*60+(+m[2]||0)}
+function aiMin(ms){return Math.round((ms-fD0(ms))/6e4)}
+function aiTxt(h){return String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()}
+function aiFmt(s){return esc(String(s||"").trim()).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^[-•]\s+/gm,"• ").replace(/\n{2,}/g,"\n").replace(/\n/g,"<br>")}
+/* what the model sees about the worker: short, live, no IDs or account numbers */
+function aiState(){const now=new Date(),a=active(),w0=weekRange(0),w1=weekRange(-1),m0=ym(now),[mf,mt]=monthRange(m0);
+ const cw=calc(recsBetween(w0[0],w0[1]),D.r,D.s.rate),cl=calc(recsBetween(w1[0],w1[1]),D.r,D.s.rate),cm=calc(recsBetween(mf,mt),D.r,D.s.rate),mm=monthMoney(m0);
+ const P=(D.plan||[]).filter(p=>p.end>Date.now()).sort((x,y)=>x.start-y.start).slice(0,8).map(p=>({date:ymd(new Date(p.start)),day:aiWd(p.start),start:hm(p.start),end:hm(p.end),place:p.place||undefined}));
+ const R=D.recs.filter(r=>r.end||kindOf(r)!=="work").sort((x,y)=>y.start-x.start).slice(0,6).map(aiRec);
+ return {now:`${ymd(now)} ${hm(now.getTime())} ${aiWd(now.getTime())}`,app_language:L,name:D.s.name||"",currency:D.s.currency||"₪",hourly_rate:+D.s.rate||0,monthly_goal_hours:+(D.r&&D.r.goal)||0,
+  active_shift:a?{since:`${ymd(new Date(a.start))} ${hm(a.start)}`,worked:fH(dur(a)),on_break:(a.breaks||[]).some(x=>!x[1])}:null,
+  this_week:{hours:fH(cw.tot),shifts:cw.shiftsN||0},last_week:{hours:fH(cl.tot)},this_month:{hours:fH(cm.tot),days:cm.days,overtime:fH(cm.o1+cm.o2),pay_estimate:Math.round(mm.net),received:Math.round(mm.paid),left_to_get:Math.round(mm.left)},
+  owed_total:Math.round(owedTotal()),next_shifts:P,recent:R,start_reminder:D.s.remStart||"off",theme:D.s.theme||"light",simple_mode:!!D.s.simple,undo_available:!!AMX.undo,fit:aiFit()}}
+function aiFitSes(d){if(!d||!d.plan||!d.best)return null;return {date:ymd(new Date(d.d0)),day:aiWd(d.d0),time:hm(d.best.s)+"-"+hm(d.best.e),session:aiTxt(t("fitS_"+fitSess(d.sess).k))}}
+function aiFit(){try{if(!FIT||!FIT.on)return {on:false};let N=null;try{N=fitNow()}catch(e){}const W=N?N.W:fitWeek(0),S=fitStats(),T=N&&N.T;
+ return {on:true,goal:FIT.goal,level:{b:"beginner",i:"intermediate",a:"advanced"}[FIT.lvl],activities:FIT.acts,sessions_per_week:FIT.target,minutes:FIT.len,preferred_time:FIT.pref,reminders:!!FIT.rem,
+  this_week:{done:W.done,target:W.tgt},today:N?{status:N.k,planned:aiFitSes(T),light:T&&T.mode==="light"&&!T.plan&&T.best?hm(T.best.s):undefined,logged_min:T?T.logs.reduce((s,l)=>s+(+l.min||0),0):0}:null,
+  next:N&&N.nx?aiFitSes(N.nx):null,streak_weeks:S.streak,minutes_this_month:S.mon}}catch(e){return {on:!!(FIT&&FIT.on)}}}
+function aiRec(r){const k=kindOf(r),d={date:ymd(new Date(r.start)),day:aiWd(r.start)};if(k!=="work")return Object.assign(d,{kind:k==="vac"?"vacation":k});
+ return Object.assign(d,{start:hm(r.start),end:r.end?hm(r.end):"running",hours:fH(dur(r)),break_min:Math.round(brMs(r,r.end||Date.now())/6e4)||undefined,note:r.note||undefined})}
+function aiRange(i){const f=aiD(i.from),to=aiD(i.to==null||i.to===""?i.from:i.to);if(f==null||to==null)return null;return f<=to?[ymd(new Date(f)),ymd(new Date(to))]:[ymd(new Date(to)),ymd(new Date(f))]}
+/* tools that only read */
+const AIR={
+ get_hours(i){const R=aiRange(i);if(!R)return {error:"from and to must be YYYY-MM-DD"};const c=calc(recsBetween(R[0],R[1]),D.r,D.s.rate);
+  return {from:R[0],to:R[1],total:fH(c.tot),regular:fH(c.reg),overtime_125:fH(c.o1),overtime_150:fH(c.o2),friday:fH(c.fri),saturday:fH(c.sat),night_shifts:c.types.n,days:c.days,shifts:c.shiftsN,pay_estimate:Math.round(c.pay||0)}},
+ get_records(i){const R=aiRange(i);if(!R)return {error:"from and to must be YYYY-MM-DD"};const L2=recsBetween(R[0],R[1]).sort((a,b)=>a.start-b.start);return {count:L2.length,items:L2.slice(0,40).map(aiRec)}},
+ get_plans(i){const R=aiRange(i);if(!R)return {error:"from and to must be YYYY-MM-DD"};const P=(D.plan||[]).filter(p=>{const k=ymd(new Date(p.start));return k>=R[0]&&k<=R[1]}).sort((a,b)=>a.start-b.start);
+  return {count:P.length,items:P.slice(0,40).map(p=>({date:ymd(new Date(p.start)),day:aiWd(p.start),start:hm(p.start),end:hm(p.end),place:p.place||undefined}))}},
+ get_money(i){const m=/^\d{4}-\d{2}$/.test(i.month||"")?i.month:ym(new Date()),o=monthMoney(m),[f,to]=monthRange(m),c=calc(recsBetween(f,to),D.r,D.s.rate);
+  return {month:m,hours:fH(c.tot),hourly_rate:+D.s.rate||0,wage_estimate:Math.round(o.wage),travel:Math.round(o.travel),bonus:o.bonus,advances:o.adv,deductions:o.ded,work_expenses:o.exp,gross:Math.round(o.gross),net:Math.round(o.net),received:o.paid,left_to_get:Math.round(o.left),
+   owed_total:Math.round(owedTotal()),owed_by_month:moneyMonths().map(x=>[x,Math.round(monthMoney(x).left)]).filter(x=>x[1]>0)}},
+ get_spending(i){const R=aiRange(i);if(!R)return {error:"from and to must be YYYY-MM-DD"};const T2=(D.tx||[]).filter(x=>x.d>=R[0]&&x.d<=R[1]),by=k=>{const o={};T2.filter(x=>x.k===k).forEach(x=>{const c=x.cat||"other";o[c]=(o[c]||0)+(+x.a||0)});return o},tot=k=>T2.filter(x=>x.k===k).reduce((a,x)=>a+(+x.a||0),0);
+  return {from:R[0],to:R[1],expenses_by_category:by("exp"),income_by_category:by("inc"),total_expenses:tot("exp"),total_income:tot("inc")}},
+ get_fitness(i){if(!FIT||!FIT.on)return {on:false,note:"Yomi Fit is off; fitness_action turn_on opens its setup"};const nx=i.week==="next",W=fitWeek(nx?1:0),S=fitStats();
+  return {on:true,week:nx?"next":"this",done:W.done,target:W.tgt,days:W.days.map(d=>{const o={date:ymd(new Date(d.d0)),day:aiWd(d.d0),mode:d.mode};
+   if(d.plan&&d.best){const s=fitSess(d.sess);o.planned={time:hm(d.best.s)+"-"+hm(d.best.e),session:aiTxt(t("fitS_"+s.k)),minutes:FIT.len,exercises:s.ex?s.ex.map(x=>aiTxt(t("fitX_"+x))+" "+fitSR(x)):undefined,description:s.d?aiTxt(t(s.d)):undefined}}
+   else if(d.mode==="light"&&d.best)o.light={time:hm(d.best.s),minutes:25};
+   if(d.logs.length)o.logged=d.logs.map(l=>({minutes:l.min,activity:l.act,session:l.sess?aiTxt(t("fitS_"+fitSess(l.sess).k)):undefined}));return o}),
+   streak_weeks:S.streak,minutes_this_month:S.mon,total_hours:Math.round(S.h*10)/10,next_milestone_hours:S.next}},
+ get_rights(){const r=rightsCalc();return {months_worked:r.months,vacation_days_left:Math.round(r.vac*10)/10,sick_days_left:Math.round(r.sick*10)/10,convalescence_days:r.havDays,convalescence_pay:Math.round(r.hav)}}
+};
+function aiErr(m){return {res:{error:m}}}
+function aiRecsOn(day){return D.recs.filter(r=>kindOf(r)==="work"&&fD0(r.start)===day).sort((a,b)=>a.start-b.start)}
+function aiPlansOn(day){return (D.plan||[]).filter(p=>fD0(p.start)===day).sort((a,b)=>a.start-b.start)}
+function aiPick(L2,which,what){if(!L2.length)return {e:"no "+what+" on that date"};if(L2.length>1&&!which)return {e:"there are "+L2.length+" "+what+"s that day, ask the user which: "+L2.map((x,k)=>`${k+1}) ${hm(x.start)}-${x.end?hm(x.end):"…"}`).join(", ")};
+ const k=(which||1)-1;return L2[k]?{x:L2[k],k}:{e:"there are only "+L2.length}}
+/* tools that change things: each returns the same kind of step the chat already confirms, runs and undoes */
+const AIA={
+ start_shift(i){const m=i.at!=null&&i.at!==""?aiM(i.at):null;if(i.at&&m==null)return aiErr("time must be HH:MM");return {plan:amStartP(m!=null?{at:{m,ap:1}}:{})}},
+ end_shift(i){const m=i.at!=null&&i.at!==""?aiM(i.at):null;if(i.at&&m==null)return aiErr("time must be HH:MM");return {plan:amEndP(m!=null?{at:{m,ap:1}}:{})}},
+ shift_break(i){if(i.action==="add"){const m=Math.round(+i.minutes||0);if(!(m>0&&m<=240))return aiErr("minutes 1-240 needed");return {plan:amBrkP({dur:m},null)}}return {plan:amBrkP({},i.action==="end"?"end":"start")}},
+ add_note(i){const x=String(i.text||"").trim().slice(0,300);if(x.length<2)return aiErr("empty note");return {plan:amNoteP({q:x},x)}},
+ log_shift(i){const d=aiD(i.date),s=aiM(i.start),e=aiM(i.end);if(d==null||s==null||e==null)return aiErr("date YYYY-MM-DD and times HH:MM needed");return {plan:amRecAddP({day:d,tm:[s,e],dur:Math.max(0,Math.round(+i.break_minutes||0))})}},
+ edit_logged_shift(i){const d=aiD(i.date);if(d==null)return aiErr("date must be YYYY-MM-DD");const p=aiPick(aiRecsOn(d),+i.which||0,"logged shift");if(p.e)return aiErr(p.e);
+  const r=p.x,s=i.new_start?aiM(i.new_start):aiMin(r.start),e=i.new_end?aiM(i.new_end):r.end?aiMin(r.end):null;if(s==null||e==null)return aiErr("new_start / new_end must be HH:MM");return {plan:amRecEditP({day:d,ord:p.k,tm:[s,e]},"")}},
+ delete_logged_shift(i){const d=aiD(i.date);if(d==null)return aiErr("date must be YYYY-MM-DD");const p=aiPick(aiRecsOn(d),+i.which||0,"logged shift");if(p.e)return aiErr(p.e);return {plan:amRecDelP({day:d,ord:p.k},"")}},
+ mark_days(i){const a=aiD(i.from),b=i.to?aiD(i.to):a;if(a==null||b==null)return aiErr("dates must be YYYY-MM-DD");return {plan:aiDayKind(i.kind==="sick"?"sick":"vac",Math.min(a,b),Math.max(a,b))}},
+ plan_shift(i){const d=aiD(i.date),s=aiM(i.start),e=aiM(i.end);if(d==null||s==null||e==null)return aiErr("date YYYY-MM-DD and times HH:MM needed");const w=Math.min(12,Math.max(1,Math.round(+i.repeat_weeks||1))),pl=String(i.place||"").slice(0,60);
+  return {plan:w>1?aiRepeat(d,s,e,w,pl):amPlanAddP({day:d,tm:[s,e],place:pl})}},
+ edit_planned_shift(i){const d=aiD(i.date);if(d==null)return aiErr("date must be YYYY-MM-DD");const p=aiPick(aiPlansOn(d),+i.which||0,"planned shift");if(p.e)return aiErr(p.e);return {plan:aiPlanEdit(p.x,i)}},
+ cancel_planned_shifts(i){if(i.from){const a=aiD(i.from),b=aiD(i.to||i.from);if(a==null||b==null)return aiErr("dates must be YYYY-MM-DD");const lo=Math.min(a,b),hi=Math.max(a,b),P=(D.plan||[]).filter(p=>{const k=fD0(p.start);return k>=lo&&k<=hi});
+   return P.length?{plan:aiPlanDel(P)}:aiErr("no planned shifts in that range")}
+  const d=aiD(i.date);if(d==null)return aiErr("give date, or from and to");const p=aiPick(aiPlansOn(d),+i.which||0,"planned shift");if(p.e)return aiErr(p.e);return {plan:aiPlanDel([p.x])}},
+ money_entry(i){const a=Math.round((+i.amount||0)*100)/100;if(!(a>0))return aiErr("amount must be a positive number");const day=i.date?aiD(i.date):null;if(i.date&&day==null)return aiErr("date must be YYYY-MM-DD");
+  if(i.kind==="salary_received")return {plan:amMoneyP("paid",{amt:a,month:/^\d{4}-\d{2}$/.test(i.month||"")?i.month:null},"")};
+  if(i.kind==="expense")return {plan:amMoneyP("spend",{amt:a,day,cat:TXC[i.category]?i.category:"other"},"")};
+  if(i.kind==="income")return {plan:aiIncome(a,day,TXI[i.category]?i.category:"other")};
+  const ty={advance:"adv",deduction:"ded",bonus:"bonus",work_expense:"exp"}[i.kind];return ty?{plan:aiAdj(ty,a,day)}:aiErr("unknown kind")},
+ change_setting(i){const v=String(i.value==null?"":i.value).trim(),off=/^(off|no|false|0|disable|disabled)$/i.test(v);
+  switch(i.setting){
+   case "language":return ["ar","he","en"].includes(v)?{plan:amSetP("lang",{lang:v},"","")}:aiErr("value must be ar, he or en");
+   case "theme":return {plan:amSetP("theme",{theme:/dark/i.test(v)?"dark":"light"},"","")};
+   case "simple_mode":return {plan:{now:1,l:t("ag_simpleL"),run:async()=>{setSimple(!off);return {h:t(off?"ag_simpleOff":"ag_simpleOn")}}}};
+   case "hourly_rate":return +v>0?{plan:amSetP("rate",{amt:+v},"","")}:aiErr("value must be a number");
+   case "monthly_goal":return /^\d{2,3}$/.test(v)?{plan:amSetP("goal",{},"",v)}:aiErr("value must be hours, 10-999");
+   case "start_reminder":{if(off)return {plan:{now:1,l:t("ag_remOffL"),run:async()=>{if(!await requireAdmin())return {h:t("amCancelled")};D.s.remStart="";save();syncNative();render();return {h:t("ag_remOff")}}}};
+    const m=aiM(v);return m==null?aiErr("value must be HH:MM or off"):{plan:amSetP("remind",{at:{m}},"","")}}
+   case "location_check":return {plan:{now:1,l:t("ag_geoL"),run:async()=>{if(!await requireAdmin())return {h:t("amCancelled")};D.s.geo=!off;save();render();return {h:t(off?"ag_geoOff":"ag_geoOn")}}}};
+   case "name":return v.length>=2&&v.length<=40?{plan:amSetP("name",{q:v},"",v)}:aiErr("name must be 2-40 letters");
+  }return aiErr("unknown setting")},
+ app_action(i){const per=i.period==="last_month"?"lmonth":"month";
+  switch(i.action){
+   case "backup":return {plan:amSetP("backup",{},"","")};
+   case "lock":return {plan:amSetP("lock",{},"","")};
+   case "import_roster_photo":return {plan:{now:1,leave:1,l:t("rstT"),run:async()=>{amRst();return {h:"📷"}}}};
+   case "undo_last":{const r=amUndoA();return {show:r,res:{result:aiTxt(r.h)}}}
+   case "export_pdf":return {plan:amStmtP({per},"")};
+   case "export_excel":return {plan:amStmtP({per},"excel")};
+   case "payment_request":return {plan:amStmtP({per},"payment request")};
+  }return aiErr("unknown action")},
+ open_screen(i){const go1=f=>({plan:{now:1,leave:1,l:t("ag_navL"),run:async()=>{f();return {h:"✓"}}}});
+  if(i.screen==="schedule")return go1(()=>amSched(0));
+  if(i.screen==="search"){const q=String(i.query||"").trim().slice(0,60);return go1(()=>{if(q)srQ=q;amGo("search")})}
+  const V={home:"home",records:"records",money:"money",expenses:"bank",statement:"statement",settings:"settings",map:"map",fit:"fit",activity_log:"log"}[i.screen];return V?go1(()=>amGo(V)):aiErr("unknown screen")},
+ log_workout(i){const m=Math.round(+i.minutes||0);if(i.planned_session)return {plan:amFitDoneP({dur:m>=5&&m<=300?m:null})};if(!(m>=5&&m<=300))return aiErr("minutes 5-300 needed");const day=i.date?aiD(i.date):null;return {plan:amFitLogP({dur:m,day},{run:"run",swim:"swim",home:"home"}[i.activity]||"")}},
+ fitness_action(i){const d=i.date?aiD(i.date):null;if(i.date&&d==null)return aiErr("date must be YYYY-MM-DD");
+  switch(i.action){case "skip_day":return {plan:amFitSkipP({day:d})};case "delete_last":return {plan:amFitDelLastP()};case "open":case "turn_on":return {plan:amFitOnP()};case "turn_off":return {plan:amFitOffP()}}return aiErr("unknown action")},
+ fitness_setting(i){if(!FIT||!FIT.on)return {plan:amFitOffA()};const v=String(i.value==null?"":i.value).trim().toLowerCase(),ch={};
+  switch(i.setting){
+   case "sessions_per_week":{const n=Math.round(+v);if(!(n>=1&&n<=6))return aiErr("1-6");ch.target=n;break}
+   case "minutes":{const n=Math.round(+v);if(!(n>=20&&n<=120))return aiErr("20-120");ch.len=n;break}
+   case "preferred_time":{const p={am:"am",morning:"am",pm:"pm",afternoon:"pm",eve:"eve",evening:"eve",any:"any"}[v];if(!p)return aiErr("am, pm, eve or any");ch.pref=p;break}
+   case "goal":{const g={muscle:"muscle",fit:"fit",fitness:"fit",swim:"swim",swimming:"swim"}[v];if(!g)return aiErr("muscle, fit or swim");ch.goal=g;break}
+   case "level":{const l={beginner:"b",b:"b",intermediate:"i",i:"i",advanced:"a",a:"a"}[v];if(!l)return aiErr("beginner, intermediate or advanced");ch.lvl=l;break}
+   case "activities":{const A=v.split(/[\s,،+]+/).filter(x=>FIT_ACTS.includes(x));if(!A.length)return aiErr("any of gym, swim, run, home");ch.acts=[...new Set(A)];break}
+   case "reminders":ch.rem=!/^(off|no|false|0)$/.test(v);break;
+   default:return aiErr("unknown setting")}
+  return {plan:amFitSetPlan(ch)}},
+};
+function aiDayKind(kind,a,b){const days=[];for(let d=a;d<=b&&days.length<62;d=fAdd(d,1))days.push(d);
+ const free=days.filter(d=>!clash({start:at2(d,0),end:at2(d,0)},kind,null)&&!D.recs.some(r=>kindOf(r)==="work"&&fD0(r.start)===d));if(!free.length)return {h:t("ag_dayTaken")};
+ const lbl=free.length===1?amDL(free[0]):`${dm2(free[0])} – ${dm2(free[free.length-1])} (${free.length})`;
+ return {conf:1,l:t(kind==="sick"?"ag_sickL":"ag_vacL").replace("{d}",lbl),h:t(kind==="sick"?"ag_sickQ":"ag_vacQ").replace("{d}",lbl),run:async()=>{if(!await requireAdmin()||!await lockGuard(at2(free[0],0)))return {h:t("amCancelled")};
+  free.forEach(d=>{const x=at2(d,0),r={id:uid(),start:x,end:x,kind,note:"",sLoc:null,eLoc:null,edited:true,manual:true};D.recs.push(r);audLog("add",r.id,null,audSnap(r))});save();render();return {h:t("ag_dayAdded").replace("{n}",free.length)}}}}
+function aiRepeat(d0,s,e,w,place){const now=Date.now(),L2=[];for(let k=0;k<w;k++){const d=fAdd(d0,7*k),st=at2(d,s);let en=at2(d,e);if(en<=st)en=at2(fAdd(d,1),e);if(st>now&&!(D.plan||[]).some(p=>p.start<en&&p.end>st))L2.push([st,en])}
+ if(!L2.length)return {h:t("amClash")};return {conf:1,l:t("ag_repL").replace("{n}",L2.length),h:t("ag_repQ").replace("{n}",L2.length).replace("{s}",fHM(s)).replace("{e}",fHM(e)).replace("{d}",t("dn")[new Date(d0).getDay()]),
+  run:async()=>{L2.forEach(([a,b])=>D.plan.push({id:uid(),start:a,end:b,place,note:""}));save();syncNative();render();return {h:t("ag_planAdded").replace("{n}",L2.length),b:[{l:t("amB_sched"),f:()=>amSched(L2[0][0]),k:1}]}}}}
+function aiPlanEdit(p,i){const nd=i.new_date?aiD(i.new_date):fD0(p.start),s=i.new_start?aiM(i.new_start):aiMin(p.start),e=i.new_end?aiM(i.new_end):aiMin(p.end);if(nd==null||s==null||e==null)return {h:t("ag_badTimes")};
+ const st=at2(nd,s);let en=at2(nd,e);if(en<=st)en=at2(fAdd(nd,1),e);if(en-st>20*3600e3)return {h:t("ag_badTimes")};if((D.plan||[]).some(x=>x!==p&&x.start<en&&x.end>st))return {h:t("amClash")};
+ return {conf:1,l:t("ag_peditL").replace("{d}",amDL(p.start)),h:t("ag_editQ").replace("{d}",amDL(p.start)).replace("{a}",`${hm(p.start)}–${hm(p.end)}`).replace("{b}",`${amDL(st)} ${hm(st)}–${hm(en)}`),
+  run:async()=>{p.start=st;p.end=en;save();syncNative();render();AMX.ref={k:"plan",id:p.id};return {h:t("ag_edited"),c:amShiftC(p)}}}}
+function aiPlanDel(P){if(P.length===1){const p=P[0];return {conf:1,danger:1,l:t("ag_pdelL").replace("{d}",amDL(p.start)),h:t("ag_pdelQ").replace("{d}",amDL(p.start)).replace("{a}",`${hm(p.start)}–${hm(p.end)}`),c:amShiftC(p),
+  run:async()=>{D.plan=D.plan.filter(x=>x.id!==p.id);save();syncNative();render();return {h:t("ag_pdeleted").replace("{n}",1)}}}}
+ const ids=new Set(P.map(p=>p.id));return {conf:1,danger:1,l:t("ag_pclrL").replace("{n}",P.length),h:t("ag_pclrQ").replace("{n}",P.length),run:async()=>{D.plan=D.plan.filter(p=>!ids.has(p.id));save();syncNative();render();return {h:t("ag_pdeleted").replace("{n}",P.length)}}}}
+function aiAdj(ty,a,d0){const day=d0!=null&&d0<=amT0(0)?d0:amT0(0),d=ymd(new Date(day)),A=money(a);
+ return {conf:1,l:t("ag_adjL").replace("{k}",t("ag_k_"+ty)).replace("{v}",A),h:t("ag_adjQ").replace("{k}",t("ag_ka_"+ty)).replace("{v}",A).replace("{d}",amDL(day)),
+  run:async()=>{const x={id:uid(),t:ty,a,d,n:"",w:wMain().id};D.adj.push(x);audLog("add",null,null,{n:1,from:Date.now(),to:Date.now()});save();render();AMX.ref={k:"adj",id:x.id};return {h:t("ag_adjOk"),b:[{l:t("amB_money"),f:()=>amGo("money")}]}}}}
+function aiIncome(a,d0,cat){const day=d0!=null&&d0<=amT0(0)?d0:amT0(0),d=ymd(new Date(day)),A=money(a),lbl=t("ti_"+cat);
+ return {conf:1,l:t("ag_earnL").replace("{v}",A).replace("{c}",lbl),h:t("ag_earnQ").replace("{v}",A).replace("{c}",TXI[cat]+" "+lbl).replace("{d}",amDL(day)),
+  run:async()=>{const x={id:uid(),k:"inc",a,d,n:"",w:wMain().id,cat};D.tx.push(x);save();render();AMX.ref={k:"tx",id:x.id};return {h:t("ag_txOk"),b:[{l:t("ag_openBank"),f:()=>amGo("bank")}]}}}}
+function aiTool(name,inp){try{inp=inp&&typeof inp==="object"?inp:{};if(AIR[name])return {res:AIR[name](inp)};if(!AIA[name])return aiErr("unknown tool");
+  const r=AIA[name](inp);if(r.res||r.show)return r;const p=r.plan;if(!p)return aiErr("not available");if(p.conf||p.now)return {plan:p};
+  if(p.ask)return aiErr("missing detail: "+p.ask);return {res:{result:aiTxt(p.h)||"not possible"}}}catch(e){console.error(e);return aiErr("failed in the app")}}
+/* the model's tool results owed from the last turn, finished when the user confirms or declines */
+function aiOwed(){const o=AIO;AIO=null;return o?Object.entries(o).map(([id,c])=>({type:"tool_result",tool_use_id:id,content:String(c)})):[]}
+function aiMark(id,st,r){if(AIO&&id in AIO)AIO[id]=st==="ok"?"done"+(r&&r.h?": "+aiTxt(r.h).slice(0,200):""):"cancelled: "+aiTxt(r&&r.h||"")}
+function aiDrop(plans,why){(plans||[]).forEach(p=>{if(p&&p.aiId&&AIO&&p.aiId in AIO)AIO[p.aiId]=why})}
+function aiWithState(M){const C=M.map(m=>({role:m.role,content:m.content.map(b=>Object.assign({},b))}));
+ for(let k=C.length-1;k>=0;k--){if(C[k].role!=="user")continue;const tb=C[k].content.find(b=>b.type==="text");if(tb){tb.text="<app_state>"+JSON.stringify(aiState())+"</app_state>\n"+tb.text;break}}return C}
+function aiTrim(M){const ok=k=>M[k].role==="user"&&!M[k].content.some(b=>b.type==="tool_result");if(M.length<=18)return M;
+ for(let k=M.length-18;k<M.length;k++)if(ok(k))return M.slice(k);for(let k=M.length-1;k>=0;k--)if(ok(k))return M.slice(k);return []}
+async function aiCall(msgs){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
+ try{const r=await fetch(AI_URL,{method:"POST",headers:{"content-type":"application/json","x-yomi":AI_TAG},body:JSON.stringify({v:1,lang:L,dev:aiDev(),day:today0(),lic:aiTier()==="sub"&&D.lic?D.lic.code:undefined,messages:msgs}),signal:ctl.signal});
+  const j=await r.json().catch(()=>null);if(j&&+j.free>0)D.s.aiFreeN=+j.free;if(j&&+j.trial>0)D.s.aiTrialN=+j.trial;
+  if(!r.ok||!j||!Array.isArray(j.content)){const e=new Error("ai "+r.status);e.quota=!!(j&&j.error==="quota");e.busy=r.status===429&&!e.quota;throw e}return j}finally{clearTimeout(tm)}}
+async function aiAnswer(raw){const n=amN(raw);
+ if(AMX.pend&&AMX.pend.type==="conf"){if(amYes(n))return [await amConfirm()];const P=AMX.pend;if(AMH[P.mi])AMH[P.mi].used=1;AMX.pend=null;aiDrop(P.plans,amNo(n)?"the user declined":"not confirmed, the user wrote something else");if(amNo(n))return [{h:t("amCancelled")}]}
+ if(AMX.pend)AMX.pend=null;
+ if(AMX.undo&&/^(تراجع|رجعها|undo|ביטול|בטל|בטל את זה)$/.test(n.trim()))return [amUndoA()];
+ const off=async busy=>{const o=await amAnswer(raw);if(o&&o[0])o[0]=Object.assign({},o[0],{s:t(busy?"ai_busy":"ai_fallback")});return o};
+ const offQ=async()=>{const o=await amAnswer(raw);if(o&&o[0])o[0]=Object.assign({},o[0],{s:t("ai_quotaS").replace("{n}",aiCap()),b:(o[0].b||[]).concat([{l:"⭐ "+t("ai_subBtn"),f:()=>{aminClose();paywall()},p:1}])});return o};
+ if(navigator.onLine===false)return off(false);
+ if(aiUsed()>=aiCap())return offQ();
+ const keep=AIO,M=AIH.concat([{role:"user",content:aiOwed().concat([{type:"text",text:String(raw).slice(0,1500)}])}]),acts=[],shows=[];let said="";
+ try{for(let round=0;round<5;round++){const j=await aiCall(aiWithState(M));if(!round)aiCount();const C=j.content.filter(b=>b&&(b.type==="text"&&b.text||b.type==="tool_use"));
+   if(!C.length){M.push({role:"assistant",content:[{type:"text",text:"…"}]});break}M.push({role:"assistant",content:C});
+   const tx=C.filter(b=>b.type==="text").map(b=>b.text).join("\n").trim(),U=C.filter(b=>b.type==="tool_use");if(tx)said=tx;if(!U.length)break;
+   const R=[];let wait=false;
+   for(const u of U){const r=aiTool(u.name,u.input);if(r.plan){r.plan.aiId=u.id;acts.push(r.plan);R.push([u.id,"waiting for the user to confirm in the app"]);wait=true}else{if(r.show)shows.push(r.show);R.push([u.id,JSON.stringify(r.res||{})])}}
+   if(wait||round===4){AIO={};R.forEach(([id,c])=>{AIO[id]=c});break}
+   M.push({role:"user",content:R.map(([id,c])=>({type:"tool_result",tool_use_id:id,content:c}))})}
+ }catch(e){console.warn(e);AIO=keep;if(e.quota){D.s.aiUse={d:today0(),n:Math.max(aiUsed(),aiCap()===Infinity?0:aiCap())};save();aiHead();return offQ()}return off(!!e.busy)}
+ AIH=aiTrim(M);const out=[];if(said)out.push({h:aiFmt(said)});shows.forEach(s=>out.push(s));if(acts.length)out.push(...await amOut(acts));
+ if(!out.length)out.push({h:t("amDunno")});return out}
+/* first time Amin opens once the server exists: ask before anything leaves the phone */
+function aiAsk(){AMH.push({r:"a",h:t("ai_ask"),s:t("ai_askS")+" "+aiFreeTxt(),b:[{l:"✨ "+t("ai_yes"),p:1,f:()=>aiSet(true)},{l:t("ai_no"),f:()=>aiSet(false)}]})}
+function aiSet(on){D.s.ai=on?"on":"off";save();aiHead();amSay({h:t(on?"ai_onOk":"ai_offOk")})}
+
 /* ---------- Amin: the chat ---------- */
 const AM_ORB=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="s1" d="M12 3.2c.55 4.4 2.85 6.7 7.25 7.25-4.4.55-6.7 2.85-7.25 7.25-.55-4.4-2.85-6.7-7.25-7.25 4.4-.55 6.7-2.85 7.25-7.25z"/><path class="s2" d="M18.6 15.4c.22 1.65 1.08 2.5 2.73 2.73-1.65.22-2.51 1.08-2.73 2.73-.22-1.65-1.08-2.51-2.73-2.73 1.65-.23 2.51-1.08 2.73-2.73z"/></svg>`;
 function aminBtn(){const b=$("#hA");if(!b)return;const g=$("#hG"),on=!!(g&&g.style.display!=="none"&&D.s.name&&!SHARED&&!ADMIN_MODE&&!FIXQ&&!locked);b.style.display=on?"":"none";b.classList.toggle("nw",!D.s.amSeen);b.setAttribute("aria-label",t("amAria"))}
 function aminOpen(){if(document.querySelector(".amx:not([data-gone])"))return;const el=document.createElement("div");el.className="amx";el.setAttribute("role","dialog");el.setAttribute("aria-label",t("amAria"));
- el.innerHTML=`<div class="amh"><button class="amc" onclick="aminClose()" aria-label="close">✕</button><span class="amav">${AM_ORB}</span><div class="amt"><b>${t("amName")}</b><small>${t("amSub")}</small></div><button class="amnew" onclick="amReset()" aria-label="${t("amClear")}" title="${t("amClear")}">↺</button></div>
+ el.innerHTML=`<div class="amh"><button class="amc" onclick="aminClose()" aria-label="close">✕</button><span class="amav">${AM_ORB}</span><div class="amt"><b>${t("amName")}</b><small>${aiSub()}</small></div><button class="amnew" onclick="amReset()" aria-label="${t("amClear")}" title="${t("amClear")}">↺</button></div>
  <div class="aml" id="amL" aria-live="polite"></div><div class="ams" id="amS"></div>
  <form class="ami" onsubmit="amSend();return false"><button type="button" class="amcam" onclick="amRst()" aria-label="${t("rstT")}">${IC("cam")}</button><input id="amI" placeholder="${t("amPh")}" autocomplete="off" enterkeyhint="send" dir="auto"><button class="amgo" aria-label="send">${L==="en"?"➤":"➤"}</button></form>`;
  document.body.appendChild(el);ovPush("amin");requestAnimationFrame(()=>el.classList.add("in"));
@@ -6153,7 +6410,7 @@ function aminOpen(){if(document.querySelector(".amx:not([data-gone])"))return;co
  if(!AMH.length)amWelcome();
  amDraw();amChips();vib(15)}
 function aminClose(fromPop){const el=document.querySelector(".amx:not([data-gone])");if(!el)return;el.dataset.gone=1;el.classList.remove("in");setTimeout(()=>el.remove(),280);if(!fromPop)ovBack(1)}
-function amReset(){AMH=[];AMX.pend=null;AMX.ref=null;AMX.list=null;AMX.last=null;amWelcome();amDraw();amChips();vib(10)}
+function amReset(){AMH=[];AIH=[];AIO=null;AMX.pend=null;AMX.ref=null;AMX.list=null;AMX.last=null;amWelcome();amDraw();amChips();vib(10)}
 function amMsgH(m,i){if(m.r==="u")return `<div class="amm u" dir="auto">${esc(m.h)}</div>`;
  return `<div class="amm a ${m.danger&&!m.used?"dg":""}" style="--d:${i}">${m.h?`<p>${amBd(m.h)}</p>`:""}${m.c||""}${m.s?`<small class="amnote">${m.s}</small>`:""}${m.b&&m.b.length&&!m.used?`<div class="amacts">${m.b.map((b,j)=>`<button class="btn sm ${b.p?(m.danger?"red":""):"sec"}" onclick="amBtn(${i},${j})">${amBd(b.l)}</button>`).join("")}</div>`:""}</div>`}
 function amDraw(){const el=$("#amL");if(!el)return;el.innerHTML=AMH.map(amMsgH).join("")+(AMB?`<div class="amm a typ"><i></i><i></i><i></i></div>`:"");requestAnimationFrame(()=>{el.scrollTop=el.scrollHeight})}
@@ -6164,7 +6421,7 @@ function amBtn(i,j){const m=AMH[i];if(!m||!m.b||!m.b[j])return;const b=m.b[j];if
 function amSay(a){AMH.push(Object.assign({r:"a"},a));if(AMH.length>80)AMH.splice(0,AMH.length-80);amDraw();amChips()}
 function amSend(txt){const inp=$("#amI");txt=txt!=null?txt:(inp?inp.value:"");txt=String(txt).trim();if(!txt||AMB)return;if(inp&&txt===inp.value.trim())inp.value="";
  AMH.push({r:"u",h:txt});AMB=1;amDraw();AMX.curRaw=txt;const t0=Date.now();
- Promise.resolve().then(()=>amAnswer(txt)).catch(e=>{console.error(e);return [{h:t("amDunno"),sg:1}]}).then(A=>{A=A||[];
+ Promise.resolve().then(()=>aiOn()?aiAnswer(txt):amAnswer(txt)).catch(e=>{console.error(e);return [{h:t("amDunno"),sg:1}]}).then(A=>{A=A||[];
   const wait=Math.max(0,Math.min(900,320+A.reduce((s,a)=>s+String(a.h||"").length,0)*5)-(Date.now()-t0));
   setTimeout(()=>{AMB=0;A.forEach(a=>{if(a.sg)a.c=(a.c||"")+`<div class="amsg">${["amQ2","amQ1","amQ4","ag_x13"].map(k=>`<button class="chip" onclick="amChip('${k}')">${t(k)}</button>`).join("")}</div>`;AMH.push(Object.assign({r:"a"},a))});
    if(AMH.length>80)AMH.splice(0,AMH.length-80);if(amPendAsk){const P=amPendAsk;amPendAsk=null;amAsk(P)}else{amDraw();amChips()}},wait)})}

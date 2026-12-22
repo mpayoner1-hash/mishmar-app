@@ -1,0 +1,9 @@
+name = "yomi-amin"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# The Anthropic key is a secret set by the deploy workflow (ANTHROPIC_API_KEY), never written here.
+# To use a stronger model, add:
+# [vars]
+# MODEL = "claude-sonnet-5-5"
