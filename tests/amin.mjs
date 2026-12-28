@@ -1,0 +1,20 @@
+// Amin server limits, with a stand-in for Claude and for Cloudflare's shared counter. Run: node tests/amin.mjs
+import w,{Counter} from '../server/amin/worker.js';
+let calls=0,fails=0;globalThis.fetch=async()=>{calls++;return new Response(JSON.stringify({content:[{type:'text',text:'ok'}],stop_reason:'end_turn'}))};
+const mk=()=>{const M=new Map();return{idFromName:n=>n,get:n=>{if(!M.has(n)){const kv=new Map();M.set(n,new Counter({storage:{get:async k=>kv.get(k),put:async(k,v)=>kv.set(k,structuredClone(v))}}))}return{fetch:(u,o)=>M.get(n).fetch(new Request(u,o))}}}};
+let env;const O='https://mpayoner1-hash.github.io';const now=Date.now;let off=0;Date.now=()=>now()+off;
+const send=async(body,h={},ip='1.1.1.1')=>{const r=await w.fetch(new Request('https://a/',{method:'POST',headers:{'content-type':'application/json','x-yomi':'yomi-amin-v1',origin:O,'cf-connecting-ip':ip,...h},body:JSON.stringify(body)}),env);return r.status};
+const msg=t=>[{role:'user',content:t}],good=(x)=>x.filter(s=>s===200).length;
+const ck=(n,c,x)=>{console.log((c?'PASS ':'FAIL ')+n,c?'':x);if(!c)fails++};
+const run=async(n,f,step=4000)=>{const R=[];for(let i=0;i<n;i++){off+=step;R.push(await f(i))}return R};
+const round=(id='t1',ans='t1')=>[{role:'user',content:'hi'},{role:'assistant',content:[{type:'tool_use',id,name:'get_hours',input:{}}]},{role:'user',content:[{type:'tool_result',tool_use_id:ans,content:'x'}]}];
+env={ANTHROPIC_API_KEY:'x',COUNTER:mk()};let R;
+R=await run(60,()=>send({dev:'d1',messages:msg('hi')}));ck('one phone: 25 messages a day',good(R)===25,good(R));
+R=await run(300,()=>send({dev:'d1',messages:round()},{},'1.1.1.2'));ck('tool rounds are limited too (was 400)',good(R)===150,good(R));
+ck('a tool answer nobody asked for is refused',await send({dev:'d9',messages:round('t1','zz')})===400);
+R=await run(200,i=>send({dev:'x'+i,messages:msg('hi')},{},'2.2.2.2'));ck('changing the phone id: 60 per address',good(R)===60,good(R));
+ck('no origin refused',await send({dev:'q',messages:msg('x')},{origin:''},'3.3.3.3')===403);ck('other site refused',await send({dev:'q',messages:msg('x')},{origin:'https://evil.example'},'3.3.3.3')===403);
+ck('no phone id refused',await send({messages:msg('x')},{},'3.3.3.4')===400);
+env={ANTHROPIC_API_KEY:'x',COUNTER:mk(),DAY_BUDGET:'500'};calls=0;await run(900,i=>send({dev:'z'+i,messages:msg('hi')},{},'9.'+(i>>8)+'.'+(i&255)+'.1'),5);ck('owner ceiling holds with 900 addresses',calls===500,calls);
+env={ANTHROPIC_API_KEY:'x',COUNTER:{idFromName:n=>n,get:()=>({fetch:async()=>{throw 1}})}};calls=0;ck('broken counter spends nothing',await send({dev:'k',messages:msg('x')},{},'4.4.4.4')===429&&calls===0);
+process.exit(fails?1:0);

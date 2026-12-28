@@ -1,1 +1,6 @@
 vendor/
+*.keystore
+*.ks
+*.jks
+lineage
+__pycache__/

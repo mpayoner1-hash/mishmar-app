@@ -1,7 +1,7 @@
 {
   "name": "يومي · יומי – Yomi",
   "short_name": "يومي",
-  "description": "משמר הבטחון – تسجيل ساعات العمل، الأجر، المحافظ وكشف PDF",
+  "description": "تسجيل ساعات العمل، الأجر، المحافظ وكشف PDF",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

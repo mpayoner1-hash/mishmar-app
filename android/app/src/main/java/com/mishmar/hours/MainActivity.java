@@ -285,6 +285,14 @@ public class MainActivity extends Activity {
     /** Called from JavaScript: writes a file and opens the Android share sheet (WhatsApp etc.). */
     class Bridge {
         /* ---------- NFC ---------- */
+        /** Time since the phone was turned on, and which start it was: shows whether the clock was moved during a shift. */
+        @JavascriptInterface
+        public String mono() {
+            int b = 0;
+            try { b = android.provider.Settings.Global.getInt(getContentResolver(), android.provider.Settings.Global.BOOT_COUNT); } catch (Exception ignored) { }
+            return android.os.SystemClock.elapsedRealtime() + "|" + b;
+        }
+
         @JavascriptInterface
         public boolean hasNfc() { return nfc != null; }
 

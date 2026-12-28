@@ -14,16 +14,19 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file("../mishmar.keystore")
-            storePassword "android"
-            keyAlias "mishmar"
-            keyPassword "android"
+            // v91: the key is never in the repository. The workflow writes it from GitHub secrets; without them the build is unsigned.
+            if (System.getenv("YOMI_KEYSTORE")) {
+                storeFile file(System.getenv("YOMI_KEYSTORE"))
+                storePassword System.getenv("YOMI_KEY_PASS")
+                keyAlias System.getenv("YOMI_KEY_ALIAS") ?: "yomi"
+                keyPassword System.getenv("YOMI_KEY_PASS")
+            }
         }
     }
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.release
+            signingConfig System.getenv("YOMI_KEYSTORE") ? signingConfigs.release : null
         }
     }
     lint {

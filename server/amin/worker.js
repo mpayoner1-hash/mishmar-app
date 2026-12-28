@@ -7,7 +7,9 @@ const APP_TAG = "yomi-amin-v1";
 // Same public key the app uses to check subscription codes (codes are signed with a private key that never leaves the owner).
 const LIC_PUB = { kty: "EC", crv: "P-256", x: "02ELDUKnbL46MKxbDr5KY9Sh4d9S8JvvUjTW1EpfyBY", y: "M3g9Ik_qTP5mbaGJlTFIqUuk_KKGFd1VdFCcZ2jN_34" };
 // Smart messages a day: the app counts them (free and trial); this is the server's own ceiling per phone without a code.
-const FREE_PER_DAY = 5, TRIAL_PER_DAY = 20, NO_CODE_CEILING = 25, SUB_CEILING = 300;
+const FREE_PER_DAY = 5, TRIAL_PER_DAY = 20, NO_CODE_CEILING = 25, SUB_CEILING = 300, BASIC_CEILING = 20;
+// one company code is shared by many phones: this is the ceiling for the whole code
+const CODE_CEILING = 3000;
 const ORIGINS = ["https://appassets.androidplatform.net", "https://mpayoner1-hash.github.io"];
 // local test pages are allowed only when the ALLOW_LOCAL variable is set to 1 (never needed in production)
 const LOCAL_ORIGINS = ["http://127.0.0.1:8765", "http://localhost:8765"];
@@ -65,9 +67,42 @@ const TOOLS = [
 ];
 TOOLS[TOOLS.length - 1].cache_control = { type: "ephemeral" };
 const TOOL_NAMES = new Set(TOOLS.map(t => t.name));
-// a ceiling on calls to Claude per server instance per day, in case every other limit is dodged (DAY_BUDGET overrides it)
-let DAY_N = 0, DAY_K = "";
-function budget(env) { const k = new Date().toISOString().slice(0, 10); if (k !== DAY_K) { DAY_K = k; DAY_N = 0; } if (DAY_N >= (+env.DAY_BUDGET || 4000)) return false; DAY_N++; return true; }
+
+// v91: the counters that matter live in one Durable Object, so they survive restarts and are shared by every server instance.
+// Every request counts: a new message as a turn, a tool round as a step (at most STEPS_PER_TURN for each turn).
+const STEPS_PER_TURN = 6, DAY_BUDGET = 4000;
+export function count(store, day, items) {
+  if (store.day !== day) { store.day = day; store.n = {}; }
+  for (const [k, max] of items) if ((store.n[k] || 0) >= max) return k;
+  for (const [k] of items) store.n[k] = (store.n[k] || 0) + 1;
+  return "";
+}
+export class Counter {
+  constructor(state) { this.state = state; this.s = null; }
+  async fetch(req) {
+    const { day, items } = await req.json();
+    if (!this.s) this.s = (await this.state.storage.get("s")) || { day: "", n: {} };
+    const hit = count(this.s, day, items);
+    if (!hit) await this.state.storage.put("s", this.s);
+    return new Response(JSON.stringify({ hit }));
+  }
+}
+const LOCAL = { day: "", n: {} };
+// "" = allowed, otherwise the name of the limit that was reached. Fails closed: if the shared counter is broken, nothing is spent.
+async function spend(env, parts) {
+  const day = new Date().toISOString().slice(0, 10);
+  if (!env.COUNTER) return count(LOCAL, day, parts);
+  try {
+    // one shared counter per phone, per address, per code, and last the owner's daily ceiling
+    for (const it of parts) {
+      const name = it[0], items = [it];
+      const r = await env.COUNTER.get(env.COUNTER.idFromName(name)).fetch("https://c/", { method: "POST", body: JSON.stringify({ day, items }) });
+      const hit = (await r.json()).hit;
+      if (hit) return hit;
+    }
+    return "";
+  } catch { return "all"; }
+}
 
 // best effort limits per server instance: bursts and a daily ceiling per address and per phone
 const HITS = new Map();
@@ -118,31 +153,21 @@ export async function codeOk(code) {
   if (!m) return false;
   let hit = LICS.get(m[0]);
   if (!hit) {
-    let ok = false, e = "";
+    let ok = false, e = "", q = "p";
     try {
       const f = new TextDecoder().decode(b64u(m[1])).split("|");
-      e = f[0] === "p" ? f[2] : f[0] === "c" ? f[3] : "";
+      e = f[0] === "p" ? f[2] : f[0] === "c" ? f[3] : ""; if (f[0] === "c" && f[6] === "b") q = "b";
       if (/^\d{4}-\d\d-\d\d$/.test(e)) {
         LIC_KEY = LIC_KEY || await crypto.subtle.importKey("jwk", LIC_PUB, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
         ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, LIC_KEY, b64u(m[2]), new TextEncoder().encode(m[1]));
       }
     } catch { ok = false; }
-    hit = { ok, e };
+    hit = { ok, e, q };
     if (LICS.size > 3000) LICS.clear();
     LICS.set(m[0], hit);
   }
-  return hit.ok && hit.e >= dayUTC(-1);
+  return hit.ok && hit.e >= dayUTC(-1) ? hit.q : false;
 }
-// a "turn" is a new message from the user (tool round-trips inside one answer are not counted)
-const TURNS = new Map();
-function turn(key, day, max) {
-  const k = key + "|" + day, n = TURNS.get(k) || 0;
-  if (n >= max) return false;
-  if (TURNS.size > 20000) TURNS.clear();
-  TURNS.set(k, n + 1);
-  return true;
-}
-
 function reply(body, status, origin) {
   const h = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
   if (origin) { h["access-control-allow-origin"] = origin; h["vary"] = "origin"; }
@@ -166,10 +191,20 @@ export default {
     if (!allow("ip:" + ip, pm + 10, 600) || (dev && !allow("dev:" + dev, pm, 400))) return reply({ error: "busy" }, 429, origin);
     const messages = cleanMessages(body && body.messages);
     if (!messages) return reply({ error: "bad" }, 400, origin);
-    const sub = await codeOk(body.lic), cd = /^\d{4}-\d\d-\d\d$/.test(body.day || "") && body.day >= dayUTC(-1) && body.day <= dayUTC(1) ? body.day : dayUTC(0);
-    const isTurn = messages[messages.length - 1].content.some(b => b.type === "text");
-    if (isTurn && !(sub ? turn("lic:" + String(body.lic).slice(-24), cd, SUB_CEILING) : (turn("dev:" + (dev || ip), cd, NO_CODE_CEILING) && turn("ipt:" + ip, cd, NO_CODE_IP_CEILING)))) return reply({ error: sub ? "busy" : "quota", tier: sub ? "sub" : "free", free: FREE_PER_DAY, trial: TRIAL_PER_DAY }, 429, origin);
-    if (!budget(env)) return reply({ error: "busy" }, 429, origin);
+    const q = await codeOk(body.lic), sub = !!q;
+    // only the app: a browser page of ours, or the Android app (its page also sends an origin)
+    if (!origin && env.ALLOW_LOCAL !== "1") return reply({ error: "app" }, 403, origin);
+    if (!sub && !dev) return reply({ error: "bad" }, 400, origin);
+    // a tool round must answer the tool call that Claude just made; anything else is a new message
+    const last = messages[messages.length - 1].content, prev = messages.length > 1 ? messages[messages.length - 2] : null;
+    const asked = new Set(prev && prev.role === "assistant" ? prev.content.filter(x => x.type === "tool_use").map(x => x.id) : []);
+    const isTurn = !(last.length && last.every(x => x.type === "tool_result" && asked.has(x.tool_use_id)));
+    if (last.some(x => x.type === "tool_result" && !asked.has(x.tool_use_id))) return reply({ error: "bad" }, 400, origin);
+    const cap = q === "b" ? BASIC_CEILING : sub ? SUB_CEILING : NO_CODE_CEILING, who = sub ? "lic:" + String(body.lic).replace(/\s+/g, "").slice(-24) + (dev ? "|" + dev : "") : "dev:" + dev;
+    const k = isTurn ? "t" : "s", x = isTurn ? 1 : STEPS_PER_TURN;
+    const parts = [[k + who, cap * x], ...(sub ? [[k + "code:" + String(body.lic).replace(/\s+/g, "").slice(-24), CODE_CEILING * x]] : [[k + "ip:" + ip, NO_CODE_IP_CEILING * x]]), ["all", +env.DAY_BUDGET || DAY_BUDGET]];
+    const hit = await spend(env, parts);
+    if (hit) return reply({ error: hit === "all" || sub ? "busy" : "quota", tier: sub ? "sub" : "free", free: FREE_PER_DAY, trial: TRIAL_PER_DAY }, 429, origin);
     const lang = ["ar", "he", "en"].includes(body.lang) ? body.lang : "ar";
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",

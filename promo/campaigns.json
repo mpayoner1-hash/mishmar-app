@@ -4,7 +4,7 @@
  "campaigns": [
   {
    "id": "gta6",
-   "on": true,
+   "on": false,
    "prize": "g",
    "from": "2026-12-01",
    "to": "",

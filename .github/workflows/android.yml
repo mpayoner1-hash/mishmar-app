@@ -31,14 +31,44 @@ jobs:
       - name: Bundle OCR and face engines (offline door check)
         run: bash tools/fetch-vendor.sh android/app/src/main/assets/www/vendor
 
-      - name: Build signed APK
+      - name: Signing key from the repository secrets
+        id: key
+        env:
+          NEW: ${{ secrets.YOMI_KEYSTORE_B64 }}
+          OLD: ${{ secrets.YOMI_OLD_KEYSTORE_B64 }}
+          LIN: ${{ secrets.YOMI_LINEAGE_B64 }}
+        run: |
+          if [ -z "$NEW" ]; then echo "::warning::No signing key in the secrets: building without a signature, nothing will be published."; exit 0; fi
+          umask 077; D="$RUNNER_TEMP/key"; mkdir -p "$D"
+          printf %s "$NEW" | base64 -d > "$D/new.ks"; [ -n "$OLD" ] && printf %s "$OLD" | base64 -d > "$D/old.ks"; [ -n "$LIN" ] && printf %s "$LIN" | base64 -d > "$D/lineage"
+          echo "YOMI_KEYSTORE=$D/new.ks" >> "$GITHUB_ENV"; echo "ok=1" >> "$GITHUB_OUTPUT"
+
+      - name: Build APK and AAB
         working-directory: android
+        env:
+          YOMI_KEY_PASS: ${{ secrets.YOMI_KEY_PASS }}
+          YOMI_KEY_ALIAS: yomi
         run: VERSION_CODE=$(( ${{ github.run_number }} + 30 )) gradle assembleRelease bundleRelease --no-daemon --stacktrace
 
+      # phones that already have the app accept the new key because the old key vouched for it (key rotation, Android 9 and up)
+      - name: Sign with key rotation
+        if: steps.key.outputs.ok == '1'
+        env:
+          NP: ${{ secrets.YOMI_KEY_PASS }}
+          OP: ${{ secrets.YOMI_OLD_KEY_PASS }}
+        run: |
+          D="$RUNNER_TEMP/key"; A=android/app/build/outputs/apk/release/app-release.apk
+          [ -f "$D/lineage" ] || exit 0
+          S=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner
+          "$S" sign --ks "$D/old.ks" --ks-key-alias mishmar --ks-pass env:OP --key-pass env:OP --next-signer --ks "$D/new.ks" --ks-key-alias yomi --ks-pass env:NP --key-pass env:NP --lineage "$D/lineage" --rotation-min-sdk-version 28 "$A"
+          "$S" verify --verbose --print-certs "$A" | head -20
+
       - name: Rename APK
+        if: steps.key.outputs.ok == '1'
         run: cp android/app/build/outputs/apk/release/app-release.apk mishmar-hours.apk && cp android/app/build/outputs/bundle/release/app-release.aab mishmar-hours.aab
 
       - uses: actions/upload-artifact@v4
+        if: steps.key.outputs.ok == '1'
         with:
           name: mishmar-hours-apk
           path: |
@@ -46,6 +76,7 @@ jobs:
             mishmar-hours.aab
 
       - name: Publish release
+        if: steps.key.outputs.ok == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

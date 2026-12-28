@@ -7,6 +7,8 @@
         <include domain="database" path="." />
         <exclude domain="root" path="app_webview/Default/Cache" />
         <exclude domain="root" path="app_webview/Default/Code Cache" />
+        <!-- photos of documents and signatures stay on the phone -->
+        <exclude domain="root" path="app_webview/Default/IndexedDB" />
     </cloud-backup>
     <device-transfer>
         <include domain="root" path="app_webview" />
