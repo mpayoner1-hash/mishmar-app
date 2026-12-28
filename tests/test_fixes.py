@@ -116,8 +116,20 @@ with sync_playwright() as pw:
     r=p.evaluate("()=>[D.recs[0].clk,D.recs[0].edited]");ck('16 moved clock marks the shift',470<=(r[0] or 0)<=490 and r[1],r);c.close()
     c,p=fresh(b);p.evaluate("()=>{window.__t=1000;window.AndroidApp=new Proxy({mono:()=>window.__t+'|7'},{get:(o,k)=>k in o?o[k]:undefined});closeM();void doStart()}");tick(p,900)
     p.clock.set_system_time(at(2026,12,20,20));p.evaluate("()=>{window.__t+=8*36e5;closeM();void doEnd()}");tick(p,300);p.evaluate("()=>sheetDone(true)");tick(p,900);r=p.evaluate("()=>[D.recs[0].clk,!!D.recs[0].edited]");ck('16 an honest shift is not marked',r==[None,False],r);c.close()
+    # v92 live shift: the money shown must equal the pay engine, second by second and across the overtime steps
+    c,p=fresh(b);p.evaluate("()=>{D.s.rate='40';save();closeM();void doStart()}");tick(p,900);p.evaluate("()=>closeM()")
+    for h,step in ((1,'125'),(7.5,'125'),(9,'150'),(11,'150')):
+        p.clock.set_system_time(at(2026,12,20,12)+datetime.timedelta(hours=h));tick(p,1500)
+        r=p.evaluate("""()=>{const a=active(),x=Object.assign({},a,{end:Date.now()});return [liveNow(a).pay,calc([x],D.r,D.s.rate).rpay[a.id],document.querySelector('#lvP').textContent,document.querySelector('#lvS').innerText]}""")
+        ck(f'v92 live pay after {h} h',abs(r[0]-r[1])<=1.1 and step in r[3],r)
+    r=p.evaluate("()=>{const v=liveCalc(active());return v.st}");ck('v92 overtime step',r==2,r)
+    p.evaluate("()=>toggleBreak()");tick(p,900);r1=p.evaluate("()=>liveNow(active()).pay");p.clock.set_system_time(at(2026,12,20,23,40));tick(p,1500);r2=p.evaluate("()=>liveNow(active()).pay");ck('v92 no money is added during a break',abs(r1-r2)<0.8,(r1,r2))
+    p.evaluate("()=>toggleBreak()");tick(p,600);p.click('.big.stop');tick(p,400);p.evaluate("()=>sheetDone(true)");tick(p,900);ck('v92 end button works',p.evaluate("()=>!active()&&!!D.recs[0].end"))
+    p.evaluate("()=>{closeM();D.s.rate='';D.recs=[];save();void doStart()}");tick(p,900);p.evaluate("()=>{closeM();render()}");ck('v92 without a rate: no money, a way to set it',p.evaluate("()=>!document.querySelector('#lvP')&&!!document.querySelector('.slvr')"));ck('v92 no errors',not p.errs,p.errs[:3]);c.close()
+    c,p=fresh(b);p.evaluate("()=>{const e=Date.now()-5*36e5;D.recs=[{id:'z',kind:'work',start:e-8*36e5,end:e}];save();closeM();render()}");ck('v92 short rest is pointed out',p.evaluate("()=>/5:00/.test((document.querySelector('.rstl')||{}).innerText)"))
+    p.evaluate("()=>{D.recs[0].end-=4*36e5;D.recs[0].start-=4*36e5;save();render()}");ck('v92 nothing after 9 h of rest',p.evaluate("()=>!document.querySelector('.rstl')"));c.close()
     # 18, 21, 22, 23 on every screen
-    c,p=fresh(b);p.emulate_media(reduced_motion='reduce');ck('18 game banner hidden',p.evaluate("()=>prCamps(PROMO_DEF).length===0"))
+    c,p=fresh(b);p.emulate_media(reduced_motion='reduce');ck('18 gift banner shown with its conditions',p.evaluate("()=>{prOpen(0);const x=document.querySelector('.bsx').innerText;bsClose();return x.includes('1500')&&x.includes('17')&&x.includes('4.1')}"))
     AXEP=os.environ.get('AXE')
     if AXEP:
         p.evaluate(open(AXEP).read());tot=collections.Counter();ex=[]

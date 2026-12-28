@@ -13,3 +13,4 @@ if [ -n "$(adb shell pidof $P)" ] && ! adb logcat -d | grep -q "FATAL EXCEPTION"
 adb logcat -d | grep -i "chromium.*console.*\(error\|uncaught\)" | head
 O=$(adb install -r fake.apk 2>&1); if echo "$O" | grep -qi success; then say $1 "fake update with the old key: accepted"; [ "$1" -ge 28 ] && F=1; else say $1 "fake update with the old key: refused"; fi
 exit $F
+# v92 2026-12-28
