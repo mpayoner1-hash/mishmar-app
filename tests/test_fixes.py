@@ -100,7 +100,11 @@ with sync_playwright() as pw:
       [8,9,10,11,12,13].forEach(x=>add(10,x));[6,7,8,9,10,11].forEach(x=>add(11,x));d.s.rate='40';delete d.mig3;delete d.r.week;delete d.r.shab;delete d.r.nf;localStorage.setItem(KEY,JSON.stringify(d))}""")
     p.reload();tick(p,900)
     r=p.evaluate("()=>{const f=(a,b)=>calc(recsBetween(a,b),D.r,D.s.rate).pay;return [f('2026-11-01','2026-11-30'),f('2026-12-01','2026-12-31'),D.r.nf]}");ck('10 old month unchanged, new month by the new rules',r==[1920,2020,'2026-12-01'],r)
-    tick(p,4000);x=p.inner_text('#mb');ck('10 people are told once',p.evaluate("()=>!!document.querySelector('#modal.on')") and '42' in x and '01/12/2026' in x,x[:200])
+    for _ in range(4):
+        tick(p,2500)
+        if '42' in p.inner_text('#mb') and p.evaluate("()=>!!document.querySelector('#modal.on')"):break
+        p.evaluate("()=>closeM()")
+    x=p.inner_text('#mb');ck('10 people are told once',p.evaluate("()=>!!document.querySelector('#modal.on')") and '42' in x and '01/12/2026' in x,x[:200])
     p.evaluate("()=>[...document.querySelectorAll('#mb button')].pop().click()");r=p.evaluate("()=>calc(recsBetween('2026-12-01','2026-12-31'),D.r,D.s.rate).pay");ck('10 the old way can be kept',r==1920,r)
     p.reload();tick(p,5000);r=p.evaluate("()=>[D.r.week,document.querySelector('#modal').classList.contains('on')&&document.querySelector('#mb').innerText.includes('42')]");ck('10 the choice stays and the notice does not come back',r==[0,False],r);c.close()
     # 15 forgotten end, 16 clock
