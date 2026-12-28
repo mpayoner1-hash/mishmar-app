@@ -4,3 +4,4 @@ vendor/
 *.jks
 lineage
 __pycache__/
+key/

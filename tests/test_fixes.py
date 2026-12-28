@@ -94,6 +94,15 @@ with sync_playwright() as pw:
     r=p.evaluate(C,[REC,{},[[25,17,6],[26,17,6]]]);ck('10 Shabbat by date when off',r['sat']==6 and r['fri']==6,r)
     p.evaluate("()=>{D.recs=[];go('settings')}");tick(p,600);p.evaluate("()=>{document.querySelector('#rWk').checked=true;document.querySelector('#rSh').checked=true;return saveSet()}");tick(p,300);ck('10 settings are saved',p.evaluate("()=>D.r.week===42&&D.r.shab==='sun'"))
     c.close()
+    # rules switched on: a phone with records keeps last month's amounts, this month uses the new rules, one notice with a way back
+    c,p=fresh(b)
+    p.evaluate("""()=>{const d=JSON.parse(localStorage.getItem(KEY));d.recs=[];let i=0;const add=(m,x)=>{const s=new Date(2026,m,x,7).getTime();d.recs.push({id:'q'+i++,kind:'work',start:s,end:s+8*36e5})};
+      [8,9,10,11,12,13].forEach(x=>add(10,x));[6,7,8,9,10,11].forEach(x=>add(11,x));d.s.rate='40';delete d.mig3;delete d.r.week;delete d.r.shab;delete d.r.nf;localStorage.setItem(KEY,JSON.stringify(d))}""")
+    p.reload();tick(p,900)
+    r=p.evaluate("()=>{const f=(a,b)=>calc(recsBetween(a,b),D.r,D.s.rate).pay;return [f('2026-11-01','2026-11-30'),f('2026-12-01','2026-12-31'),D.r.nf]}");ck('10 old month unchanged, new month by the new rules',r==[1920,2020,'2026-12-01'],r)
+    tick(p,4000);x=p.inner_text('#mb');ck('10 people are told once',p.evaluate("()=>!!document.querySelector('#modal.on')") and '42' in x and '01/12/2026' in x,x[:200])
+    p.evaluate("()=>[...document.querySelectorAll('#mb button')].pop().click()");r=p.evaluate("()=>calc(recsBetween('2026-12-01','2026-12-31'),D.r,D.s.rate).pay");ck('10 the old way can be kept',r==1920,r)
+    p.reload();tick(p,5000);r=p.evaluate("()=>[D.r.week,document.querySelector('#modal').classList.contains('on')&&document.querySelector('#mb').innerText.includes('42')]");ck('10 the choice stays and the notice does not come back',r==[0,False],r);c.close()
     # 15 forgotten end, 16 clock
     c,p=fresh(b);p.evaluate("()=>{closeM();void doStart()}");tick(p,900);p.clock.set_system_time(at(2026,12,22,14));p.evaluate("()=>{closeM();void doEnd()}");tick(p,400)
     ck('15 a 50 h shift is questioned',any(n in p.inner_text('#mb') for n in ('49','50')) and p.evaluate("()=>!!active()"));p.evaluate("()=>[...document.querySelectorAll('#mb button')][0].click()");tick(p,600)
