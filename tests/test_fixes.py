@@ -118,6 +118,14 @@ with sync_playwright() as pw:
     p.clock.set_system_time(at(2026,12,20,20));p.evaluate("()=>{window.__t+=8*36e5;closeM();void doEnd()}");tick(p,300);p.evaluate("()=>sheetDone(true)");tick(p,900);r=p.evaluate("()=>[D.recs[0].clk,!!D.recs[0].edited]");ck('16 an honest shift is not marked',r==[None,False],r);c.close()
     c,p=fresh(b)
     ck('v93 amounts read the same everywhere',p.evaluate("()=>money(1234.5)==='\u2066\u20aa 1,234.50\u2069'&&moneyS(80)==='\u2066\u20aa 80\u2069'&&moneyS(80.5)==='\u2066\u20aa 80.50\u2069'"));c.close()
+    # v94 the worker card carries the company's logo, never the app's
+    c,p=fresh(b);p.evaluate("()=>{D.s.employer='مطعم النموذج';save();go('idTab')}");tick(p,900)
+    ck('v94 no Yomi logo on the card without a picture',p.evaluate("()=>{const s=[...document.querySelectorAll('#w2s img')].map(x=>decodeURIComponent(x.src)).join('');return s.length>0&&!s.includes(appLogo())&&s.includes(coMono(D.s.employer))}"))
+    from PIL import Image as PI;PI.new('RGB',(400,200),(200,30,30)).save('/tmp/lg.png')
+    with p.expect_file_chooser() as fc:p.evaluate("()=>{void coLogoPick()}")
+    fc.value.set_files('/tmp/lg.png');p.wait_for_timeout(900);tick(p,900)
+    ck('v94 the added logo is on the card',p.evaluate("()=>{const d=DOCS[coKey()],s=[...document.querySelectorAll('#w2s img')].map(x=>decodeURIComponent(x.src)).join('');return !!d&&s.includes(d)&&!s.includes(appLogo())}"))
+    ck('v94 it belongs to that company only',p.evaluate("()=>coPic('مطعم النموذج')!==''&&coPic('شركة ثانية')===''&&coKey('מסעדה')!==coKey('חברה')&&coKey('')!==coKey()"));p.wait_for_timeout(300);p.reload();tick(p,900);p.wait_for_timeout(400);ck('v94 it is still there after reopening',p.evaluate("()=>!!DOCS[coKey()]"));ck('v94 no errors',not p.errs,p.errs[:3]);c.close()
     # v92 live shift: the money shown must equal the pay engine, second by second and across the overtime steps
     c,p=fresh(b);p.evaluate("()=>{D.s.rate='40';save();closeM();void doStart()}");tick(p,900);p.evaluate("()=>closeM()")
     for h,step in ((1,'125'),(7.5,'125'),(9,'150'),(11,'150')):

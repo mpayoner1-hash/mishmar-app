@@ -1804,7 +1804,21 @@ html[dir] .card.slv .timer{color:#fff}html[dir=rtl] .slv .timer,html[dir=rtl] .s
 <div class="toast" id="toast"></div>
 <script>
 /* the employer's own logo on its cards and reports; the app keeps the Yomi logo */
-function coLogo(e){return DOCS.brandLogo||appLogo()}
+/* v94: each company or restaurant has its own logo, added by the user. The worker card never shows the Yomi logo: without a picture it shows the company's initials */
+const coKey=e=>"elogo_"+fnv(String((e===undefined?D.s.employer:e)||"").trim().replace(/\s+/g," ").toLowerCase());
+const coPic=e=>DOCS[coKey(e)]||DOCS.brandLogo||"";
+function coLogo(e){return coPic(e)||appLogo()}
+function cardLogo(){return coPic()||coMono(D.s.employer)}
+function coMono(n){n=String(n||"").trim();const w=n.split(/\s+/).filter(x=>/[\p{L}\p{N}]/u.test(x)),rtl=/[\u0590-\u06FF]/.test(n),x=w.slice(0,2).map(q=>[...q.replace(/^(ال|ה)(?=\S{3})/,"")][0]||"").join(/[\u0600-\u06FF]/.test(n)?" ":"").toUpperCase();
+ const g=x?`<text x="48" y="50" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="${x.length>1?38:52}" fill="#0f5a44"${rtl?' direction="rtl"':""}>${esc(x)}</text>`:`<path d="M28 72V26h26v46M54 40h14v32M22 72h52M36 36h10M36 46h10M36 56h10" fill="none" stroke="#0f5a44" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 96 96"><rect width="96" height="96" fill="#fff"/>${g}</svg>`)}
+async function coLogoPick(){if(!D.s.employer){toast(t("clgNoCo"),3500);return go("settings")}
+ if(DOCS[coKey()]){const r=await new Promise(res=>{window._sheetRes=res;modal(`<h2>🏢 ${esc(D.s.employer)}</h2><img src="${DOCS[coKey()]}" alt="" style="display:block;width:130px;height:130px;object-fit:contain;margin:6px auto 14px;border-radius:18px;background:#fff"><button class="btn w" onclick="sheetDone('new')">🖼 ${t("clgCh")}</button><button class="btn sec w" style="margin-top:8px" onclick="sheetDone('del')">✕ ${t("clgDel")}</button><button class="btn sec w" style="margin-top:8px" onclick="sheetDone(null)">${t("cancel")}</button>`)});
+  if(!r)return;if(r==="del"){delete DOCS[coKey()];saveDocs();render();return toast("✓ "+t("saved"))}}
+ const d=await pickImage();if(!d)return;const im=new Image();im.src=d;try{await im.decode()}catch(e){return toast("⚠ "+t("clgBad"),3500)}
+ /* the whole logo in a square, on its own background colour, nothing cut off */
+ const c=document.createElement("canvas"),N=480;c.width=c.height=N;const x=c.getContext("2d"),q=document.createElement("canvas");q.width=q.height=1;const y=q.getContext("2d");y.drawImage(im,0,0,Math.max(1,im.width*.02),Math.max(1,im.height*.02),0,0,1,1);const p=y.getImageData(0,0,1,1).data;x.fillStyle=p[3]>240?`rgb(${p[0]},${p[1]},${p[2]})`:"#fff";x.fillRect(0,0,N,N);
+ const k=Math.min(N/im.width,N/im.height)*(p[3]>240?1:.88),w=im.width*k,h=im.height*k;x.imageSmoothingQuality="high";x.drawImage(im,(N-w)/2,(N-h)/2,w,h);DOCS[coKey()]=c.toDataURL("image/jpeg",.92);saveDocs();render();vib([20,30,20]);toast("✓ "+t("clgOk"),3000)}
 /* the Yomi hourglass logo, drawn in the current brand colour */
 let _ylC=null,_ylU=null;
 function appLogo(){const c=BC();if(c===_ylC)return _ylU;
@@ -1891,6 +1905,7 @@ Object.assign(T.en,{"smBtn": "Send the shortfall to your employer", "smT": "Mess
 ;(()=>{const A={"ar": {"nrT": "حساب الإضافي صار أدق", "nrH": "من {d}: كل ساعة عادية فوق 42 بالأسبوع بتنحسب إضافي، والسبت بيبلّش من غروب الجمعة وبيخلص بغروب السبت. الأشهر اللي قبل ما تغيّرت. الحساب تقديري، والمرجع هو التلوش.", "nrOk": "تمام", "nrOff": "خلّي الحساب القديم"}, "he": {"nrT": "חישוב השעות הנוספות מדויק יותר", "nrH": "מ־{d}: כל שעה רגילה מעל 42 בשבוע נחשבת נוספת, והשבת מתחילה בשקיעה ביום שישי ומסתיימת בשקיעה בשבת. החודשים הקודמים לא השתנו. החישוב הוא הערכה, והקובע הוא התלוש.", "nrOk": "הבנתי", "nrOff": "להשאיר את החישוב הישן"}, "en": {"nrT": "Overtime is worked out more closely", "nrH": "From {d}: regular hours above 42 in a week count as overtime, and Shabbat runs from sunset on Friday to sunset on Saturday. Earlier months have not changed. This is an estimate; your payslip is what counts.", "nrOk": "Got it", "nrOff": "Keep the old way"}};for(const l in A)Object.assign(T[l],A[l])})();
 ;(()=>{const A={"ar": {"alN": "{n} تنبيهات إلك", "wk42T": "ساعات هالأسبوع", "wk42L": "ضايل {x} قبل ما تصير الساعات إضافي", "wk42O": "وصلت حد الأسبوع. كل ساعة زيادة إضافي.", "rstL": "ارتحت {x} بس من آخر وردية. القانون بيعطيك 8 ساعات راحة على الأقل بين يوم شغل والثاني.", "lvSo": "كسبت لحد هلّق (تقديري)", "lvFix": "أجر الوردية الثابت", "lvRate": "حط سعر الساعة وشوف مصاريك بتزيد", "lvLeft": "ضايل {x} لنهاية الوردية", "lvOver": "خلّصت وقت الوردية المعتاد", "lvN1": "بعد {x} بيبلّش الإضافي {p}%", "lvN2": "بعد {x} بيصير {p}%", "lvO": "هلّق إضافي {p}%", "prFairT": "قديش بدها وقت؟", "prFair": "من الاشتراك الشخصي لحاله: {p} يوم، يعني حوالي {y} سنين. بتوصل أسرع مع الدعوات: صاحب بيدفع = {f} نقطة، وشركة بتشترك عن طريقك = 1000 نقطة.", "prAge": "اللعبة للكبار، 17 سنة وطالع. يومي مش تابع لشركة اللعبة ولا مدعوم منها."}, "he": {"alN": "{n} התראות בשבילך", "wk42T": "השעות השבוע", "wk42L": "נשארו {x} עד שהשעות נחשבות נוספות", "wk42O": "הגעת למכסה השבועית. כל שעה מעבר היא נוספת.", "rstL": "נחת רק {x} מאז המשמרת האחרונה. החוק נותן לפחות 8 שעות מנוחה בין יום עבודה למשנהו.", "lvSo": "הרווחת עד עכשיו (הערכה)", "lvFix": "שכר קבוע למשמרת", "lvRate": "מגדירים שכר לשעה ורואים את הכסף עולה", "lvLeft": "נשארו {x} לסוף המשמרת", "lvOver": "עבר הזמן הרגיל של המשמרת", "lvN1": "בעוד {x} מתחילות נוספות {p}%", "lvN2": "בעוד {x} עובר ל־{p}%", "lvO": "עכשיו נוספות {p}%", "prFairT": "כמה זמן זה לוקח?", "prFair": "מהמנוי האישי לבד: {p} ימים, בערך {y} שנים. מגיעים מהר יותר עם הזמנות: חבר שמשלם = {f} נקודות, וחברה שמצטרפת דרכך = 1000 נקודות.", "prAge": "המשחק לבני 17 ומעלה. יומי אינה קשורה לחברת המשחק ואינה בחסותה."}, "en": {"alN": "{n} notices for you", "wk42T": "This week's hours", "wk42L": "{x} left before hours count as overtime", "wk42O": "You reached the weekly limit. Every extra hour is overtime.", "rstL": "Only {x} of rest since your last shift. The law gives you at least 8 hours between one work day and the next.", "lvSo": "Earned so far (estimate)", "lvFix": "Fixed pay for this shift", "lvRate": "Set your hourly pay and watch it grow", "lvLeft": "{x} left in this shift", "lvOver": "Past the usual end of this shift", "lvN1": "Overtime {p}% starts in {x}", "lvN2": "{p}% in {x}", "lvO": "Now on overtime {p}%", "prFairT": "How long does it take?", "prFair": "From a personal subscription alone: {p} days, about {y} years. Invites get you there faster: a friend who pays = {f} points, a company that joins through you = 1000 points.", "prAge": "The game is for ages 17 and up. Yomi is not connected to or sponsored by the game's maker."}};for(const l in A)Object.assign(T[l],A[l])})();
 ;(()=>{const A={"ar": {"stGift": "الهدية", "stPrev": "السابق", "stNext": "التالي", "stMore": "تفاصيل الهدية", "stPts": "معك {a} من {b} نقطة", "gOf": "من {g}", "gFrom": "من", "gDays": "يوم متاح", "gHit": "أيام حققتها", "prAge": "اللعبة للكبار، 17 سنة وطالع. يومي مش تابع لشركة اللعبة."}, "he": {"stGift": "המתנה", "stPrev": "הקודם", "stNext": "הבא", "stMore": "פרטי המתנה", "stPts": "יש לך {a} מתוך {b} נקודות", "gOf": "מתוך {g}", "gFrom": "מתוך", "gDays": "ימים פנויים", "gHit": "ימים שהושגו", "prAge": "המשחק לבני 17 ומעלה. יומי אינה קשורה לחברת המשחק."}, "en": {"stGift": "Gift", "stPrev": "Previous", "stNext": "Next", "stMore": "Gift details", "stPts": "You have {a} of {b} points", "gOf": "of {g}", "gFrom": "of", "gDays": "days open", "gHit": "days reached", "prAge": "The game is for ages 17 and up. Yomi is not connected to the game's maker."}};for(const l in A)Object.assign(T[l],A[l])})();
+;(()=>{const A={"ar": {"clgAdd": "أضف شعار {c} على الكرت", "clgT": "شعار الشركة على الكرت", "clgCh": "غيّر الشعار", "clgDel": "شيل الشعار", "clgOk": "الشعار صار على الكرت", "clgBad": "ما قدرنا نفتح هاي الصورة. جرّب صورة ثانية.", "clgNoCo": "اكتب اسم الشركة أو المطعم أول بالإعدادات."}, "he": {"clgAdd": "הוספת הלוגו של {c} לכרטיס", "clgT": "לוגו החברה על הכרטיס", "clgCh": "החלפת הלוגו", "clgDel": "הסרת הלוגו", "clgOk": "הלוגו נוסף לכרטיס", "clgBad": "לא הצלחנו לפתוח את התמונה. נסו תמונה אחרת.", "clgNoCo": "קודם כותבים את שם החברה או המסעדה בהגדרות."}, "en": {"clgAdd": "Add the {c} logo to the card", "clgT": "Company logo on the card", "clgCh": "Change the logo", "clgDel": "Remove the logo", "clgOk": "The logo is on the card", "clgBad": "This picture could not be opened. Try another one.", "clgNoCo": "First write the company or restaurant name in Settings."}};for(const l in A)Object.assign(T[l],A[l])})();
 const KEY="mishmar_worker_clock_v1";
 const DEF_RIGHTS={mode:"legal",reg:8,nightReg:7,ot1h:2,ot1:125,ot2:150,fri:100,sat:150,hol:150,holOn:true,brk:0,dayRate:350};
 /* v91: on for everyone from now on; links and backups made before keep the old way because these are not part of the defaults above */
@@ -2463,7 +2478,7 @@ function sealSVGg(uid, cx, cy, r, ink, rot){
   <circle cx="${cx}" cy="${cy}" r="${r * 0.9}" fill="none" stroke="${col}" stroke-width="${r * 0.02}"/>
   <circle cx="${cx}" cy="${cy}" r="${r * 0.6}" fill="none" stroke="${col}" stroke-width="${r * 0.035}"/>
   <text font-size="${(r * 0.165).toFixed(3)}" font-weight="700" fill="${col}" font-family="Arial, sans-serif"><textPath href="#${id}p" xlink:href="#${id}p" textLength="${(2 * Math.PI * rt * 0.985).toFixed(3)}" lengthAdjust="spacing">${esc(((D.s.employer||"EMPLOYEE")+" ★ EMPLOYEE CARD ★ ").slice(0,48))}</textPath></text>
-  <image href="${coLogo()}" xlink:href="${coLogo()}" x="${cx - r * 0.47}" y="${cy - r * 0.47}" width="${r * 0.94}" height="${r * 0.94}" clip-path="url(#${id}c)" preserveAspectRatio="xMidYMid slice" ${ink ? 'opacity=".9"' : ""}/>
+  <image href="${cardLogo()}" xlink:href="${cardLogo()}" x="${cx - r * 0.47}" y="${cy - r * 0.47}" width="${r * 0.94}" height="${r * 0.94}" clip-path="url(#${id}c)" preserveAspectRatio="xMidYMid slice" ${ink ? 'opacity=".9"' : ""}/>
   <circle cx="${cx}" cy="${cy}" r="${r * 0.47}" fill="none" stroke="${col}" stroke-width="${r * 0.03}"/>
 </g>`;
 }
@@ -2602,7 +2617,7 @@ function cardSVG(C,opt){
   <path d="${PAT.head}" fill="none" stroke="#DDE6E2" stroke-opacity=".10" stroke-width=".06"/>
   <rect y="12.7" width="${W}" height=".55" fill="url(#${uid}si)"/>
   <rect x="72.35" y="1.3" width="10.1" height="10.1" rx="1.7" fill="none" stroke="url(#${uid}siV)" stroke-width=".32"/>
-  <image href="${coLogo()}" xlink:href="${coLogo()}" x="72.6" y="1.55" width="9.6" height="9.6" clip-path="url(#${uid}logo)" preserveAspectRatio="xMidYMid slice"/>
+  <image href="${cardLogo()}" xlink:href="${cardLogo()}" x="72.6" y="1.55" width="9.6" height="9.6" clip-path="url(#${uid}logo)" preserveAspectRatio="xMidYMid slice"/>
   <text x="70.4" y="7.05" text-anchor="end" font-size="4.7" font-weight="700" fill="${ivory}">${esc(D.s.employer||"")}</text>
   <text x="70.4" y="10.35" text-anchor="end" font-size="1.95" font-weight="500" fill="#CFE3D8" letter-spacing=".1">כרטיס עובד  |  EMPLOYEE CARD</text>
   <rect x="3.6" y="3.35" width="15.6" height="6" rx="3" fill="#FFFFFF" fill-opacity=".07" stroke="url(#${uid}siV)" stroke-width=".28"/>
@@ -3163,6 +3178,7 @@ function vId(){ensureCard();const all=walletItems(),np=D.passes.length;if(!np)wF
  <div class="w2tip">👆 ${t("w2Tip")}</div>
  ${miss?`<button class="w2row" onclick="w2Add()"><i>📂</i><span>${t("w2Miss").replace("{n}",miss)}</span><b>＋</b></button>`:""}
  ${cs.st!=="ok"?`<button class="w2row wr" onclick="w2Details()"><i>⏳</i><span>${t("compCard")}: ${cs.lbl}</span><b>${L==="en"?"›":"‹"}</b></button>`:""}
+ <button class="w2row${DOCS[coKey()]||DOCS.brandLogo?"":" wr"}" onclick="coLogoPick()"><i>🏢</i><span>${DOCS[coKey()]?t("clgT"):t("clgAdd").replace("{c}",esc(D.s.employer||t("employerName")))}</span><b>${DOCS[coKey()]?(L==="en"?"›":"‹"):"＋"}</b></button>
  <button class="w2row" onclick="w2Details()"><i>🪪</i><span>${t("w2Det")}</span><b>${L==="en"?"›":"‹"}</b></button>
  <div class="w2note">${t("cardNote")}<br>${t("walletNote")} · ${t("docsPrivacy")}</div></div>`}
 function w2Lay(){const s=$("#w2s");if(!s)return;const n=s.children.length,h=s.clientWidth/1.586;s.style.height=(n?(n-1)*W2OFF+h:0)+"px"}
@@ -3506,7 +3522,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="93";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="94";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
