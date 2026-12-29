@@ -5,7 +5,7 @@
 const MODEL = "claude-haiku-5-5";
 const APP_TAG = "yomi-amin-v1";
 // Same public key the app uses to check subscription codes (codes are signed with a private key that never leaves the owner).
-const LIC_PUB = { kty: "EC", crv: "P-256", x: "02ELDUKnbL46MKxbDr5KY9Sh4d9S8JvvUjTW1EpfyBY", y: "M3g9Ik_qTP5mbaGJlTFIqUuk_KKGFd1VdFCcZ2jN_34" };
+const LIC_PUBS = [{ kty: "EC", crv: "P-256", x: "02ELDUKnbL46MKxbDr5KY9Sh4d9S8JvvUjTW1EpfyBY", y: "M3g9Ik_qTP5mbaGJlTFIqUuk_KKGFd1VdFCcZ2jN_34" }, {"kty": "EC", "crv": "P-256", "x": "qjvU_XUJ8UlT7N6MqOjpRAtmsvmzEY7AcXNmn7bu7Q8", "y": "06PqUGpd5V8va50jDSX2xXiF7z2GHiUejiaqTfU7UI4"}];
 // Smart messages a day: the app counts them (free and trial); this is the server's own ceiling per phone without a code.
 const FREE_PER_DAY = 5, TRIAL_PER_DAY = 20, NO_CODE_CEILING = 25, SUB_CEILING = 300, BASIC_CEILING = 20;
 // one company code is shared by many phones: this is the ceiling for the whole code
@@ -146,7 +146,7 @@ export function cleanMessages(list) {
 // subscription codes: MH1.<base64url fields>.<base64url signature>, fields "p|account|YYYY-MM-DD|…" or "c|company|workers|YYYY-MM-DD|…"
 const b64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
 const dayUTC = k => new Date(Date.now() + k * 864e5).toISOString().slice(0, 10);
-let LIC_KEY = null;
+let LIC_KEYS = null;
 const LICS = new Map();
 export async function codeOk(code) {
   const m = typeof code === "string" && code.length < 800 ? code.replace(/\s+/g, "").match(/^MH1\.([\w-]+)\.([\w-]+)$/) : null;
@@ -158,8 +158,8 @@ export async function codeOk(code) {
       const f = new TextDecoder().decode(b64u(m[1])).split("|");
       e = f[0] === "p" ? f[2] : f[0] === "c" ? f[3] : ""; if (f[0] === "c" && f[6] === "b") q = "b";
       if (/^\d{4}-\d\d-\d\d$/.test(e)) {
-        LIC_KEY = LIC_KEY || await crypto.subtle.importKey("jwk", LIC_PUB, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
-        ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, LIC_KEY, b64u(m[2]), new TextEncoder().encode(m[1]));
+        LIC_KEYS = LIC_KEYS || await Promise.all(LIC_PUBS.map(p => crypto.subtle.importKey("jwk", p, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"])));
+        for (const k of LIC_KEYS) if (!ok) ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, k, b64u(m[2]), new TextEncoder().encode(m[1]));
       }
     } catch { ok = false; }
     hit = { ok, e, q };

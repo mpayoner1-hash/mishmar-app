@@ -118,6 +118,12 @@ with sync_playwright() as pw:
     p.clock.set_system_time(at(2026,12,20,20));p.evaluate("()=>{window.__t+=8*36e5;closeM();void doEnd()}");tick(p,300);p.evaluate("()=>sheetDone(true)");tick(p,900);r=p.evaluate("()=>[D.recs[0].clk,!!D.recs[0].edited]");ck('16 an honest shift is not marked',r==[None,False],r);c.close()
     c,p=fresh(b)
     ck('v93 amounts read the same everywhere',p.evaluate("()=>money(1234.5)==='\u2066\u20aa 1,234.50\u2069'&&moneyS(80)==='\u2066\u20aa 80\u2069'&&moneyS(80.5)==='\u2066\u20aa 80.50\u2069'"));c.close()
+    # v95 codes signed by either owner key are accepted, anything else is refused
+    c,p=fresh(b);r=p.evaluate("""async()=>{const G=()=>crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),b6=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
+      const mk=async(k,s)=>{const m=b6(new TextEncoder().encode(s));return 'MH1.'+m+'.'+b6(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k.privateKey,new TextEncoder().encode(m)))};
+      const A=await G(),B=await G(),X=await G(),n=LIC_PUBS.length,x=async k=>{const j=await crypto.subtle.exportKey('jwk',k.publicKey);return{kty:'EC',crv:'P-256',x:j.x,y:j.y}};LIC_PUBS[0]=await x(A);LIC_PUBS[1]=await x(B);
+      const s='p|'+D.acc.id+'|2099-01-01|2026-12-01|2026-12-01|t',v=async k=>licVerify(licParse(await mk(k,s)));return[n,await v(A),await v(B),await v(X)]}""")
+    ck('v95 both owner keys, and only they, are accepted',r==[2,True,True,False],r);c.close()
     # v94 the worker card carries the company's logo, never the app's
     c,p=fresh(b);p.evaluate("()=>{D.s.employer='مطعم النموذج';save();go('idTab')}");tick(p,900)
     ck('v94 no Yomi logo on the card without a picture',p.evaluate("()=>{const s=[...document.querySelectorAll('#w2s img')].map(x=>decodeURIComponent(x.src)).join('');return s.length>0&&!s.includes(appLogo())&&s.includes(coMono(D.s.employer))}"))

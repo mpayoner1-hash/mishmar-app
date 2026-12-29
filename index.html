@@ -3522,7 +3522,7 @@ en:`<h1>Privacy Policy</h1>
 <h3>Minors</h3><p>The App is intended for adult workers.</p>
 <h3>Contact</h3><p>Nashash Global LTD · <span class="ltr">052-446-0190</span></p>`}};
 /* ================== v42: phone account, terms & privacy, account QR, workplaces (contractor / site manager), Bit support, admin loader, settings sections ================== */
-const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="94";
+const TERMS_V=1,BIT_PHONE="0524460190",BIT_PKG="com.bnhp.payments.paymentsapp",APP_VER="95";
 const ADMIN_MODE=/[?&]admin=1/.test(location.search);
 /* ---------- phone numbers (Israel +972 and Palestine +970) ---------- */
 function normPhone(v){let d=String(v||"").replace(/[^\d+]/g,"");if(d.startsWith("+"))d=d.slice(1);if(d.startsWith("00"))d=d.slice(2);
@@ -3896,14 +3896,17 @@ function nfcBox(){const st=nfcState();
 /* ================== v48: subscriptions – individuals and companies (per worker), signed activation codes ================== */
 /* prices shown in the app (₪). Individuals pay more, companies pay less per worker. */
 const PRICE={p:39.9,py:399,b:29.9,c:49.9,cmin:5},TRIAL_DAYS=14,OWNER_WA="972524460190";
-const LIC_PUB={"kty": "EC", "crv": "P-256", "x": "02ELDUKnbL46MKxbDr5KY9Sh4d9S8JvvUjTW1EpfyBY", "y": "M3g9Ik_qTP5mbaGJlTFIqUuk_KKGFd1VdFCcZ2jN_34"};
+/* v95: two owner keys. The first one signed the older codes, the second signs the new ones; both stay valid */
+const LIC_PUBS=[{"kty": "EC", "crv": "P-256", "x": "02ELDUKnbL46MKxbDr5KY9Sh4d9S8JvvUjTW1EpfyBY", "y": "M3g9Ik_qTP5mbaGJlTFIqUuk_KKGFd1VdFCcZ2jN_34"},{"kty": "EC", "crv": "P-256", "x": "qjvU_XUJ8UlT7N6MqOjpRAtmsvmzEY7AcXNmn7bu7Q8", "y": "06PqUGpd5V8va50jDSX2xXiF7z2GHiUejiaqTfU7UI4"}];
 let _licV=null;/* null = not checked yet, true/false after the signature check */
 function licParse(code){const m=String(code||"").replace(/\s+/g,"").match(/MH1\.([\w-]+)\.([\w-]+)/);if(!m)return null;
  try{const raw=new TextDecoder().decode(unb64u(m[1])),f=raw.split("|");
   const o=f[0]==="p"?{t:"p",a:f[1],e:f[2],i:f[3],s:f[4]}:f[0]==="c"?{t:"c",c:f[1],n:+f[2]||0,e:f[3],i:f[4],s:f[5],q:f[6]==="b"?"b":"p"}:null;if(!o||!/^\d{4}-\d\d-\d\d$/.test(o.e))return null;
   o.code="MH1."+m[1]+"."+m[2];o.msg=m[1];o.sig=m[2];return o}catch(e){return null}}
-async function licVerify(o){try{if(!o||!crypto.subtle)return false;const k=await crypto.subtle.importKey("jwk",LIC_PUB,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
- return await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,unb64u(o.sig),new TextEncoder().encode(o.msg))}catch(e){return false}}
+async function licVerify(o){if(!o||!crypto.subtle)return false;
+ for(const pk of LIC_PUBS)try{const k=await crypto.subtle.importKey("jwk",pk,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+  if(await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,unb64u(o.sig),new TextEncoder().encode(o.msg)))return true}catch(e){}
+ return false}
 const today0=()=>ymd(new Date());
 /* v91: the trial starts once. The earliest start found (data, its own key, the recovery store) counts; a start in the future is ignored */
 let _tr0=0;
