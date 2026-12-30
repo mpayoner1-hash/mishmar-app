@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     c.close()
     # 7 employer name
     src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','index.html'),encoding='utf-8').read()
-    ck('7 no employer logo or name',not re.search(r'LOGO_MISHMAR|משמר הבטחון|HABITACHON',src,re.I))
+    ck('7 no employer logo or name',not re.search(r'LOGO_MISHMAR|משמר ה|HABITA',src,re.I))
     # 8 prices, 9 trial, 11-14
     c,p=fresh(b)
     for l in ['ar','he','en']:
