@@ -120,14 +120,23 @@ with sync_playwright() as pw:
     ck('v93 amounts read the same everywhere',p.evaluate("()=>money(1234.5)==='\u2066\u20aa 1,234.50\u2069'&&moneyS(80)==='\u2066\u20aa 80\u2069'&&moneyS(80.5)==='\u2066\u20aa 80.50\u2069'"));c.close()
     # v96 the rendered look can be turned off, and steps aside for another brand colour
     c,p=fresh(b);q="()=>[document.documentElement.classList.contains('r3'),document.documentElement.classList.contains('r3g'),document.querySelector('header img').src.startsWith('data:image/webp'),getComputedStyle(document.querySelector('.big.go')).backgroundImage.includes('webp')]"
-    p.evaluate("()=>go('home')");tick(p,800);r=p.evaluate(q);ck('v96 rendered look on by default',r==[True]*4,r)
+    p.evaluate("()=>go('home')");tick(p,800);r=p.evaluate(q);ck('v96 rendered logo on by default',r==[True,True,True,False],r)
     p.evaluate("()=>{setLook(false);go('home')}");tick(p,800);r=p.evaluate(q);ck('v96 plain look comes back',r==[False]*4,r)
     p.wait_for_timeout(300);p.reload();tick(p,900);p.wait_for_timeout(300);ck('v96 the choice is kept',p.evaluate("()=>!look3()&&!document.documentElement.classList.contains('r3')"))
     p.evaluate("()=>{setLook(true);D.s.brandColor='#1565c0';save();applyTheme();render()}");tick(p,500);r=p.evaluate("[String(BC()),document.documentElement.classList.contains('r3g'),appLogo().includes('svg')]");ck('v96 other brand colour keeps its own logo',r[0].lower()=='#1d7a3e' or r[1:]==[False,True],r);c.close()
     # v97 satin and city follow the same switch
     c,p=fresh(b);q="()=>[getComputedStyle(document.querySelector('.sc'),'::before').backgroundImage.includes('webp'),getComputedStyle(document.querySelector('.pcover')).backgroundImage.includes('webp')]"
-    p.evaluate("()=>go('home')");tick(p,800);r=p.evaluate(q);ck('v97 satin and city shown',r==[True,True],r)
+    p.evaluate("()=>go('home')");tick(p,800);r=p.evaluate(q);ck('v98 no pictures behind the button or the cover',r==[False,False],r)
     p.evaluate("()=>{setLook(false);go('home')}");tick(p,800);r=p.evaluate(q);ck('v97 both gone in the plain look',r==[False,False],r);c.close()
+    # v98 plain look: nothing moves but the shift button, no gradients, one spacing scale
+    css=src[src.index('<style>'):src.index('</style>')]
+    ck('v98 no keyframes',not re.search(r'@keyframes|animation:',css));ck('v98 no gradients in the interface',not re.search(r'(background|background-image):[^;}]*gradient\(',css))
+    sp=set(re.findall(r'(?:margin|padding|gap)[a-z-]*:([^;}]+)',css));vals={float(x) for v in sp for x in re.findall(r'(?<![\w.])(\d*\.?\d+)px',v)};ck('v98 one spacing scale',not {x for x in vals if x<56}-{0,4,8,12,16,24,32,48},sorted(vals))
+    for l,a1,b1 in(('ar','الوردية بدأت','الوردية انتهت'),('he','המשמרת התחילה','המשמרת הסתיימה'),('en','Shift started','Shift ended')):
+        c,p=fresh(b);p.evaluate("l=>{setLang(l);go('home')}",l);tick(p,500);n0=p.evaluate("()=>D.recs.length");p.evaluate("()=>doStart()");tick(p,2500);p.evaluate("()=>{closeM();render()}");tick(p,300)
+        s1=p.evaluate("()=>[document.querySelector('.pstate').innerText,document.querySelector('#hSt').innerText,document.querySelector('.big.stop').offsetHeight]");ck('v98 started '+l,a1 in s1[0] and a1 in s1[1] and bool(re.search(r'\d:\d\d',s1[0])) and s1[2]>=56,s1)
+        p.clock.set_system_time(at(2026,12,20,20,0));p.evaluate("()=>{const a=active();a.end=Date.now();save();closeM();render()}");tick(p,400)
+        s2=p.evaluate("()=>[document.querySelector('.pstate').innerText,D.recs.length,document.documentElement.dir]");ck('v98 ended '+l,b1 in s2[0] and s2[1]==n0+1 and s2[2]==('ltr' if l=='en' else 'rtl'),s2);c.close()
     # v95 codes signed by either owner key are accepted, anything else is refused
     c,p=fresh(b);r=p.evaluate("""async()=>{const G=()=>crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),b6=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
       const mk=async(k,s)=>{const m=b6(new TextEncoder().encode(s));return 'MH1.'+m+'.'+b6(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k.privateKey,new TextEncoder().encode(m)))};
@@ -160,7 +169,7 @@ with sync_playwright() as pw:
     a=p.evaluate("()=>_st.i");p.evaluate("()=>document.querySelector('.stz.nx').click()");ck('18 tap goes on',p.evaluate("()=>_st.i")==a+1);p.go_back() if False else p.evaluate("()=>history.back()");p.wait_for_timeout(300);tick(p,400);ck('18 back button closes the story, not the app',p.evaluate("()=>!document.querySelector('.stx')&&!!document.querySelector('.stb.seen')&&view==='home'"))
     p.evaluate("()=>storyOpen()")
     for _ in range(30):tick(p,1200)
-    ck('18 story ends by itself',p.evaluate("()=>!document.querySelector('.stx')"))
+    ck('18 story waits for a tap',p.evaluate("()=>!!document.querySelector('.stx')"));p.evaluate("()=>storyClose()")
     AXEP=os.environ.get('AXE')
     if AXEP:
         p.evaluate(open(AXEP).read());tot=collections.Counter();ex=[]

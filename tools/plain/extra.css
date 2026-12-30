@@ -1,0 +1,38 @@
+/* plain look: one font, flat surfaces, one spacing scale (4 8 12 16 24 32 48), one motion */
+:root{--sh:0 1px 2px rgba(16,24,20,.08);--or:#1d7a3e;--bl:#1d7a3e;--stop:#0b0b0b;--stopT:#fff}
+html.dark{--stop:#fff;--stopT:#0b0b0b;--or:#6fdc9c;--bl:#6fdc9c}
+body,button,input,select,textarea{font-family:Rubik,system-ui,sans-serif}
+.ltr,b,td{font-variant-numeric:tabular-nums}
+header{border-bottom:4px solid var(--g)}
+header .st,header .st.on{background:none;color:#fff;padding:0;border-radius:0;font-size:12px;line-height:1.3;max-width:92px;text-align:end}
+#hA::before,.amav::before{background:none}
+#hA{background:#1a211d;border:1px solid #56605a}
+.pstate{padding:4px 16px 0;font-size:14px;color:var(--ink)}
+.stb i{background:var(--g)!important}
+.hg3{width:108px;height:108px;margin-inline-start:-4px;background:var(--r3-live) 0 0/1000% 100% no-repeat}
+.r3g header img{border-radius:0}
+.r3 .gate .g-logo,.r3 .ygate .g-logo{border-radius:0;box-shadow:none}
+.big.go{background:var(--g);box-shadow:none}
+.big.stop,.slva .big.stop{background:#fff;color:#0b0b0b;min-height:56px;border:0}
+.tabs .fab b{background:var(--g);color:#fff}
+.tabs .fab.on b,html.dark .tabs .fab.on b{background:var(--stop);color:var(--stopT)}
+.wiz{background:var(--g2d);color:#fff}html.dark .wiz{background:#123d22}
+header button.hg,.pcbtn,.pacts .btn.sm.ib{min-width:44px;min-height:44px}
+.pacts .pl{background:none;padding:0;border:0}
+.g-foot{display:none}
+@media (prefers-reduced-motion:no-preference){.big.go,.big.stop,.tabs .fab b{transition:transform .14s ease-out}.big.go:active,.big.stop:active,.tabs .fab:active b{transform:scale(.95)}}
+.wrap section{background:#123d22}.wrap section:nth-of-type(even){background:#0b0b0b}
+.tabs{background:#fff}html.dark .tabs{background:#141c19}
+.pcover:not([style]){background:var(--g2d)}
+.owedb{background:var(--g2d);color:#fff}
+.mrow3 .due{background:var(--gl)}.mrow3 .due b,.owed,.ml.neg b,.ml.neg,.ml.neg *,.ml.due b,.neg,.pbig.neg,.txamt.out input,.cgrid button.r i{color:var(--ink)!important}
+.bkacts .out{background:var(--stop);color:var(--stopT)}
+#hA i.dot,#hA.nw i.dot{display:none}
+.big.stop,.slva .big.stop{background:var(--stop);color:var(--stopT)}
+.g-brand{font-size:20px}.ygate h1.g-tag{font-size:24px;line-height:1.35;color:#fff;font-weight:700;max-width:340px;margin:8px auto 0;text-align:center}
+.g-pts{list-style:none;padding:0}.g-pts li{font-size:14px}
+.chip{min-height:44px}
+.hls button.hnew i::after{display:none}
+.fitnew{display:none}
+.fith,.schh{background:var(--g2d)!important}
+.pbar .pacts{position:relative;top:8px}
