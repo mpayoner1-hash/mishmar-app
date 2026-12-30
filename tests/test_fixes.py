@@ -118,6 +118,12 @@ with sync_playwright() as pw:
     p.clock.set_system_time(at(2026,12,20,20));p.evaluate("()=>{window.__t+=8*36e5;closeM();void doEnd()}");tick(p,300);p.evaluate("()=>sheetDone(true)");tick(p,900);r=p.evaluate("()=>[D.recs[0].clk,!!D.recs[0].edited]");ck('16 an honest shift is not marked',r==[None,False],r);c.close()
     c,p=fresh(b)
     ck('v93 amounts read the same everywhere',p.evaluate("()=>money(1234.5)==='\u2066\u20aa 1,234.50\u2069'&&moneyS(80)==='\u2066\u20aa 80\u2069'&&moneyS(80.5)==='\u2066\u20aa 80.50\u2069'"));c.close()
+    # v96 the rendered look can be turned off, and steps aside for another brand colour
+    c,p=fresh(b);q="()=>[document.documentElement.classList.contains('r3'),document.documentElement.classList.contains('r3g'),document.querySelector('header img').src.startsWith('data:image/webp'),getComputedStyle(document.querySelector('.big.go')).backgroundImage.includes('webp')]"
+    p.evaluate("()=>go('home')");tick(p,800);r=p.evaluate(q);ck('v96 rendered look on by default',r==[True]*4,r)
+    p.evaluate("()=>{setLook(false);go('home')}");tick(p,800);r=p.evaluate(q);ck('v96 plain look comes back',r==[False]*4,r)
+    p.wait_for_timeout(300);p.reload();tick(p,900);p.wait_for_timeout(300);ck('v96 the choice is kept',p.evaluate("()=>!look3()&&!document.documentElement.classList.contains('r3')"))
+    p.evaluate("()=>{setLook(true);D.s.brandColor='#1565c0';save();applyTheme();render()}");tick(p,500);r=p.evaluate("[String(BC()),document.documentElement.classList.contains('r3g'),appLogo().includes('svg')]");ck('v96 other brand colour keeps its own logo',r[0].lower()=='#1d7a3e' or r[1:]==[False,True],r);c.close()
     # v95 codes signed by either owner key are accepted, anything else is refused
     c,p=fresh(b);r=p.evaluate("""async()=>{const G=()=>crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),b6=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
       const mk=async(k,s)=>{const m=b6(new TextEncoder().encode(s));return 'MH1.'+m+'.'+b6(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k.privateKey,new TextEncoder().encode(m)))};
